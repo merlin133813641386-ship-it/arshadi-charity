@@ -3,476 +3,397 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#123d2b">
 
-  <title>خیریه ارشدی | در حال بروزرسانی</title>
+  <!-- تأیید رسمی گوگل؛ این تگ نباید حذف شود -->
+  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
+
+  <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
+  <title>خیریه ارشدی | زندگی برای همه روشن است</title>
+
+  <!-- هدایت موقت به صفحه بروزرسانی -->
+  <script>
+    window.location.replace("maintenance.html");
+  </script>
 
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      scroll-behavior: smooth;
     }
 
     body {
-      min-height: 100vh;
+      margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #0b241a, #173f2d, #0b241a);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 25px;
-      overflow-x: hidden;
+      background: #f7f5ef;
+      color: #26352d;
+      line-height: 2;
     }
 
-    .container {
-      width: 100%;
-      max-width: 850px;
+    header {
+      background: #123d2b;
+      color: white;
+      padding: 22px 15px;
       text-align: center;
     }
 
-    .header {
-      background: linear-gradient(135deg, #145638, #1d7049);
-      border: 1px solid rgba(218, 180, 90, 0.6);
-      border-radius: 20px;
-      padding: 25px 20px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
-      margin-bottom: 30px;
-    }
-
-    .header h1 {
-      color: #e8c879;
+    header h1 {
+      margin: 0;
+      color: #e5c779;
       font-size: 30px;
-      margin-bottom: 12px;
     }
 
-    .header p {
-      color: #f2f2e9;
-      font-size: 15px;
-      line-height: 2;
+    header p {
+      margin: 5px 0 0;
     }
 
-    .main-card {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.13);
-      border-radius: 22px;
-      padding: 30px 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    nav {
+      background: #1b5039;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 8px;
     }
 
-    .main-card h2 {
-      color: #e8c879;
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .main-card .description {
-      color: #e4e9e3;
-      line-height: 2;
-      font-size: 15px;
-    }
-
-    /* محوطه انیمیشن */
-    .construction {
-      position: relative;
-      width: 100%;
-      max-width: 580px;
-      height: 300px;
-      margin: 30px auto 25px;
-      overflow: hidden;
-      border-radius: 18px;
-      background: linear-gradient(#b8d7d0 0%, #e1e9d8 75%, #a9b79d 100%);
-    }
-
-    .sun {
-      position: absolute;
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      background: #f6d77e;
-      top: 28px;
-      left: 45px;
-      box-shadow: 0 0 35px rgba(246,215,126,0.7);
-    }
-
-    .cloud {
-      position: absolute;
-      width: 75px;
-      height: 20px;
-      background: rgba(255,255,255,0.75);
-      border-radius: 30px;
-      top: 55px;
-      left: 145px;
-      animation: cloudMove 8s ease-in-out infinite alternate;
-    }
-
-    .cloud::before,
-    .cloud::after {
-      content: "";
-      position: absolute;
-      background: inherit;
-      border-radius: 50%;
-    }
-
-    .cloud::before {
-      width: 30px;
-      height: 30px;
-      top: -13px;
-      left: 12px;
-    }
-
-    .cloud::after {
-      width: 38px;
-      height: 38px;
-      top: -19px;
-      right: 12px;
-    }
-
-    @keyframes cloudMove {
-      from { transform: translateX(0); }
-      to { transform: translateX(65px); }
-    }
-
-    /* ساختمان */
-    .building {
-      position: absolute;
-      bottom: 38px;
-      right: 155px;
-      width: 210px;
-      height: 175px;
-      background: #c5b99d;
-      border: 5px solid #82745d;
-      border-bottom: none;
-      animation: buildingAppear 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes buildingAppear {
-      from { height: 145px; }
-      to { height: 175px; }
-    }
-
-    .roof {
-      position: absolute;
-      width: 220px;
-      height: 12px;
-      background: #77664e;
-      top: -12px;
-      left: -10px;
-    }
-
-    .window {
-      position: absolute;
-      width: 37px;
-      height: 43px;
-      background: #8fc4c1;
-      border: 4px solid #786d59;
-    }
-
-    .window.one { top: 25px; right: 22px; }
-    .window.two { top: 25px; left: 22px; }
-    .window.three { top: 95px; right: 22px; }
-    .window.four { top: 95px; left: 22px; }
-
-    .window::after {
-      content: "";
-      position: absolute;
-      width: 3px;
-      height: 100%;
-      background: #786d59;
-      left: 50%;
-    }
-
-    .door {
-      position: absolute;
-      bottom: 0;
-      left: 82px;
-      width: 42px;
-      height: 58px;
-      background: #72523a;
-      border: 3px solid #4d3928;
-      border-bottom: none;
-    }
-
-    /* جرثقیل */
-    .crane {
-      position: absolute;
-      top: 35px;
-      left: 70px;
-      width: 8px;
-      height: 185px;
-      background: #d29b31;
-      transform-origin: bottom;
-    }
-
-    .crane::before {
-      content: "";
-      position: absolute;
-      width: 175px;
-      height: 9px;
-      background: #d29b31;
-      top: 0;
-      left: 0;
-      transform: rotate(-7deg);
-      transform-origin: left;
-    }
-
-    .crane::after {
-      content: "";
-      position: absolute;
-      width: 8px;
-      height: 55px;
-      background: #d29b31;
-      top: 8px;
-      left: 145px;
-      transform: rotate(-7deg);
-      transform-origin: top;
-    }
-
-    .crane-cable {
-      position: absolute;
-      top: 42px;
-      left: 208px;
-      width: 2px;
-      height: 85px;
-      background: #4b4b42;
-      animation: cableMove 3s ease-in-out infinite alternate;
-    }
-
-    .hook {
-      position: absolute;
-      bottom: -8px;
-      left: -6px;
-      width: 13px;
-      height: 13px;
-      border: 3px solid #4b4b42;
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-    }
-
-    @keyframes cableMove {
-      from { height: 65px; }
-      to { height: 95px; }
-    }
-
-    /* کارگر */
-    .worker {
-      position: absolute;
-      bottom: 37px;
-      left: 75px;
-      width: 25px;
-      height: 60px;
-      animation: workerMove 2s ease-in-out infinite alternate;
-    }
-
-    .worker-head {
-      position: absolute;
-      top: 0;
-      left: 5px;
-      width: 17px;
-      height: 17px;
-      background: #d59b72;
-      border-radius: 50%;
-    }
-
-    .worker-head::before {
-      content: "";
-      position: absolute;
-      width: 23px;
-      height: 7px;
-      background: #e6b83f;
-      border-radius: 10px 10px 3px 3px;
-      top: -4px;
-      left: -3px;
-    }
-
-    .worker-body {
-      position: absolute;
-      top: 17px;
-      left: 3px;
-      width: 21px;
-      height: 27px;
-      background: #e58b32;
-      border-radius: 5px;
-    }
-
-    .worker-body::before,
-    .worker-body::after {
-      content: "";
-      position: absolute;
-      bottom: -16px;
-      width: 6px;
-      height: 19px;
-      background: #354d44;
-    }
-
-    .worker-body::before { left: 2px; }
-    .worker-body::after { right: 2px; }
-
-    @keyframes workerMove {
-      from { transform: translateX(0); }
-      to { transform: translateX(12px); }
-    }
-
-    /* زمین و مصالح */
-    .ground {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 38px;
-      background: #8d795b;
-    }
-
-    .brick {
-      position: absolute;
-      bottom: 38px;
-      width: 34px;
-      height: 16px;
-      background: #b65f43;
-      border: 2px solid #87442f;
-      animation: brickMove 3s ease-in-out infinite alternate;
-    }
-
-    .brick.one { left: 30px; }
-    .brick.two { left: 70px; bottom: 55px; }
-    .brick.three { right: 25px; }
-
-    @keyframes brickMove {
-      from { transform: translateY(0); }
-      to { transform: translateY(-8px); }
-    }
-
-    .loading-text {
-      color: #e8c879;
+    nav a, nav button {
+      color: white;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 6px;
       font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a:hover, nav button:hover {
+      background: #d6b65d;
+      color: #173c2b;
+    }
+
+    .nav-icon {
+      font-size: 17px;
+    }
+
+    .coming-soon {
+      font-size: 10px;
+      background: #e5c779;
+      color: #173c2b;
+      border-radius: 10px;
+      padding: 0 7px;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #16442f, #286344);
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
+
+    .hero h2 {
+      color: #f0d58b;
+      font-size: 34px;
+      margin: 0 0 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 20px;
+    }
+
+    section h2 {
+      color: #174b34;
+      border-bottom: 2px solid #d5b65d;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
       margin-top: 20px;
     }
 
-    .loading-bar {
-      width: 85%;
-      max-width: 350px;
-      height: 9px;
-      background: rgba(255,255,255,0.16);
-      border-radius: 20px;
-      margin: 15px auto 0;
-      overflow: hidden;
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     }
 
-    .loading-bar span {
-      display: block;
-      width: 35%;
-      height: 100%;
-      background: #d9b45c;
-      border-radius: 20px;
-      animation: loading 2s ease-in-out infinite alternate;
+    .card h3 {
+      color: #1b5039;
+      margin-top: 0;
     }
 
-    @keyframes loading {
-      from { transform: translateX(0); }
-      to { transform: translateX(185%); }
+    .useful-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #174b34;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .useful-link:hover {
+      color: #a17b23;
+    }
+
+    .useful-link img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    form {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .submit-button {
+      background: #1b5039;
+      color: white;
+      border: none;
+      padding: 11px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .submit-button:hover {
+      background: #286344;
+    }
+
+    .notice {
+      background: #fff7df;
+      border-right: 4px solid #d5b65d;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-top: 15px;
     }
 
     footer {
-      color: #c5d0c8;
-      font-size: 12px;
-      margin-top: 25px;
-      line-height: 2;
+      background: #123d2b;
+      color: white;
+      text-align: center;
+      padding: 22px 10px;
+      margin-top: 30px;
+    }
+
+    footer p {
+      margin: 5px;
     }
 
     @media (max-width: 600px) {
-      body { padding: 15px; }
-
-      .header h1 { font-size: 24px; }
-      .main-card h2 { font-size: 22px; }
-      .construction { height: 260px; }
-
-      .building {
-        right: 90px;
-        transform: scale(0.85);
-        transform-origin: bottom right;
+      header h1 {
+        font-size: 24px;
       }
 
-      .crane {
-        left: 35px;
-        transform: scale(0.85);
-        transform-origin: bottom left;
+      .hero {
+        padding: 60px 15px;
       }
 
-      .crane-cable { left: 173px; }
+      .hero h2 {
+        font-size: 26px;
+      }
+
+      nav a, nav button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <header id="home">
+    <h1>خیریه ارشدی</h1>
+    <p>زندگی برای همه روشن است</p>
+  </header>
+
+  <nav>
+    <a href="#home">صفحه اصلی</a>
+    <a href="#about">درباره ما</a>
+    <a href="#activities">فعالیت‌ها</a>
+    <a href="#useful-links">لینک‌های مفید</a>
+    <a href="#volunteer">همکاری</a>
+    <a href="#contact">ارتباط با ما</a>
+
+    <button type="button" onclick="comingSoon('ورود')">
+      <span class="nav-icon">🔐</span>
+      ورود <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('ثبت‌نام')">
+      <span class="nav-icon">👤</span>
+      ثبت‌نام <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('نظرات')">
+      <span class="nav-icon">💬</span>
+      نظرات <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('اخبار')">
+      <span class="nav-icon">📰</span>
+      اخبار <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('آرشیو')">
+      <span class="nav-icon">🗂️</span>
+      آرشیو <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('رویداد')">
+      <span class="nav-icon">📅</span>
+      رویداد <span class="coming-soon">(به‌زودی)</span>
+    </button>
+  </nav>
+
+  <div class="hero">
+    <h2>زندگی برای همه روشن است</h2>
+    <p>با همدلی و همراهی، می‌توانیم چراغ امید را در زندگی دیگران روشن کنیم.</p>
+  </div>
+
   <main class="container">
 
-    <header class="header">
-      <h1>خیریه ارشدی</h1>
-      <p>زندگی برای همه روشن است</p>
-    </header>
-
-    <section class="main-card">
-
-      <h2>سایت در حال بروزرسانی است</h2>
-
-      <p class="description">
-        در حال آماده‌سازی و بهبود بخش‌های مختلف وب‌سایت هستیم.
-        به‌زودی با امکانات بهتر و ظاهری جدید بازخواهیم گشت.
+    <section id="about">
+      <h2>درباره ما</h2>
+      <p>
+        خیریه ارشدی با هدف ترویج فرهنگ نیکوکاری، همدلی و حمایت از
+        نیازمندان فعالیت می‌کند. باور ما این است که با همکاری و
+        مشارکت افراد جامعه، می‌توان گام‌های ارزشمندی برای ساختن
+        آینده‌ای بهتر برداشت.
       </p>
-
-      <div class="construction">
-
-        <div class="sun"></div>
-        <div class="cloud"></div>
-
-        <div class="crane"></div>
-        <div class="crane-cable">
-          <div class="hook"></div>
-        </div>
-
-        <div class="building">
-          <div class="roof"></div>
-          <div class="window one"></div>
-          <div class="window two"></div>
-          <div class="window three"></div>
-          <div class="window four"></div>
-          <div class="door"></div>
-        </div>
-
-        <div class="worker">
-          <div class="worker-head"></div>
-          <div class="worker-body"></div>
-        </div>
-
-        <div class="brick one"></div>
-        <div class="brick two"></div>
-        <div class="brick three"></div>
-
-        <div class="ground"></div>
-
-      </div>
-
-      <p class="description">
-        از شکیبایی و همراهی شما سپاسگزاریم.
-      </p>
-
-      <div class="loading-text">در حال آماده‌سازی وب‌سایت...</div>
-
-      <div class="loading-bar">
-        <span></span>
-      </div>
-
     </section>
 
-    <footer>
-      © تمامی حقوق برای خیریه ارشدی محفوظ است.
-      <br>
-      زندگی برای همه روشن است
-    </footer>
+    <section id="activities">
+      <h2>فعالیت‌های خیریه</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>حمایت از کودکان</h3>
+          <p>تلاش برای ایجاد فرصت‌های بهتر آموزشی و رفاهی برای کودکان نیازمند.</p>
+        </div>
+
+        <div class="card">
+          <h3>حمایت از خانواده‌ها</h3>
+          <p>همراهی با خانواده‌های نیازمند و تلاش برای کاهش مشکلات معیشتی آن‌ها.</p>
+        </div>
+
+        <div class="card">
+          <h3>گسترش نیکوکاری</h3>
+          <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="useful-links">
+      <h2>لینک‌های مفید</h2>
+      <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
+
+      <div class="cards">
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.sqev.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.sqev.ir/portal/picture/?235628/95/350/logo"
+              alt="لوگوی صندوق قرض‌الحسنه امداد ولایت">
+            <span>صندوق قرض‌الحسنه امداد ولایت</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.bank-melli.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg"
+              alt="لوگوی بانک ملی ایران">
+            <span>بانک ملی ایران</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="volunteer">
+      <h2>دعوت به همکاری</h2>
+      <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
+
+      <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
+        <label for="name">نام و نام خانوادگی</label>
+        <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
+
+        <label for="phone">شماره تماس</label>
+        <input id="phone" type="tel" placeholder="شماره تماس خود را وارد کنید" required>
+
+        <label for="message">توضیحات</label>
+        <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
+
+        <button class="submit-button" type="submit">ارسال درخواست</button>
+      </form>
+
+      <div class="notice">
+        توجه: این فرم در حال حاضر نمایشی و آزمایشی است و اطلاعاتی را ذخیره یا ارسال نمی‌کند.
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>ارتباط با ما</h2>
+      <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
+    </section>
 
   </main>
+
+  <footer>
+    <p>خیریه ارشدی</p>
+    <p>زندگی برای همه روشن است</p>
+    <p>تمامی حقوق محفوظ است.</p>
+  </footer>
+
+  <script>
+    function comingSoon(section) {
+      alert('بخش ' + section + ' به‌زودی در خیریه ارشدی راه‌اندازی خواهد شد.');
+    }
+  </script>
 
 </body>
 </html>
