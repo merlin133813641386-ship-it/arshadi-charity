@@ -42,22 +42,44 @@
       background: #1b5039;
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
       padding: 10px;
       gap: 8px;
     }
 
-    nav a {
+    nav a, nav button {
       color: white;
       text-decoration: none;
       padding: 7px 13px;
       border-radius: 6px;
       font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    nav a:hover {
+    nav a:hover, nav button:hover {
       background: #d6b65d;
       color: #173c2b;
+    }
+
+    .nav-icon {
+      font-size: 17px;
+    }
+
+    .coming-soon {
+      font-size: 10px;
+      background: #e5c779;
+      color: #173c2b;
+      border-radius: 10px;
+      padding: 0 7px;
+      line-height: 1.8;
+      white-space: nowrap;
     }
 
     .hero {
@@ -152,7 +174,7 @@
       font-size: 14px;
     }
 
-    button {
+    .submit-button {
       background: #1b5039;
       color: white;
       border: none;
@@ -163,7 +185,7 @@
       font-size: 15px;
     }
 
-    button:hover {
+    .submit-button:hover {
       background: #286344;
     }
 
@@ -201,7 +223,7 @@
         font-size: 26px;
       }
 
-      nav a {
+      nav a, nav button {
         font-size: 12px;
         padding: 6px 9px;
       }
@@ -223,6 +245,18 @@
     <a href="#useful-links">لینک‌های مفید</a>
     <a href="#volunteer">همکاری</a>
     <a href="#contact">ارتباط با ما</a>
+
+    <button type="button" onclick="comingSoon('ورود')">
+      <span class="nav-icon">🔐</span>
+      ورود
+      <span class="coming-soon">به‌زودی</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('ثبت‌نام')">
+      <span class="nav-icon">👤</span>
+      ثبت‌نام
+      <span class="coming-soon">به‌زودی</span>
+    </button>
   </nav>
 
   <div class="hero">
@@ -310,7 +344,7 @@
         <label for="message">توضیحات</label>
         <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
 
-        <button type="submit">ارسال درخواست</button>
+        <button class="submit-button" type="submit">ارسال درخواست</button>
       </form>
 
       <div class="notice">
@@ -330,6 +364,12 @@
     <p>زندگی برای همه روشن است</p>
     <p>تمامی حقوق محفوظ است.</p>
   </footer>
+
+  <script>
+    function comingSoon(section) {
+      alert('بخش ' + section + ' به‌زودی در خیریه ارشدی راه‌اندازی خواهد شد.');
+    }
+  </script>
 
 </body>
 </html>
