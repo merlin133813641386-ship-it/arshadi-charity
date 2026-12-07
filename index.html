@@ -166,7 +166,9 @@
     }
 
     .link-card {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 15px;
       background: white;
       padding: 20px;
       border-radius: 10px;
@@ -180,10 +182,17 @@
       box-shadow: 0 5px 18px #00000015;
     }
 
+    .link-card img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .link-card h3 {
       color: #174630;
       margin-bottom: 5px;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .link-card p {
@@ -292,7 +301,6 @@
   <section class="hero" id="home">
     <div class="hero-content">
       <h1>زندگی برای همه روشن است</h1>
-
       <p>
         گاهی یک قدم کوچک، می‌تواند آغاز تغییری بزرگ
         در زندگی یک انسان باشد.
@@ -328,7 +336,6 @@
     </div>
 
     <div class="cards">
-
       <div class="card">
         <div class="symbol">👧</div>
         <h3>حمایت از کودکان</h3>
@@ -355,7 +362,6 @@
           با حفظ احترام و کرامت انسان‌ها.
         </p>
       </div>
-
     </div>
   </section>
 
@@ -396,29 +402,37 @@
   <section class="soft" id="useful-links">
     <div class="section-title">
       <h2>لینک‌های مفید</h2>
-      <p>دسترسی آسان به وب‌سایت‌ها و منابع کاربردی</p>
+      <p>دسترسی آسان به وب‌سایت‌های بانکی</p>
     </div>
 
     <div class="cards">
 
-      <a class="link-card" href="https://www.gov.ir/" target="_blank" rel="noopener noreferrer">
-        <h3>🏛️ درگاه ملی دولت</h3>
-        <p>دسترسی به درگاه خدمات و اطلاعات دولت</p>
+      <a class="link-card"
+         href="https://www.sqev.ir/"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="https://www.google.com/s2/favicons?domain=sqev.ir&sz=64"
+             alt="آیکون صندوق قرض‌الحسنه امداد ولایت">
+
+        <div>
+          <h3>صندوق قرض‌الحسنه امداد ولایت</h3>
+          <p>ورود به وب‌سایت رسمی صندوق</p>
+        </div>
       </a>
 
-      <a class="link-card" href="https://www.behzisti.ir/" target="_blank" rel="noopener noreferrer">
-        <h3>💚 سازمان بهزیستی کشور</h3>
-        <p>اطلاع از خدمات و فعالیت‌های سازمان بهزیستی</p>
-      </a>
+      <a class="link-card"
+         href="https://www.bank-melli.ir/"
+         target="_blank"
+         rel="noopener noreferrer">
 
-      <a class="link-card" href="https://www.redcrescent.ir/" target="_blank" rel="noopener noreferrer">
-        <h3>🚑 جمعیت هلال احمر</h3>
-        <p>اطلاعات و خدمات جمعیت هلال احمر</p>
-      </a>
+        <img src="https://www.google.com/s2/favicons?domain=bank-melli.ir&sz=64"
+             alt="آیکون بانک ملی ایران">
 
-      <a class="link-card" href="https://www.unicef.org/" target="_blank" rel="noopener noreferrer">
-        <h3>🌍 یونیسف</h3>
-        <p>اطلاعات جهانی درباره حقوق و حمایت از کودکان</p>
+        <div>
+          <h3>بانک ملی ایران</h3>
+          <p>ورود به وب‌سایت رسمی بانک ملی</p>
+        </div>
       </a>
 
     </div>
