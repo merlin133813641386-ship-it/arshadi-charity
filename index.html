@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNwT-vwtw" />
+  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNwT-vwtw">
 
-  <meta name="description" content="خیریه ارشدی؛ همراهی برای ساختن فردایی روشن‌تر و حمایت از کودکان و خانواده‌های نیازمند.">
+  <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است. همراهی برای حمایت از کودکان و خانواده‌های نیازمند.">
+
   <title>خیریه ارشدی | زندگی برای همه روشن است</title>
 
   <style>
@@ -35,12 +36,16 @@
     header {
       background: #123b2b;
       color: white;
-      padding: 18px 7%;
+      padding: 18px 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 12px #0002;
     }
 
     .brand {
@@ -52,11 +57,12 @@
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
     }
 
     nav a {
       font-size: 14px;
+      transition: color 0.2s;
     }
 
     nav a:hover {
@@ -64,8 +70,8 @@
     }
 
     .hero {
-      min-height: 480px;
-      padding: 90px 8%;
+      min-height: 470px;
+      padding: 85px 8%;
       background: linear-gradient(120deg, #123b2b, #245b40);
       color: white;
       display: flex;
@@ -100,6 +106,7 @@
 
     section {
       padding: 65px 8%;
+      scroll-margin-top: 85px;
     }
 
     .section-title {
@@ -156,6 +163,32 @@
       max-width: 700px;
       margin: auto;
       text-align: center;
+    }
+
+    .link-card {
+      display: block;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #e5dfce;
+      border-right: 4px solid #d7b76c;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 5px 18px #00000015;
+    }
+
+    .link-card h3 {
+      color: #174630;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .link-card p {
+      color: #777;
+      font-size: 13px;
     }
 
     form {
@@ -216,7 +249,7 @@
       color: #e7c77b;
     }
 
-    @media(max-width:600px) {
+    @media(max-width: 700px) {
       header {
         justify-content: center;
         text-align: center;
@@ -248,6 +281,7 @@
     <a href="#home">صفحه اصلی</a>
     <a href="#about">درباره ما</a>
     <a href="#activities">فعالیت‌ها</a>
+    <a href="#useful-links">لینک‌های مفید</a>
     <a href="#volunteer">همکاری</a>
     <a href="#contact">ارتباط با ما</a>
   </nav>
@@ -359,7 +393,38 @@
     </div>
   </section>
 
-  <section class="soft" id="contact">
+  <section class="soft" id="useful-links">
+    <div class="section-title">
+      <h2>لینک‌های مفید</h2>
+      <p>دسترسی آسان به وب‌سایت‌ها و منابع کاربردی</p>
+    </div>
+
+    <div class="cards">
+
+      <a class="link-card" href="https://www.gov.ir/" target="_blank" rel="noopener noreferrer">
+        <h3>🏛️ درگاه ملی دولت</h3>
+        <p>دسترسی به درگاه خدمات و اطلاعات دولت</p>
+      </a>
+
+      <a class="link-card" href="https://www.behzisti.ir/" target="_blank" rel="noopener noreferrer">
+        <h3>💚 سازمان بهزیستی کشور</h3>
+        <p>اطلاع از خدمات و فعالیت‌های سازمان بهزیستی</p>
+      </a>
+
+      <a class="link-card" href="https://www.redcrescent.ir/" target="_blank" rel="noopener noreferrer">
+        <h3>🚑 جمعیت هلال احمر</h3>
+        <p>اطلاعات و خدمات جمعیت هلال احمر</p>
+      </a>
+
+      <a class="link-card" href="https://www.unicef.org/" target="_blank" rel="noopener noreferrer">
+        <h3>🌍 یونیسف</h3>
+        <p>اطلاعات جهانی درباره حقوق و حمایت از کودکان</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="contact">
     <div class="section-title">
       <h2>ارتباط با ما</h2>
       <p>ما از شنیدن پیشنهادها و پیام‌های شما استقبال می‌کنیم.</p>
