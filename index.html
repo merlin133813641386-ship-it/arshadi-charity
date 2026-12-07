@@ -3,279 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNwT-vwtw">
-
-  <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است. همراهی برای حمایت از کودکان و خانواده‌های نیازمند.">
-
+  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
+  <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
   <title>خیریه ارشدی | زندگی برای همه روشن است</title>
 
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
       scroll-behavior: smooth;
     }
 
     body {
+      margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      background: #f8f7f1;
+      background: #f7f5ef;
       color: #26352d;
       line-height: 2;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
     header {
-      background: #123b2b;
+      background: #123d2b;
       color: white;
-      padding: 18px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 3px 12px #0002;
+      padding: 22px 15px;
+      text-align: center;
     }
 
-    .brand {
-      font-size: 23px;
-      font-weight: bold;
-      color: #e7c77b;
+    header h1 {
+      margin: 0;
+      color: #e5c779;
+      font-size: 30px;
+    }
+
+    header p {
+      margin: 5px 0 0;
     }
 
     nav {
+      background: #1b5039;
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 18px;
+      padding: 10px;
+      gap: 8px;
     }
 
     nav a {
+      color: white;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 6px;
       font-size: 14px;
-      transition: color 0.2s;
     }
 
     nav a:hover {
-      color: #e7c77b;
+      background: #d6b65d;
+      color: #173c2b;
     }
 
     .hero {
-      min-height: 470px;
-      padding: 85px 8%;
-      background: linear-gradient(120deg, #123b2b, #245b40);
+      background: linear-gradient(135deg, #16442f, #286344);
       color: white;
-      display: flex;
-      align-items: center;
       text-align: center;
-      justify-content: center;
+      padding: 85px 20px;
     }
 
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      color: #f0d48d;
-      margin-bottom: 15px;
+    .hero h2 {
+      color: #f0d58b;
+      font-size: 34px;
+      margin: 0 0 15px;
     }
 
     .hero p {
       font-size: 18px;
-      margin-bottom: 28px;
     }
 
-    .button {
-      display: inline-block;
-      background: #d7b76c;
-      color: #173a2b;
-      padding: 10px 28px;
-      border-radius: 7px;
-      font-weight: bold;
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px;
     }
 
     section {
-      padding: 65px 8%;
-      scroll-margin-top: 85px;
-    }
-
-    .section-title {
-      text-align: center;
       margin-bottom: 35px;
+      scroll-margin-top: 20px;
     }
 
-    .section-title h2 {
-      color: #174630;
-      font-size: 28px;
-    }
-
-    .section-title p {
-      color: #777;
-      margin-top: 8px;
-    }
-
-    .about {
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
+    section h2 {
+      color: #174b34;
+      border-bottom: 2px solid #d5b65d;
+      padding-bottom: 10px;
+      display: inline-block;
     }
 
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
+      gap: 18px;
+      margin-top: 20px;
     }
 
     .card {
       background: white;
-      padding: 28px 22px;
+      padding: 22px;
       border-radius: 12px;
-      box-shadow: 0 4px 18px #0000000c;
-      text-align: center;
-      border-bottom: 3px solid #d7b76c;
-    }
-
-    .card .symbol {
-      font-size: 38px;
-      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     }
 
     .card h3 {
-      color: #174630;
-      margin-bottom: 10px;
+      color: #1b5039;
+      margin-top: 0;
     }
 
-    .soft {
-      background: #eeeee5;
-    }
-
-    .contact {
-      max-width: 700px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .link-card {
+    .useful-link {
       display: flex;
       align-items: center;
-      gap: 15px;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      border: 1px solid #e5dfce;
-      border-right: 4px solid #d7b76c;
-      transition: transform 0.2s, box-shadow 0.2s;
+      gap: 10px;
+      color: #174b34;
+      text-decoration: none;
+      font-weight: bold;
     }
 
-    .link-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 5px 18px #00000015;
+    .useful-link:hover {
+      color: #a17b23;
     }
 
-    .link-card img {
-      width: 42px;
-      height: 42px;
+    .useful-link img {
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
-    .link-card h3 {
-      color: #174630;
-      margin-bottom: 5px;
-      font-size: 16px;
-    }
-
-    .link-card p {
-      color: #777;
-      font-size: 13px;
-    }
-
     form {
-      text-align: right;
-      margin-top: 25px;
-    }
-
-    label {
-      display: block;
-      margin: 12px 0 5px;
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     }
 
     input, textarea {
       width: 100%;
       padding: 12px;
+      margin: 8px 0 15px;
       border: 1px solid #ccc;
       border-radius: 7px;
       font-family: inherit;
-      font-size: 15px;
-      background: white;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    button {
-      margin-top: 15px;
-      padding: 11px 25px;
-      border: 0;
-      border-radius: 7px;
-      background: #174630;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .notice {
-      background: #fff5dc;
-      border-right: 4px solid #d7b76c;
-      padding: 18px;
-      border-radius: 6px;
-      margin-top: 25px;
       font-size: 14px;
     }
 
-    footer {
-      background: #102f23;
-      color: #eee;
-      text-align: center;
-      padding: 28px 15px;
+    button {
+      background: #1b5039;
+      color: white;
+      border: none;
+      padding: 11px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #286344;
+    }
+
+    .notice {
+      background: #fff7df;
+      border-right: 4px solid #d5b65d;
+      padding: 12px;
+      border-radius: 5px;
       font-size: 13px;
+      margin-top: 15px;
     }
 
-    footer strong {
-      color: #e7c77b;
+    footer {
+      background: #123d2b;
+      color: white;
+      text-align: center;
+      padding: 22px 10px;
+      margin-top: 30px;
     }
 
-    @media(max-width: 700px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
+    footer p {
+      margin: 5px;
+    }
 
-      nav {
-        justify-content: center;
-        gap: 12px;
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 24px;
       }
 
       .hero {
-        min-height: 400px;
-        padding: 65px 7%;
+        padding: 60px 15px;
       }
 
-      section {
-        padding: 48px 6%;
+      .hero h2 {
+        font-size: 26px;
+      }
+
+      nav a {
+        font-size: 12px;
+        padding: 6px 9px;
       }
     }
   </style>
@@ -283,8 +211,10 @@
 
 <body>
 
-<header>
-  <div class="brand">خیریه ارشدی</div>
+  <header id="home">
+    <h1>خیریه ارشدی</h1>
+    <p>زندگی برای همه روشن است</p>
+  </header>
 
   <nav>
     <a href="#home">صفحه اصلی</a>
@@ -294,171 +224,112 @@
     <a href="#volunteer">همکاری</a>
     <a href="#contact">ارتباط با ما</a>
   </nav>
-</header>
 
-<main>
+  <div class="hero">
+    <h2>زندگی برای همه روشن است</h2>
+    <p>با همدلی و همراهی، می‌توانیم چراغ امید را در زندگی دیگران روشن کنیم.</p>
+  </div>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>زندگی برای همه روشن است</h1>
+  <main class="container">
+
+    <section id="about">
+      <h2>درباره ما</h2>
       <p>
-        گاهی یک قدم کوچک، می‌تواند آغاز تغییری بزرگ
-        در زندگی یک انسان باشد.
-        در کنار هم می‌توانیم امید را گسترش دهیم.
+        خیریه ارشدی با هدف ترویج فرهنگ نیکوکاری، همدلی و حمایت از
+        نیازمندان فعالیت می‌کند. باور ما این است که با همکاری و
+        مشارکت افراد جامعه، می‌توان گام‌های ارزشمندی برای ساختن
+        آینده‌ای بهتر برداشت.
       </p>
+    </section>
 
-      <a class="button" href="#about">
-        با ما بیشتر آشنا شوید
-      </a>
-    </div>
-  </section>
+    <section id="activities">
+      <h2>فعالیت‌های خیریه</h2>
 
-  <section id="about">
-    <div class="section-title">
-      <h2>درباره خیریه ارشدی</h2>
-      <p>همراهی برای ساختن روزهایی بهتر</p>
-    </div>
+      <div class="cards">
+        <div class="card">
+          <h3>حمایت از کودکان</h3>
+          <p>تلاش برای ایجاد فرصت‌های بهتر آموزشی و رفاهی برای کودکان نیازمند.</p>
+        </div>
 
-    <div class="about">
-      <p>
-        خیریه ارشدی با هدف ترویج همدلی،
-        حمایت از انسان‌های نیازمند و گسترش فرهنگ نیکوکاری شکل گرفته است.
-        باور داریم که هیچ انسانی نباید در سختی‌ها تنها بماند
-        و هر فرد می‌تواند سهمی در روشن‌تر شدن زندگی دیگران داشته باشد.
-      </p>
-    </div>
-  </section>
+        <div class="card">
+          <h3>حمایت از خانواده‌ها</h3>
+          <p>همراهی با خانواده‌های نیازمند و تلاش برای کاهش مشکلات معیشتی آن‌ها.</p>
+        </div>
 
-  <section class="soft" id="activities">
-    <div class="section-title">
-      <h2>حوزه‌های فعالیت</h2>
-      <p>در مسیر حمایت و مهربانی</p>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="symbol">👧</div>
-        <h3>حمایت از کودکان</h3>
-        <p>
-          تلاش برای فراهم کردن فرصت‌های بهتر آموزشی،
-          رفاهی و اجتماعی برای کودکان نیازمند.
-        </p>
+        <div class="card">
+          <h3>گسترش نیکوکاری</h3>
+          <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="symbol">🏠</div>
-        <h3>حمایت از خانواده‌ها</h3>
-        <p>
-          توجه به خانواده‌های کم‌برخوردار و تلاش
-          برای کاهش دشواری‌های زندگی آنان.
-        </p>
+    <section id="useful-links">
+      <h2>لینک‌های مفید</h2>
+      <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
+
+      <div class="cards">
+
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.sqev.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.sqev.ir/portal/picture/?235628/95/350/logo"
+              alt="لوگوی صندوق قرض‌الحسنه امداد ولایت">
+            <span>صندوق قرض‌الحسنه امداد ولایت</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.bank-melli.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg"
+              alt="لوگوی بانک ملی ایران">
+            <span>بانک ملی ایران</span>
+          </a>
+        </div>
+
       </div>
+    </section>
 
-      <div class="card">
-        <div class="symbol">🤝</div>
-        <h3>گسترش نیکوکاری</h3>
-        <p>
-          ترویج مشارکت داوطلبانه و فرهنگ کمک‌رسانی
-          با حفظ احترام و کرامت انسان‌ها.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="volunteer">
-    <div class="section-title">
+    <section id="volunteer">
       <h2>دعوت به همکاری</h2>
-      <p>مهربانی با همراهی شما گسترده‌تر می‌شود</p>
-    </div>
-
-    <div class="contact">
-      <p>
-        اگر علاقه‌مند به همکاری داوطلبانه با خیریه ارشدی هستید،
-        می‌توانید اطلاعات خود را در فرم زیر وارد کنید.
-      </p>
+      <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
 
       <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
-
         <label for="name">نام و نام خانوادگی</label>
-        <input id="name" type="text" placeholder="نام شما">
+        <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
 
         <label for="phone">شماره تماس</label>
-        <input id="phone" type="tel" placeholder="شماره تماس">
+        <input id="phone" type="tel" placeholder="شماره تماس خود را وارد کنید" required>
 
-        <label for="message">پیام شما</label>
-        <textarea id="message" placeholder="توضیحات یا زمینه همکاری موردنظر"></textarea>
+        <label for="message">توضیحات</label>
+        <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
 
-        <button type="submit">ثبت درخواست آزمایشی</button>
+        <button type="submit">ارسال درخواست</button>
       </form>
 
       <div class="notice">
-        توجه: فرم فعلاً نمایشی است و اطلاعات واردشده
-        در جایی ذخیره نمی‌شود.
-        برای دریافت واقعی درخواست‌ها باید سامانه ثبت اطلاعات راه‌اندازی شود.
+        توجه: این فرم در حال حاضر نمایشی و آزمایشی است و اطلاعاتی را ذخیره یا ارسال نمی‌کند.
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="soft" id="useful-links">
-    <div class="section-title">
-      <h2>لینک‌های مفید</h2>
-      <p>دسترسی آسان به وب‌سایت‌های بانکی</p>
-    </div>
-
-    <div class="cards">
-
-      <a class="link-card"
-         href="https://www.sqev.ir/"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="https://www.google.com/s2/favicons?domain=sqev.ir&sz=64"
-             alt="آیکون صندوق قرض‌الحسنه امداد ولایت">
-
-        <div>
-          <h3>صندوق قرض‌الحسنه امداد ولایت</h3>
-          <p>ورود به وب‌سایت رسمی صندوق</p>
-        </div>
-      </a>
-
-      <a class="link-card"
-         href="https://www.bank-melli.ir/"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="https://www.google.com/s2/favicons?domain=bank-melli.ir&sz=64"
-             alt="آیکون بانک ملی ایران">
-
-        <div>
-          <h3>بانک ملی ایران</h3>
-          <p>ورود به وب‌سایت رسمی بانک ملی</p>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-title">
+    <section id="contact">
       <h2>ارتباط با ما</h2>
-      <p>ما از شنیدن پیشنهادها و پیام‌های شما استقبال می‌کنیم.</p>
-    </div>
+      <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
+    </section>
 
-    <div class="contact">
-      <p>
-        اطلاعات رسمی تماس و راه‌های ارتباطی خیریه
-        پس از تکمیل و تأیید منتشر خواهد شد.
-      </p>
-    </div>
-  </section>
+  </main>
 
-</main>
-
-<footer>
-  <p><strong>خیریه ارشدی</strong></p>
-  <p>زندگی برای همه روشن است</p>
-  <p>© تمامی حقوق این وب‌سایت محفوظ است.</p>
-</footer>
+  <footer>
+    <p>خیریه ارشدی</p>
+    <p>زندگی برای همه روشن است</p>
+    <p>تمامی حقوق محفوظ است.</p>
+  </footer>
 
 </body>
 </html>
