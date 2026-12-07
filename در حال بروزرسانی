@@ -4,332 +4,402 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#123d2b">
+
   <title>خیریه ارشدی | در حال بروزرسانی</title>
 
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
       font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(145deg, #102e22, #1d563b);
-      color: white;
+      background: linear-gradient(135deg, #0b241a, #173f2d, #0b241a);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 25px;
-      text-align: center;
+      overflow-x: hidden;
     }
 
     .container {
       width: 100%;
-      max-width: 650px;
-      padding: 35px 25px;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 22px;
-      background: rgba(255,255,255,0.07);
-      box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+      max-width: 850px;
+      text-align: center;
     }
 
-    .logo {
-      color: #e7c879;
-      font-size: 25px;
-      font-weight: bold;
-      margin-bottom: 5px;
+    .header {
+      background: linear-gradient(135deg, #145638, #1d7049);
+      border: 1px solid rgba(218, 180, 90, 0.6);
+      border-radius: 20px;
+      padding: 25px 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
     }
 
-    .subtitle {
-      color: #d6e5db;
-      font-size: 14px;
-      margin-top: 0;
+    .header h1 {
+      color: #e8c879;
+      font-size: 30px;
+      margin-bottom: 12px;
     }
 
-    h1 {
-      color: #f0d58b;
-      font-size: 29px;
-      margin: 20px 0 10px;
-    }
-
-    .description {
-      color: #edf4ef;
+    .header p {
+      color: #f2f2e9;
       font-size: 15px;
-      line-height: 2.2;
-      margin: 10px auto;
+      line-height: 2;
     }
 
-    /* تصویر متحرک ساخت و ساز */
+    .main-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 22px;
+      padding: 30px 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
 
+    .main-card h2 {
+      color: #e8c879;
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .main-card .description {
+      color: #e4e9e3;
+      line-height: 2;
+      font-size: 15px;
+    }
+
+    /* محوطه انیمیشن */
     .construction {
       position: relative;
-      height: 245px;
-      max-width: 420px;
-      margin: 25px auto 15px;
+      width: 100%;
+      max-width: 580px;
+      height: 300px;
+      margin: 30px auto 25px;
       overflow: hidden;
-      border-radius: 16px;
-      background: linear-gradient(#b8d9e8 0%, #e8e4c9 75%);
+      border-radius: 18px;
+      background: linear-gradient(#b8d7d0 0%, #e1e9d8 75%, #a9b79d 100%);
     }
 
     .sun {
       position: absolute;
-      top: 20px;
-      left: 35px;
-      width: 42px;
-      height: 42px;
-      background: #f8d77b;
+      width: 55px;
+      height: 55px;
       border-radius: 50%;
-      box-shadow: 0 0 25px rgba(248,215,123,0.7);
+      background: #f6d77e;
+      top: 28px;
+      left: 45px;
+      box-shadow: 0 0 35px rgba(246,215,126,0.7);
     }
 
-    .crane-base {
+    .cloud {
       position: absolute;
-      bottom: 35px;
-      right: 45px;
-      width: 13px;
-      height: 175px;
-      background: #d49b32;
+      width: 75px;
+      height: 20px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 30px;
+      top: 55px;
+      left: 145px;
+      animation: cloudMove 8s ease-in-out infinite alternate;
     }
 
-    .crane-arm {
-      position: absolute;
-      top: 35px;
-      right: 45px;
-      width: 245px;
-      height: 10px;
-      background: #d49b32;
-      transform-origin: right center;
-      animation: craneMove 4s ease-in-out infinite alternate;
-    }
-
-    .crane-arm::after {
+    .cloud::before,
+    .cloud::after {
       content: "";
       position: absolute;
-      left: 25px;
-      top: 9px;
-      height: 65px;
-      width: 4px;
-      background: #76552a;
+      background: inherit;
+      border-radius: 50%;
     }
 
-    .crane-support {
-      position: absolute;
-      top: 44px;
-      right: 55px;
-      width: 85px;
-      height: 85px;
-      border-top: 4px solid #bd8426;
-      border-left: 4px solid #bd8426;
-      transform: rotate(45deg);
+    .cloud::before {
+      width: 30px;
+      height: 30px;
+      top: -13px;
+      left: 12px;
     }
 
+    .cloud::after {
+      width: 38px;
+      height: 38px;
+      top: -19px;
+      right: 12px;
+    }
+
+    @keyframes cloudMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(65px); }
+    }
+
+    /* ساختمان */
     .building {
       position: absolute;
-      bottom: 35px;
-      left: 45px;
-      width: 145px;
-      height: 105px;
-      background: #d5ad76;
-      border: 5px solid #a87c4c;
+      bottom: 38px;
+      right: 155px;
+      width: 210px;
+      height: 175px;
+      background: #c5b99d;
+      border: 5px solid #82745d;
+      border-bottom: none;
+      animation: buildingAppear 3s ease-in-out infinite alternate;
     }
 
-    .building::before {
-      content: "";
+    @keyframes buildingAppear {
+      from { height: 145px; }
+      to { height: 175px; }
+    }
+
+    .roof {
       position: absolute;
-      top: -19px;
-      left: -5px;
-      width: 145px;
-      height: 15px;
-      background: #a87c4c;
+      width: 220px;
+      height: 12px;
+      background: #77664e;
+      top: -12px;
+      left: -10px;
     }
 
     .window {
       position: absolute;
-      top: 18px;
-      width: 25px;
-      height: 28px;
-      background: #8bc3d1;
-      border: 3px solid #9a7046;
+      width: 37px;
+      height: 43px;
+      background: #8fc4c1;
+      border: 4px solid #786d59;
     }
 
-    .window.one {
-      left: 15px;
-    }
+    .window.one { top: 25px; right: 22px; }
+    .window.two { top: 25px; left: 22px; }
+    .window.three { top: 95px; right: 22px; }
+    .window.four { top: 95px; left: 22px; }
 
-    .window.two {
-      left: 57px;
-    }
-
-    .window.three {
-      left: 99px;
+    .window::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 100%;
+      background: #786d59;
+      left: 50%;
     }
 
     .door {
       position: absolute;
       bottom: 0;
-      right: 53px;
-      width: 30px;
-      height: 45px;
-      background: #795535;
+      left: 82px;
+      width: 42px;
+      height: 58px;
+      background: #72523a;
+      border: 3px solid #4d3928;
+      border-bottom: none;
     }
 
+    /* جرثقیل */
+    .crane {
+      position: absolute;
+      top: 35px;
+      left: 70px;
+      width: 8px;
+      height: 185px;
+      background: #d29b31;
+      transform-origin: bottom;
+    }
+
+    .crane::before {
+      content: "";
+      position: absolute;
+      width: 175px;
+      height: 9px;
+      background: #d29b31;
+      top: 0;
+      left: 0;
+      transform: rotate(-7deg);
+      transform-origin: left;
+    }
+
+    .crane::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 55px;
+      background: #d29b31;
+      top: 8px;
+      left: 145px;
+      transform: rotate(-7deg);
+      transform-origin: top;
+    }
+
+    .crane-cable {
+      position: absolute;
+      top: 42px;
+      left: 208px;
+      width: 2px;
+      height: 85px;
+      background: #4b4b42;
+      animation: cableMove 3s ease-in-out infinite alternate;
+    }
+
+    .hook {
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      width: 13px;
+      height: 13px;
+      border: 3px solid #4b4b42;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    @keyframes cableMove {
+      from { height: 65px; }
+      to { height: 95px; }
+    }
+
+    /* کارگر */
     .worker {
       position: absolute;
-      bottom: 35px;
-      right: 205px;
-      width: 35px;
-      height: 75px;
+      bottom: 37px;
+      left: 75px;
+      width: 25px;
+      height: 60px;
       animation: workerMove 2s ease-in-out infinite alternate;
     }
 
-    .head {
+    .worker-head {
       position: absolute;
       top: 0;
-      left: 8px;
-      width: 20px;
-      height: 20px;
-      background: #e8b88d;
+      left: 5px;
+      width: 17px;
+      height: 17px;
+      background: #d59b72;
       border-radius: 50%;
     }
 
-    .helmet {
+    .worker-head::before {
+      content: "";
       position: absolute;
-      top: -5px;
-      left: 4px;
-      width: 28px;
-      height: 11px;
-      background: #e8b72e;
-      border-radius: 15px 15px 3px 3px;
-      z-index: 2;
+      width: 23px;
+      height: 7px;
+      background: #e6b83f;
+      border-radius: 10px 10px 3px 3px;
+      top: -4px;
+      left: -3px;
     }
 
-    .body-worker {
+    .worker-body {
       position: absolute;
-      top: 20px;
-      left: 7px;
-      width: 23px;
-      height: 34px;
-      background: #ed8b32;
+      top: 17px;
+      left: 3px;
+      width: 21px;
+      height: 27px;
+      background: #e58b32;
       border-radius: 5px;
     }
 
-    .leg {
+    .worker-body::before,
+    .worker-body::after {
+      content: "";
       position: absolute;
-      top: 51px;
-      width: 8px;
-      height: 23px;
-      background: #344b48;
-      border-radius: 4px;
+      bottom: -16px;
+      width: 6px;
+      height: 19px;
+      background: #354d44;
     }
 
-    .leg.left {
-      left: 8px;
+    .worker-body::before { left: 2px; }
+    .worker-body::after { right: 2px; }
+
+    @keyframes workerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(12px); }
     }
 
-    .leg.right {
-      left: 21px;
-    }
-
+    /* زمین و مصالح */
     .ground {
       position: absolute;
       bottom: 0;
       width: 100%;
-      height: 35px;
-      background: #9c875b;
+      height: 38px;
+      background: #8d795b;
     }
 
-    .block {
+    .brick {
       position: absolute;
-      bottom: 35px;
-      right: 15px;
-      width: 35px;
-      height: 25px;
-      background: #b96e43;
-      border: 2px solid #875035;
-      animation: blockMove 3s ease-in-out infinite;
+      bottom: 38px;
+      width: 34px;
+      height: 16px;
+      background: #b65f43;
+      border: 2px solid #87442f;
+      animation: brickMove 3s ease-in-out infinite alternate;
     }
 
-    .block.two {
-      right: 52px;
-      animation-delay: 0.6s;
+    .brick.one { left: 30px; }
+    .brick.two { left: 70px; bottom: 55px; }
+    .brick.three { right: 25px; }
+
+    @keyframes brickMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
     }
 
-    .block.three {
-      right: 89px;
-      animation-delay: 1.2s;
+    .loading-text {
+      color: #e8c879;
+      font-size: 14px;
+      margin-top: 20px;
     }
 
-    @keyframes craneMove {
-      from { transform: rotate(-2deg); }
-      to { transform: rotate(3deg); }
-    }
-
-    @keyframes workerMove {
-      from { transform: translateX(0); }
-      to { transform: translateX(-8px); }
-    }
-
-    @keyframes blockMove {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-13px); }
-    }
-
-    .loading {
-      width: 180px;
-      height: 7px;
-      margin: 25px auto;
-      background: rgba(255,255,255,0.2);
+    .loading-bar {
+      width: 85%;
+      max-width: 350px;
+      height: 9px;
+      background: rgba(255,255,255,0.16);
       border-radius: 20px;
+      margin: 15px auto 0;
       overflow: hidden;
     }
 
-    .loading span {
+    .loading-bar span {
       display: block;
-      width: 40%;
+      width: 35%;
       height: 100%;
-      background: #e7c879;
+      background: #d9b45c;
       border-radius: 20px;
-      animation: loading 1.5s ease-in-out infinite;
+      animation: loading 2s ease-in-out infinite alternate;
     }
 
     @keyframes loading {
-      from { transform: translateX(250%); }
-      to { transform: translateX(-250%); }
+      from { transform: translateX(0); }
+      to { transform: translateX(185%); }
     }
 
-    .return-message {
-      color: #f0d58b;
-      font-size: 14px;
-      margin-top: 15px;
-    }
-
-    .footer {
-      color: #b9d0c0;
+    footer {
+      color: #c5d0c8;
       font-size: 12px;
-      margin-top: 30px;
+      margin-top: 25px;
+      line-height: 2;
     }
 
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 23px;
+    @media (max-width: 600px) {
+      body { padding: 15px; }
+
+      .header h1 { font-size: 24px; }
+      .main-card h2 { font-size: 22px; }
+      .construction { height: 260px; }
+
+      .building {
+        right: 90px;
+        transform: scale(0.85);
+        transform-origin: bottom right;
       }
 
-      .construction {
-        height: 220px;
-        transform: scale(0.95);
+      .crane {
+        left: 35px;
+        transform: scale(0.85);
+        transform-origin: bottom left;
       }
 
-      .container {
-        padding: 25px 15px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
+      .crane-cable { left: 173px; }
     }
   </style>
 </head>
@@ -338,58 +408,69 @@
 
   <main class="container">
 
-    <div class="logo">خیریه ارشدی</div>
-    <p class="subtitle">زندگی برای همه روشن است</p>
+    <header class="header">
+      <h1>خیریه ارشدی</h1>
+      <p>زندگی برای همه روشن است</p>
+    </header>
 
-    <div class="construction">
+    <section class="main-card">
 
-      <div class="sun"></div>
+      <h2>سایت در حال بروزرسانی است</h2>
 
-      <div class="crane-base"></div>
-      <div class="crane-arm"></div>
-      <div class="crane-support"></div>
+      <p class="description">
+        در حال آماده‌سازی و بهبود بخش‌های مختلف وب‌سایت هستیم.
+        به‌زودی با امکانات بهتر و ظاهری جدید بازخواهیم گشت.
+      </p>
 
-      <div class="building">
-        <div class="window one"></div>
-        <div class="window two"></div>
-        <div class="window three"></div>
-        <div class="door"></div>
+      <div class="construction">
+
+        <div class="sun"></div>
+        <div class="cloud"></div>
+
+        <div class="crane"></div>
+        <div class="crane-cable">
+          <div class="hook"></div>
+        </div>
+
+        <div class="building">
+          <div class="roof"></div>
+          <div class="window one"></div>
+          <div class="window two"></div>
+          <div class="window three"></div>
+          <div class="window four"></div>
+          <div class="door"></div>
+        </div>
+
+        <div class="worker">
+          <div class="worker-head"></div>
+          <div class="worker-body"></div>
+        </div>
+
+        <div class="brick one"></div>
+        <div class="brick two"></div>
+        <div class="brick three"></div>
+
+        <div class="ground"></div>
+
       </div>
 
-      <div class="worker">
-        <div class="helmet"></div>
-        <div class="head"></div>
-        <div class="body-worker"></div>
-        <div class="leg left"></div>
-        <div class="leg right"></div>
+      <p class="description">
+        از شکیبایی و همراهی شما سپاسگزاریم.
+      </p>
+
+      <div class="loading-text">در حال آماده‌سازی وب‌سایت...</div>
+
+      <div class="loading-bar">
+        <span></span>
       </div>
 
-      <div class="block"></div>
-      <div class="block two"></div>
-      <div class="block three"></div>
-      <div class="ground"></div>
+    </section>
 
-    </div>
-
-    <h1>سایت در حال بروزرسانی است</h1>
-
-    <p class="description">
-      در حال انجام تغییرات و بهبود بخش‌های مختلف سایت هستیم.
+    <footer>
+      © تمامی حقوق برای خیریه ارشدی محفوظ است.
       <br>
-      به‌زودی با امکانات بهتر در کنار شما خواهیم بود.
-    </p>
-
-    <div class="loading">
-      <span></span>
-    </div>
-
-    <div class="return-message">
-      لطفاً کمی بعد دوباره مراجعه کنید.
-    </div>
-
-    <div class="footer">
-      © تمامی حقوق متعلق به خیریه ارشدی است.
-    </div>
+      زندگی برای همه روشن است
+    </footer>
 
   </main>
 
