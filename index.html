@@ -29,6 +29,30 @@
       color: white;
       padding: 22px 15px;
       text-align: center;
+      position: relative;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo {
+      position: absolute;
+      right: max(18px, calc((100% - 1050px) / 2));
+      top: 50%;
+      transform: translateY(-50%);
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fffdf6;
+      border: 2px solid #e5c779;
+      padding: 2px;
+    }
+
+    .header-title {
+      text-align: center;
+      padding: 0 100px;
     }
 
     header h1 {
@@ -382,8 +406,27 @@
     }
 
     @media (max-width: 600px) {
+      header {
+        min-height: 94px;
+        padding: 15px 10px;
+      }
+
+      .header-logo {
+        width: 55px;
+        height: 55px;
+        right: 12px;
+      }
+
+      .header-title {
+        padding: 0 68px;
+      }
+
       header h1 {
-        font-size: 24px;
+        font-size: 20px;
+      }
+
+      header p {
+        font-size: 12px;
       }
 
       .hero {
@@ -424,8 +467,15 @@
 <body>
 
   <header id="home">
-    <h1>خیریه ارشدی</h1>
-    <p>زندگی برای همه روشن است</p>
+    <img
+      class="header-logo"
+      src="data:image/jpeg;base64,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"
+      alt="نشان خیریه ارشدی">
+
+    <div class="header-title">
+      <h1>خیریه ارشدی</h1>
+      <p>زندگی برای همه روشن است</p>
+    </div>
   </header>
 
   <nav>
