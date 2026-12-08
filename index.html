@@ -85,16 +85,6 @@
       white-space: nowrap;
     }
 
-    .new-badge {
-      font-size: 10px;
-      background: #e53935;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 0 8px;
-      line-height: 1.8;
-      white-space: nowrap;
-    }
-
     .hero {
       background: linear-gradient(135deg, #16442f, #286344);
       color: white;
@@ -110,40 +100,6 @@
 
     .hero p {
       font-size: 18px;
-    }
-
-    /* کادر سبز اطلاع‌رسانی بروزرسانی سایت */
-    .update-banner {
-      background: #2e7d32;
-      color: #ffffff;
-      text-align: center;
-      padding: 15px 20px;
-      margin: 22px auto 0;
-      width: calc(100% - 30px);
-      max-width: 1050px;
-      border-radius: 10px;
-      border: 1px solid #1b5e20;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-      font-size: 16px;
-      font-weight: bold;
-      line-height: 2;
-    }
-
-    /* کادر زرد اطلاع‌رسانی زمان بروزرسانی */
-    .update-warning {
-      background: #fff3cd;
-      color: #856404;
-      text-align: center;
-      padding: 15px 20px;
-      margin: 12px auto 0;
-      width: calc(100% - 30px);
-      max-width: 1050px;
-      border-radius: 10px;
-      border: 1px solid #ffe08a;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      font-size: 15px;
-      font-weight: bold;
-      line-height: 2;
     }
 
     .container {
@@ -190,7 +146,6 @@
       color: #174b34;
       text-decoration: none;
       font-weight: bold;
-      flex-wrap: wrap;
     }
 
     .useful-link:hover {
@@ -247,100 +202,66 @@
     }
 
     /* بخش اخبار */
+    .news-section {
+      margin-bottom: 35px;
+    }
+
     .news-card {
       background: #ffffff;
-      border: 1px solid #e6d9d9;
-      border-right: 5px solid #c62828;
-      border-radius: 12px;
-      padding: 22px;
-      margin-top: 20px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border: 1px solid #eadfca;
+      border-right: 5px solid #d93636;
+      border-radius: 13px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
     }
 
-    .news-card h3 {
-      color: #b71c1c;
-      margin-top: 0;
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #eeeeee;
     }
 
-    .news-card p {
-      color: #333333;
-      line-height: 2.2;
-      margin-bottom: 0;
+    .news-title {
+      color: #174b34;
+      font-size: 19px;
+      font-weight: bold;
     }
 
-    .news-date {
-      display: inline-block;
-      background: #ffebee;
-      color: #b71c1c;
-      padding: 3px 12px;
+    .news-badge {
+      background: #ffebeb;
+      color: #c62828;
+      padding: 4px 13px;
       border-radius: 20px;
       font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    /* بخش بهداشت */
-    .health-alert {
-      background: #fff0f0;
-      color: #a40000;
-      border: 2px solid #d32f2f;
-      border-right: 7px solid #c62828;
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 20px;
       font-weight: bold;
-      font-size: 16px;
-      line-height: 2.2;
-      box-shadow: 0 3px 12px rgba(198,40,40,0.10);
     }
 
-    .health-alert h3 {
-      color: #b71c1c;
-      margin: 0 0 10px;
-      font-size: 19px;
-    }
-
-    /* بخش تقویم */
-    .calendar-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .calendar-item {
-      background: #ffffff;
-      border: 1px solid #e8e2d5;
-      border-right: 5px solid #1b5039;
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-      transition: transform 0.2s ease;
-    }
-
-    .calendar-item:hover {
-      transform: translateY(-3px);
-    }
-
-    .calendar-date {
-      display: inline-block;
-      background: #e9f2eb;
-      color: #174b34;
-      border-radius: 20px;
-      padding: 3px 12px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .calendar-item h3 {
-      color: #26352d;
+    .news-content {
+      padding: 14px 0;
+      color: #333333;
       font-size: 15px;
-      margin: 5px 0 0;
+      line-height: 2.3;
     }
 
-    .calendar-intro {
-      color: #666;
-      margin-top: 10px;
+    .news-content h3 {
+      color: #b71c1c;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .news-content p {
+      margin: 8px 0;
+    }
+
+    .news-footer {
+      border-top: 1px solid #eeeeee;
+      padding-top: 10px;
+      color: #888888;
+      font-size: 12px;
     }
 
     footer {
@@ -373,23 +294,12 @@
         padding: 6px 9px;
       }
 
-      .update-banner {
-        font-size: 14px;
-        padding: 12px;
-      }
-
-      .update-warning {
-        font-size: 13px;
-        padding: 12px;
-      }
-
-      .health-alert {
-        font-size: 14px;
+      .news-card {
         padding: 15px;
       }
 
-      .calendar-list {
-        grid-template-columns: 1fr;
+      .news-title {
+        font-size: 16px;
       }
     }
   </style>
@@ -427,7 +337,7 @@
 
     <a href="#news">
       <span class="nav-icon">📰</span>
-      اخبار <span class="new-badge">(جدید)</span>
+      اخبار
     </a>
 
     <button type="button" onclick="comingSoon('آرشیو')">
@@ -439,16 +349,6 @@
       <span class="nav-icon">📅</span>
       رویداد <span class="coming-soon">(به‌زودی)</span>
     </button>
-
-    <a href="#health">
-      <span class="nav-icon">🩺</span>
-      بهداشت <span class="new-badge">(جدید)</span>
-    </a>
-
-    <a href="#calendar">
-      <span class="nav-icon">📅</span>
-      تقویم <span class="new-badge">(جدید)</span>
-    </a>
   </nav>
 
   <div class="hero">
@@ -456,18 +356,40 @@
     <p>با همدلی و همراهی، می‌توانیم چراغ امید را در زندگی دیگران روشن کنیم.</p>
   </div>
 
-  <!-- پیام موفقیت بروزرسانی سایت -->
-  <div class="update-banner" role="status">
-    سایت بروزرسانی شد.
-  </div>
-
-  <!-- اطلاعیه زردرنگ زمان بروزرسانی -->
-  <div class="update-warning" role="status">
-    سایت در تاریخ ۱۷ آذر ۱۴۰۵ ساعت ۱۳:۱۵ الی ۱۳:۳۰ در حال بروزرسانی است؛ ممکن است با خطا مواجه شوید، از صبر و شکیبایی شما سپاسگزاریم.
-  </div>
-
   <main class="container">
 
+    <!-- اخبار -->
+    <section id="news" class="news-section">
+      <h2>اخبار و اطلاعیه‌ها</h2>
+
+      <div class="news-card">
+
+        <div class="news-header">
+          <span class="news-title">📰 اطلاعیه تعطیلی مدارس، دانشگاه‌ها و ادارات</span>
+          <span class="news-badge">اطلاعیه فوری</span>
+        </div>
+
+        <div class="news-content">
+          <h3>سخنگوی دولت:</h3>
+
+          <p>
+            تمام مقاطع تحصیلی مدارس و دانشگاه‌ها و ادارات فردا
+            چهارشنبه ۱۸ آذر ۱۴۰۵ تعطیل می‌باشد.
+          </p>
+
+          <p>
+            شعب بانک‌ها به صورت کشیک فعال هستند.
+          </p>
+        </div>
+
+        <div class="news-footer">
+          تاریخ اطلاعیه: چهارشنبه ۱۸ آذر ۱۴۰۵
+        </div>
+
+      </div>
+    </section>
+
+    <!-- درباره ما -->
     <section id="about">
       <h2>درباره ما</h2>
       <p>
@@ -478,10 +400,12 @@
       </p>
     </section>
 
+    <!-- فعالیت‌ها -->
     <section id="activities">
       <h2>فعالیت‌های خیریه</h2>
 
       <div class="cards">
+
         <div class="card">
           <h3>حمایت از کودکان</h3>
           <p>تلاش برای ایجاد فرصت‌های بهتر آموزشی و رفاهی برای کودکان نیازمند.</p>
@@ -496,9 +420,11 @@
           <h3>گسترش نیکوکاری</h3>
           <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
         </div>
+
       </div>
     </section>
 
+    <!-- لینک‌های مفید -->
     <section id="useful-links">
       <h2>لینک‌های مفید</h2>
       <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
@@ -510,9 +436,11 @@
              href="https://www.sqev.ir/"
              target="_blank"
              rel="noopener noreferrer">
+
             <img
               src="https://www.sqev.ir/portal/picture/?235628/95/350/logo"
               alt="لوگوی صندوق قرض‌الحسنه امداد ولایت">
+
             <span>صندوق قرض‌الحسنه امداد ولایت</span>
           </a>
         </div>
@@ -522,35 +450,29 @@
              href="https://www.bank-melli.ir/"
              target="_blank"
              rel="noopener noreferrer">
+
             <img
               src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg"
               alt="لوگوی بانک ملی ایران">
-            <span>بانک ملی ایران</span>
-          </a>
-        </div>
 
-        <!-- بانک سپه -->
-        <div class="card">
-          <a class="useful-link"
-             href="https://sphbank.ir/"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzCGMwvmsBh5zHfdo0Wzc2mC1wGHBitHk1rbQT8uIGg&s=10"
-              alt="لوگوی بانک سپه">
-            <span>بانک سپه</span>
-            <span class="new-badge">(جدید)</span>
+            <span>بانک ملی ایران</span>
           </a>
         </div>
 
       </div>
     </section>
 
+    <!-- همکاری -->
     <section id="volunteer">
       <h2>دعوت به همکاری</h2>
-      <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
+
+      <p>
+        اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید،
+        می‌توانید فرم زیر را تکمیل کنید.
+      </p>
 
       <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
+
         <label for="name">نام و نام خانوادگی</label>
         <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
 
@@ -561,6 +483,7 @@
         <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
 
         <button class="submit-button" type="submit">ارسال درخواست</button>
+
       </form>
 
       <div class="notice">
@@ -568,82 +491,13 @@
       </div>
     </section>
 
+    <!-- ارتباط با ما -->
     <section id="contact">
       <h2>ارتباط با ما</h2>
-      <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
-    </section>
-
-    <!-- بخش اخبار -->
-    <section id="news">
-      <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
-
-      <article class="news-card">
-        <span class="news-date">سه‌شنبه ۱۷ آذر ۱۴۰۵</span>
-
-        <h3>اطلاعیه وضعیت مدارس و دانشگاه‌های استان تهران</h3>
-
-        <p>
-          مدارس استان تهران سه‌شنبه ۱۷ آذر ۱۴۰۵ در تمامی مقاطع تحصیلی تعطیل شد،
-          فعالیت دانشگاه‌ها در روز سه‌شنبه دایر است.
-        </p>
-      </article>
-    </section>
-
-    <!-- بخش بهداشت -->
-    <section id="health">
-      <h2>🩺 بهداشت</h2>
-
-      <div class="health-alert" role="alert">
-        <h3>⚠️ اطلاعیه بهداشتی</h3>
-        شیوع بیماری آنفولانزا همه‌گیر شده است،
-        لطفاً نکات بهداشتی را رعایت کنید.
-      </div>
-    </section>
-
-    <!-- بخش تقویم -->
-    <section id="calendar">
-      <h2>📅 تقویم مناسبت‌ها</h2>
-
-      <p class="calendar-intro">
-        مناسبت‌ها و روزهای مهم تقویم خیریه ارشدی
+      <p>
+        برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی
+        در این بخش قرار خواهد گرفت.
       </p>
-
-      <div class="calendar-list">
-
-        <div class="calendar-item">
-          <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
-          <h3>۱ رجب، آغاز ماه رجب</h3>
-        </div>
-
-        <div class="calendar-item">
-          <span class="calendar-date">۲۵ آذر ۱۴۰۵</span>
-          <h3>روز پژوهش</h3>
-        </div>
-
-        <div class="calendar-item">
-          <span class="calendar-date">۲۶ آذر ۱۴۰۵</span>
-          <h3>روز حمل و نقل و رانندگان</h3>
-        </div>
-
-        <div class="calendar-item">
-          <span class="calendar-date">۲۷ آذر ۱۴۰۵</span>
-          <h3>
-            روز جهان عاری از خشونت و افراطی‌گری،
-            روز وحدت حوزه و دانشگاه
-          </h3>
-        </div>
-
-        <div class="calendar-item">
-          <span class="calendar-date">۲۹ آذر ۱۴۰۵</span>
-          <h3>روز پسر</h3>
-        </div>
-
-        <div class="calendar-item">
-          <span class="calendar-date">۳۰ آذر ۱۴۰۵</span>
-          <h3>شب یلدا</h3>
-        </div>
-
-      </div>
     </section>
 
   </main>
