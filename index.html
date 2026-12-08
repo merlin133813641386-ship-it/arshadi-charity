@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- تأیید گوگل؛ این تگ و مقدار آن باید حفظ شود -->
+  <!-- تأیید گوگل؛ حذف یا تغییر این تگ ممنوع -->
   <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
 
   <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
@@ -85,6 +85,17 @@
       white-space: nowrap;
     }
 
+    /* برچسب جدید اخبار */
+    .new-badge {
+      font-size: 10px;
+      background: #e53935;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0 8px;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
     .hero {
       background: linear-gradient(135deg, #16442f, #286344);
       color: white;
@@ -102,7 +113,7 @@
       font-size: 18px;
     }
 
-    /* نوار قرمز اطلاع‌رسانی بروزرسانی */
+    /* نوار بروزرسانی */
     .update-banner {
       background: #c62828;
       color: #ffffff;
@@ -218,6 +229,59 @@
       margin-top: 15px;
     }
 
+    /* بخش اخبار */
+    .news-card {
+      background: #ffffff;
+      border: 1px solid #e6d9d9;
+      border-right: 5px solid #c62828;
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .news-card h3 {
+      color: #b71c1c;
+      margin-top: 0;
+    }
+
+    .news-card p {
+      color: #333333;
+      line-height: 2.2;
+      margin-bottom: 0;
+    }
+
+    .news-date {
+      display: inline-block;
+      background: #ffebee;
+      color: #b71c1c;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* بخش بهداشت */
+    .health-alert {
+      background: #fff0f0;
+      color: #a40000;
+      border: 2px solid #d32f2f;
+      border-right: 7px solid #c62828;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 2.2;
+      box-shadow: 0 3px 12px rgba(198,40,40,0.10);
+    }
+
+    .health-alert h3 {
+      color: #b71c1c;
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
     footer {
       background: #123d2b;
       color: white;
@@ -251,6 +315,11 @@
       .update-banner {
         font-size: 13px;
         padding: 12px;
+      }
+
+      .health-alert {
+        font-size: 14px;
+        padding: 15px;
       }
     }
   </style>
@@ -286,10 +355,11 @@
       نظرات <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <button type="button" onclick="comingSoon('اخبار')">
+    <!-- اخبار اکنون به بخش اخبار صفحه وصل است -->
+    <a href="#news">
       <span class="nav-icon">📰</span>
-      اخبار <span class="coming-soon">(به‌زودی)</span>
-    </button>
+      اخبار <span class="new-badge">(جدید)</span>
+    </a>
 
     <button type="button" onclick="comingSoon('آرشیو')">
       <span class="nav-icon">🗂️</span>
@@ -300,6 +370,12 @@
       <span class="nav-icon">📅</span>
       رویداد <span class="coming-soon">(به‌زودی)</span>
     </button>
+
+    <!-- بخش جدید بهداشت -->
+    <a href="#health">
+      <span class="nav-icon">🩺</span>
+      بهداشت
+    </a>
   </nav>
 
   <div class="hero">
@@ -401,6 +477,33 @@
     <section id="contact">
       <h2>ارتباط با ما</h2>
       <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
+    </section>
+
+    <!-- بخش جدید اخبار -->
+    <section id="news">
+      <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
+
+      <article class="news-card">
+        <span class="news-date">سه‌شنبه ۱۷ آذر ۱۴۰۵</span>
+
+        <h3>اطلاعیه وضعیت مدارس و دانشگاه‌های استان تهران</h3>
+
+        <p>
+          مدارس استان تهران سه‌شنبه ۱۷ آذر ۱۴۰۵ در تمامی مقاطع تحصیلی تعطیل شد،
+          فعالیت دانشگاه‌ها در روز سه‌شنبه دایر است.
+        </p>
+      </article>
+    </section>
+
+    <!-- بخش جدید بهداشت -->
+    <section id="health">
+      <h2>🩺 بهداشت</h2>
+
+      <div class="health-alert" role="alert">
+        <h3>⚠️ اطلاعیه بهداشتی</h3>
+        شیوع بیماری آنفولانزا همه‌گیر شده است،
+        لطفاً نکات بهداشتی را رعایت کنید.
+      </div>
     </section>
 
   </main>
