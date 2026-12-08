@@ -226,6 +226,65 @@
       flex-shrink: 0;
     }
 
+    /* کادر تبلیغاتی طرح همدلی با محک */
+    .campaign-ad {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff8e7, #ffffff 55%, #e8f4ec);
+      border: 2px solid #d5b65d;
+      border-right: 7px solid #1b5039;
+      border-radius: 16px;
+      padding: 30px 25px;
+      margin: 35px 0;
+      text-align: center;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+    }
+
+    .campaign-label {
+      display: inline-block;
+      background: #1b5039;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 4px 15px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .campaign-ad h2 {
+      color: #174b34;
+      border: none;
+      display: block;
+      padding: 0;
+      margin: 5px 0 12px;
+      font-size: 27px;
+    }
+
+    .campaign-ad p {
+      color: #435248;
+      font-size: 16px;
+      margin: 8px auto;
+      max-width: 700px;
+    }
+
+    .campaign-highlight {
+      display: inline-block;
+      background: #fff0c2;
+      color: #805c0b;
+      border: 1px solid #e5c779;
+      border-radius: 8px;
+      padding: 8px 18px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .campaign-footer {
+      color: #1b5039;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
     form {
       background: white;
       padding: 22px;
@@ -266,6 +325,25 @@
       border-radius: 5px;
       font-size: 13px;
       margin-top: 15px;
+    }
+
+    /* بخش ارتباط با ما و پیام‌رسان‌ها */
+    .contact-intro {
+      font-size: 16px;
+      font-weight: bold;
+      color: #174b34;
+    }
+
+    .contact-notice {
+      background: #fff0f0;
+      color: #a40000;
+      border: 2px solid #d32f2f;
+      border-right: 6px solid #c62828;
+      border-radius: 9px;
+      padding: 13px 16px;
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: bold;
     }
 
     /* بخش نظرات و فرم گوگل */
@@ -492,6 +570,18 @@
       .comments-form iframe {
         min-height: 950px;
       }
+
+      .campaign-ad {
+        padding: 23px 15px;
+      }
+
+      .campaign-ad h2 {
+        font-size: 22px;
+      }
+
+      .campaign-ad p {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -605,6 +695,31 @@
       </div>
     </section>
 
+    <!-- تبلیغات طرح همدلی با محک -->
+    <section class="campaign-ad" aria-label="معرفی طرح همدلی با محک">
+      <span class="campaign-label">طرح ویژه خیریه ارشدی</span>
+
+      <h2>💚 طرح همدلی با محک</h2>
+
+      <p>
+        گامی تازه در مسیر مهربانی، امید و حمایت از کودکان.
+      </p>
+
+      <p>
+        خیریه ارشدی در نظر دارد به‌زودی طرح
+        <strong>«همدلی با محک»</strong>
+        را با هدف گسترش فرهنگ نیکوکاری و همراهی با کودکان نیازمند حمایت آغاز کند.
+      </p>
+
+      <div class="campaign-highlight">
+        به‌زودی؛ منتظر آغاز این حرکت مهربانانه باشید.
+      </div>
+
+      <div class="campaign-footer">
+        خیریه ارشدی | زندگی برای همه روشن است
+      </div>
+    </section>
+
     <section id="useful-links">
       <h2>لینک‌های مفید</h2>
       <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
@@ -647,7 +762,6 @@
           </a>
         </div>
 
-        <!-- کارت جدید پست بانک ایران -->
         <div class="card">
           <a class="useful-link"
              href="https://www.pb24.ir/"
@@ -687,7 +801,14 @@
 
     <section id="contact">
       <h2>ارتباط با ما</h2>
-      <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
+
+      <p class="contact-intro">
+        ما را در پیام رسان ها دنبال کنید.
+      </p>
+
+      <div class="contact-notice">
+        نکته : لینک پیام رسان ها بعد از تشکیل در همین صفحه قرار خواهد گرفت .
+      </div>
     </section>
 
     <!-- بخش نظرات؛ اکنون متصل به Google Forms -->
