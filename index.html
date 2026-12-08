@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- تأیید گوگل؛ حذف یا تغییر این تگ ممنوع -->
+  <!-- تأیید گوگل؛ این تگ نباید حذف یا تغییر کند -->
   <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
 
   <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
@@ -85,7 +85,6 @@
       white-space: nowrap;
     }
 
-    /* برچسب جدید اخبار */
     .new-badge {
       font-size: 10px;
       background: #e53935;
@@ -113,7 +112,6 @@
       font-size: 18px;
     }
 
-    /* نوار بروزرسانی */
     .update-banner {
       background: #c62828;
       color: #ffffff;
@@ -282,6 +280,50 @@
       font-size: 19px;
     }
 
+    /* بخش تقویم */
+    .calendar-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .calendar-item {
+      background: #ffffff;
+      border: 1px solid #e8e2d5;
+      border-right: 5px solid #1b5039;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .calendar-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .calendar-date {
+      display: inline-block;
+      background: #e9f2eb;
+      color: #174b34;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .calendar-item h3 {
+      color: #26352d;
+      font-size: 15px;
+      margin: 5px 0 0;
+    }
+
+    .calendar-intro {
+      color: #666;
+      margin-top: 10px;
+    }
+
     footer {
       background: #123d2b;
       color: white;
@@ -321,6 +363,10 @@
         font-size: 14px;
         padding: 15px;
       }
+
+      .calendar-list {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -355,7 +401,6 @@
       نظرات <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <!-- اخبار اکنون به بخش اخبار صفحه وصل است -->
     <a href="#news">
       <span class="nav-icon">📰</span>
       اخبار <span class="new-badge">(جدید)</span>
@@ -371,10 +416,15 @@
       رویداد <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <!-- بخش جدید بهداشت -->
     <a href="#health">
       <span class="nav-icon">🩺</span>
       بهداشت
+    </a>
+
+    <!-- گزینه جدید تقویم -->
+    <a href="#calendar">
+      <span class="nav-icon">📅</span>
+      تقویم <span class="new-badge">(جدید)</span>
     </a>
   </nav>
 
@@ -479,7 +529,7 @@
       <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
     </section>
 
-    <!-- بخش جدید اخبار -->
+    <!-- بخش اخبار -->
     <section id="news">
       <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
 
@@ -495,7 +545,7 @@
       </article>
     </section>
 
-    <!-- بخش جدید بهداشت -->
+    <!-- بخش بهداشت -->
     <section id="health">
       <h2>🩺 بهداشت</h2>
 
@@ -503,6 +553,52 @@
         <h3>⚠️ اطلاعیه بهداشتی</h3>
         شیوع بیماری آنفولانزا همه‌گیر شده است،
         لطفاً نکات بهداشتی را رعایت کنید.
+      </div>
+    </section>
+
+    <!-- بخش جدید تقویم -->
+    <section id="calendar">
+      <h2>📅 تقویم مناسبت‌ها</h2>
+
+      <p class="calendar-intro">
+        مناسبت‌ها و روزهای مهم تقویم خیریه ارشدی
+      </p>
+
+      <div class="calendar-list">
+
+        <div class="calendar-item">
+          <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
+          <h3>۱ رجب، آغاز ماه رجب</h3>
+        </div>
+
+        <div class="calendar-item">
+          <span class="calendar-date">۲۵ آذر ۱۴۰۵</span>
+          <h3>روز پژوهش</h3>
+        </div>
+
+        <div class="calendar-item">
+          <span class="calendar-date">۲۶ آذر ۱۴۰۵</span>
+          <h3>روز حمل و نقل و رانندگان</h3>
+        </div>
+
+        <div class="calendar-item">
+          <span class="calendar-date">۲۷ آذر ۱۴۰۵</span>
+          <h3>
+            روز جهان عاری از خشونت و افراطی‌گری،
+            روز وحدت حوزه و دانشگاه
+          </h3>
+        </div>
+
+        <div class="calendar-item">
+          <span class="calendar-date">۲۹ آذر ۱۴۰۵</span>
+          <h3>روز پسر</h3>
+        </div>
+
+        <div class="calendar-item">
+          <span class="calendar-date">۳۰ آذر ۱۴۰۵</span>
+          <h3>شب یلدا</h3>
+        </div>
+
       </div>
     </section>
 
