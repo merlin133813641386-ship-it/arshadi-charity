@@ -136,7 +136,6 @@
       font-size: 18px;
     }
 
-    /* کادر سبز اطلاع‌رسانی بروزرسانی سایت */
     .update-banner {
       background: #2e7d32;
       color: #ffffff;
@@ -153,7 +152,6 @@
       line-height: 2;
     }
 
-    /* کادر زرد اطلاع‌رسانی زمان بروزرسانی */
     .update-warning {
       background: #fff3cd;
       color: #856404;
@@ -270,37 +268,24 @@
       margin-top: 15px;
     }
 
-    /* بخش نظرات و پیشنهادات */
+    /* بخش نظرات و فرم گوگل */
     .comments-form {
       background: #ffffff;
-      padding: 22px;
+      padding: 12px;
       border-radius: 12px;
-      max-width: 600px;
+      width: 100%;
+      max-width: 760px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.07);
       border: 1px solid #eee8dc;
+      overflow: hidden;
     }
 
-    .comments-form label {
+    .comments-form iframe {
       display: block;
-      color: #174b34;
-      font-weight: bold;
-      margin-top: 8px;
-    }
-
-    .comments-form input,
-    .comments-form textarea {
-      display: block;
-      background: #fff;
-    }
-
-    .comments-form textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .comments-form .submit-button {
       width: 100%;
-      margin-top: 8px;
+      min-height: 850px;
+      border: 0;
+      background: #ffffff;
     }
 
     .comments-notice {
@@ -310,10 +295,9 @@
       border-radius: 5px;
       font-size: 13px;
       margin-top: 15px;
-      max-width: 600px;
+      max-width: 760px;
     }
 
-    /* بخش اخبار */
     .news-card {
       background: #ffffff;
       border: 1px solid #e6d9d9;
@@ -345,7 +329,6 @@
       margin-bottom: 10px;
     }
 
-    /* کادر خبر جدید چهارشنبه */
     .news-card.new-announcement {
       border-right-color: #e53935;
       background: #fffdfd;
@@ -371,7 +354,6 @@
       margin-bottom: 10px;
     }
 
-    /* بخش بهداشت */
     .health-alert {
       background: #fff0f0;
       color: #a40000;
@@ -392,7 +374,6 @@
       font-size: 19px;
     }
 
-    /* بخش تقویم */
     .calendar-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -503,6 +484,14 @@
       .calendar-list {
         grid-template-columns: 1fr;
       }
+
+      .comments-form {
+        padding: 5px;
+      }
+
+      .comments-form iframe {
+        min-height: 950px;
+      }
     }
   </style>
 </head>
@@ -539,7 +528,6 @@
       ثبت‌نام <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <!-- نظرات؛ فعال شده -->
     <a href="#comments">
       <span class="nav-icon">💬</span>
       نظرات <span class="new-badge">(جدید)</span>
@@ -576,19 +564,16 @@
     <p>با همدلی و همراهی، می‌توانیم چراغ امید را در زندگی دیگران روشن کنیم.</p>
   </div>
 
-  <!-- پیام موفقیت بروزرسانی سایت -->
   <div class="update-banner" role="status">
     سایت بروزرسانی شد.
   </div>
 
-  <!-- اطلاعیه زردرنگ زمان بروزرسانی -->
   <div class="update-warning" role="status">
     سایت در تاریخ ۱۷ آذر ۱۴۰۵ ساعت ۱۳:۱۵ الی ۱۳:۳۰ در حال بروزرسانی است؛ ممکن است با خطا مواجه شوید، از صبر و شکیبایی شما سپاسگزاریم.
   </div>
 
   <main class="container">
 
-    <!-- درباره ما -->
     <section id="about">
       <h2>درباره ما</h2>
       <p>
@@ -599,12 +584,10 @@
       </p>
     </section>
 
-    <!-- فعالیت‌ها -->
     <section id="activities">
       <h2>فعالیت‌های خیریه</h2>
 
       <div class="cards">
-
         <div class="card">
           <h3>حمایت از کودکان</h3>
           <p>تلاش برای ایجاد فرصت‌های بهتر آموزشی و رفاهی برای کودکان نیازمند.</p>
@@ -619,27 +602,22 @@
           <h3>گسترش نیکوکاری</h3>
           <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
         </div>
-
       </div>
     </section>
 
-    <!-- لینک‌های مفید -->
     <section id="useful-links">
       <h2>لینک‌های مفید</h2>
       <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
 
       <div class="cards">
-
         <div class="card">
           <a class="useful-link"
              href="https://www.sqev.ir/"
              target="_blank"
              rel="noopener noreferrer">
-
             <img
               src="https://www.sqev.ir/portal/picture/?235628/95/350/logo"
               alt="لوگوی صندوق قرض‌الحسنه امداد ولایت">
-
             <span>صندوق قرض‌الحسنه امداد ولایت</span>
           </a>
         </div>
@@ -649,41 +627,33 @@
              href="https://www.bank-melli.ir/"
              target="_blank"
              rel="noopener noreferrer">
-
             <img
               src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg"
               alt="لوگوی بانک ملی ایران">
-
             <span>بانک ملی ایران</span>
           </a>
         </div>
 
-        <!-- بانک سپه -->
         <div class="card">
           <a class="useful-link"
              href="https://sphbank.ir/"
              target="_blank"
              rel="noopener noreferrer">
-
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzCGMwvmsBh5zHfdo0Wzc2mC1wGHBitHk1rbQT8uIGg&s=10"
               alt="لوگوی بانک سپه">
-
             <span>بانک سپه</span>
             <span class="new-badge">(جدید)</span>
           </a>
         </div>
-
       </div>
     </section>
 
-    <!-- دعوت به همکاری -->
     <section id="volunteer">
       <h2>دعوت به همکاری</h2>
       <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
 
       <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
-
         <label for="name">نام و نام خانوادگی</label>
         <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
 
@@ -701,95 +671,54 @@
       </div>
     </section>
 
-    <!-- ارتباط با ما -->
     <section id="contact">
       <h2>ارتباط با ما</h2>
       <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
     </section>
 
-    <!-- بخش نظرات و پیشنهادات -->
+    <!-- بخش نظرات؛ اکنون متصل به Google Forms -->
     <section id="comments">
       <h2>💬 نظرات و پیشنهادات</h2>
 
       <p>
         نظرات، پیشنهادات و انتقادات خود را از طریق فرم زیر برای ما ارسال کنید.
-        پیام‌های شما به مدیریت خیریه ارشدی ارسال خواهد شد.
+        پیام‌های شما در بخش پاسخ‌های فرم گوگل ثبت می‌شوند.
       </p>
 
-      <form
-        class="comments-form"
-        action="https://formsubmit.co/merlinavelon2007@gmail.com"
-        method="POST">
-
-        <!-- تنظیمات ارسال ایمیل -->
-        <input type="hidden" name="_subject" value="نظر جدید از وب‌سایت خیریه ارشدی">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
-
-        <!-- فیلد ضد هرزنامه -->
-        <input type="text" name="_honey" style="display:none">
-
-        <label for="comments-name">نام و نام خانوادگی:</label>
-        <input
-          id="comments-name"
-          type="text"
-          name="نام و نام خانوادگی"
-          placeholder="نام و نام خانوادگی خود را وارد کنید"
-          autocomplete="name"
-          required>
-
-        <label for="comments-email">ایمیل:</label>
-        <input
-          id="comments-email"
-          type="email"
-          name="ایمیل"
-          placeholder="ایمیل خود را وارد کنید"
-          autocomplete="email"
-          required>
-
-        <label for="comments-message">نظر و پیشنهادات:</label>
-        <textarea
-          id="comments-message"
-          name="نظر و پیشنهادات"
-          rows="5"
-          placeholder="نظر یا پیشنهاد خود را اینجا بنویسید..."
-          required></textarea>
-
-        <button class="submit-button" type="submit">
-          ارسال نظر
-        </button>
-      </form>
+      <div class="comments-form">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfq_umxCmXbET7XGPIVjE2KDUk56nECGFqbcnZVGPOvPfmQJA/viewform?embedded=true"
+          title="فرم نظرات و پیشنهادات خیریه ارشدی"
+          width="700"
+          height="850"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0">
+          Loading…
+        </iframe>
+      </div>
 
       <div class="comments-notice">
-        لطفاً پیش از ارسال، اطلاعات خود را بررسی کنید.
-        تمامی فیلدهای فرم نظرات الزامی هستند.
+        لطفاً تمام بخش‌های فرم را تکمیل کنید. پاسخ‌های شما از طریق فرم گوگل ثبت می‌شوند.
       </div>
     </section>
 
-    <!-- بخش اخبار -->
     <section id="news">
       <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
 
-      <!-- خبر سه‌شنبه؛ حفظ شده -->
       <article class="news-card">
         <span class="news-date">سه‌شنبه ۱۷ آذر ۱۴۰۵</span>
-
         <h3>اطلاعیه وضعیت مدارس و دانشگاه‌های استان تهران</h3>
-
         <p>
           مدارس استان تهران سه‌شنبه ۱۷ آذر ۱۴۰۵ در تمامی مقاطع تحصیلی تعطیل شد،
           فعالیت دانشگاه‌ها در روز سه‌شنبه دایر است.
         </p>
       </article>
 
-      <!-- خبر جدید چهارشنبه؛ کادر مستقل -->
       <article class="news-card new-announcement">
         <span class="news-date">چهارشنبه ۱۸ آذر ۱۴۰۵</span>
-
         <div class="news-label">اطلاعیه فوری</div>
-
         <h3>تعطیلی تمام مقاطع تحصیلی، مدارس، دانشگاه‌ها و ادارات</h3>
-
         <p>
           سخنگوی دولت:
           تمام مقاطع تحصیلی مدارس و دانشگاه‌ها و ادارات فردا
@@ -797,13 +726,10 @@
           شعب بانک‌ها به صورت کشیک فعال هستند.
         </p>
       </article>
-
     </section>
 
-    <!-- بخش بهداشت -->
     <section id="health">
       <h2>🩺 بهداشت</h2>
-
       <div class="health-alert" role="alert">
         <h3>⚠️ اطلاعیه بهداشتی</h3>
         شیوع بیماری آنفولانزا همه‌گیر شده است،
@@ -811,7 +737,6 @@
       </div>
     </section>
 
-    <!-- بخش تقویم -->
     <section id="calendar">
       <h2>📅 تقویم مناسبت‌ها</h2>
 
@@ -820,7 +745,6 @@
       </p>
 
       <div class="calendar-list">
-
         <div class="calendar-item">
           <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
           <h3>۱ رجب، آغاز ماه رجب</h3>
@@ -853,7 +777,6 @@
           <span class="calendar-date">۳۰ آذر ۱۴۰۵</span>
           <h3>شب یلدا</h3>
         </div>
-
       </div>
     </section>
 
@@ -872,4 +795,4 @@
   </script>
 
 </body>
-          </html>
+</html>
