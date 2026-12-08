@@ -270,6 +270,49 @@
       margin-top: 15px;
     }
 
+    /* بخش نظرات و پیشنهادات */
+    .comments-form {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border: 1px solid #eee8dc;
+    }
+
+    .comments-form label {
+      display: block;
+      color: #174b34;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .comments-form input,
+    .comments-form textarea {
+      display: block;
+      background: #fff;
+    }
+
+    .comments-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .comments-form .submit-button {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .comments-notice {
+      background: #fff7df;
+      border-right: 4px solid #d5b65d;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-top: 15px;
+      max-width: 600px;
+    }
+
     /* بخش اخبار */
     .news-card {
       background: #ffffff;
@@ -496,10 +539,11 @@
       ثبت‌نام <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <button type="button" onclick="comingSoon('نظرات')">
+    <!-- نظرات؛ فعال شده -->
+    <a href="#comments">
       <span class="nav-icon">💬</span>
-      نظرات <span class="coming-soon">(به‌زودی)</span>
-    </button>
+      نظرات <span class="new-badge">(جدید)</span>
+    </a>
 
     <a href="#news">
       <span class="nav-icon">📰</span>
@@ -663,6 +707,65 @@
       <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
     </section>
 
+    <!-- بخش نظرات و پیشنهادات -->
+    <section id="comments">
+      <h2>💬 نظرات و پیشنهادات</h2>
+
+      <p>
+        نظرات، پیشنهادات و انتقادات خود را از طریق فرم زیر برای ما ارسال کنید.
+        پیام‌های شما به مدیریت خیریه ارشدی ارسال خواهد شد.
+      </p>
+
+      <form
+        class="comments-form"
+        action="https://formsubmit.co/merlinavelon2007@gmail.com"
+        method="POST">
+
+        <!-- تنظیمات ارسال ایمیل -->
+        <input type="hidden" name="_subject" value="نظر جدید از وب‌سایت خیریه ارشدی">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <!-- فیلد ضد هرزنامه -->
+        <input type="text" name="_honey" style="display:none">
+
+        <label for="comments-name">نام و نام خانوادگی:</label>
+        <input
+          id="comments-name"
+          type="text"
+          name="نام و نام خانوادگی"
+          placeholder="نام و نام خانوادگی خود را وارد کنید"
+          autocomplete="name"
+          required>
+
+        <label for="comments-email">ایمیل:</label>
+        <input
+          id="comments-email"
+          type="email"
+          name="ایمیل"
+          placeholder="ایمیل خود را وارد کنید"
+          autocomplete="email"
+          required>
+
+        <label for="comments-message">نظر و پیشنهادات:</label>
+        <textarea
+          id="comments-message"
+          name="نظر و پیشنهادات"
+          rows="5"
+          placeholder="نظر یا پیشنهاد خود را اینجا بنویسید..."
+          required></textarea>
+
+        <button class="submit-button" type="submit">
+          ارسال نظر
+        </button>
+      </form>
+
+      <div class="comments-notice">
+        لطفاً پیش از ارسال، اطلاعات خود را بررسی کنید.
+        تمامی فیلدهای فرم نظرات الزامی هستند.
+      </div>
+    </section>
+
     <!-- بخش اخبار -->
     <section id="news">
       <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
@@ -769,4 +872,4 @@
   </script>
 
 </body>
-</html>
+          </html>
