@@ -1,568 +1,664 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
+  <!-- تأیید گوگل؛ این تگ نباید حذف یا تغییر کند -->
+  <meta name="google-site-verification" content="nlTaGL7h2Dbi7DhJjzElmnoL_qA7t9XKZiDNw-T-vwtw">
 
-    <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
-    <title>خیریه ارشدی | زندگی برای همه روشن است</title>
+  <meta name="description" content="خیریه ارشدی؛ زندگی برای همه روشن است.">
+  <title>خیریه ارشدی | زندگی برای همه روشن است</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f7f5ef;
+      color: #26352d;
+      line-height: 2;
+    }
 
-        body {
-            margin: 0;
-            font-family: Tahoma, Arial, sans-serif;
-            background: #f7f5ed;
-            color: #333;
-            line-height: 2;
-        }
+    header {
+      background: #123d2b;
+      color: white;
+      padding: 22px 15px;
+      text-align: center;
+    }
 
-        header {
-            background: #123d2b;
-            color: white;
-            padding: 22px 15px;
-            text-align: center;
-        }
+    header h1 {
+      margin: 0;
+      color: #e5c779;
+      font-size: 30px;
+    }
 
-        header h1 {
-            margin: 0;
-            font-size: 30px;
-            color: #f2d27a;
-        }
+    header p {
+      margin: 5px 0 0;
+    }
 
-        header p {
-            margin: 5px 0 0;
-            color: #fff;
-        }
+    nav {
+      background: #1b5039;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 8px;
+    }
 
-        nav {
-            background: #1b563d;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 10px;
-            gap: 5px;
-        }
+    nav a, nav button {
+      color: white;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+    nav a:hover, nav button:hover {
+      background: #d6b65d;
+      color: #173c2b;
+    }
 
-        nav a:hover {
-            background: #d6b45c;
-            color: #173c2c;
-        }
+    .nav-icon {
+      font-size: 17px;
+    }
 
-        .new-badge {
-            display: inline-block;
-            background: #e53935;
-            color: white;
-            padding: 0 6px;
-            border-radius: 5px;
-            font-size: 10px;
-            margin-right: 3px;
-        }
+    .coming-soon {
+      font-size: 10px;
+      background: #e5c779;
+      color: #173c2b;
+      border-radius: 10px;
+      padding: 0 7px;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
 
-        .soon-badge {
-            display: inline-block;
-            background: #d6b45c;
-            color: #173c2c;
-            padding: 0 6px;
-            border-radius: 5px;
-            font-size: 10px;
-            margin-right: 3px;
-        }
+    .new-badge {
+      font-size: 10px;
+      background: #e53935;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0 8px;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
 
-        .hero {
-            text-align: center;
-            padding: 55px 20px;
-            background: linear-gradient(135deg, #174a34, #286b49);
-            color: white;
-        }
+    .hero {
+      background: linear-gradient(135deg, #16442f, #286344);
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
 
-        .hero h2 {
-            font-size: 28px;
-            color: #f2d27a;
-            margin: 0 0 10px;
-        }
+    .hero h2 {
+      color: #f0d58b;
+      font-size: 34px;
+      margin: 0 0 15px;
+    }
 
-        .hero p {
-            margin: 0;
-            font-size: 17px;
-        }
+    .hero p {
+      font-size: 18px;
+    }
 
-        .update-banner {
-            background: #2e7d32;
-            color: #ffffff;
-            text-align: center;
-            padding: 15px 20px;
-            margin: 22px auto 0;
-            width: calc(100% - 30px);
-            max-width: 1050px;
-            border-radius: 10px;
-            border: 1px solid #1b5e20;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            font-size: 16px;
-            font-weight: bold;
-            line-height: 2;
-        }
+    /* کادر سبز اطلاع‌رسانی بروزرسانی سایت */
+    .update-banner {
+      background: #2e7d32;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px 20px;
+      margin: 22px auto 0;
+      width: calc(100% - 30px);
+      max-width: 1050px;
+      border-radius: 10px;
+      border: 1px solid #1b5e20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 2;
+    }
 
-        .update-warning {
-            background: #fff3cd;
-            color: #856404;
-            text-align: center;
-            padding: 15px 20px;
-            margin: 12px auto 0;
-            width: calc(100% - 30px);
-            max-width: 1050px;
-            border-radius: 10px;
-            border: 1px solid #ffe08a;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            font-size: 15px;
-            font-weight: bold;
-            line-height: 2;
-        }
+    /* کادر زرد اطلاع‌رسانی زمان بروزرسانی */
+    .update-warning {
+      background: #fff3cd;
+      color: #856404;
+      text-align: center;
+      padding: 15px 20px;
+      margin: 12px auto 0;
+      width: calc(100% - 30px);
+      max-width: 1050px;
+      border-radius: 10px;
+      border: 1px solid #ffe08a;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 2;
+    }
 
-        section {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 25px 20px;
-        }
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px;
+    }
 
-        section h2 {
-            color: #174a34;
-            border-bottom: 2px solid #d6b45c;
-            padding-bottom: 10px;
-            margin-top: 0;
-        }
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 20px;
+    }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-        }
+    section h2 {
+      color: #174b34;
+      border-bottom: 2px solid #d5b65d;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
 
-        .card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-            border: 1px solid #eee;
-        }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
 
-        .card h3 {
-            color: #1b563d;
-            margin-top: 0;
-        }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
 
-        .card p {
-            margin-bottom: 0;
-        }
+    .card h3 {
+      color: #1b5039;
+      margin-top: 0;
+    }
 
-        .useful-link {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            text-decoration: none;
-            color: #174a34;
-            font-weight: bold;
-        }
+    .useful-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #174b34;
+      text-decoration: none;
+      font-weight: bold;
+      flex-wrap: wrap;
+    }
 
-        .useful-link img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
+    .useful-link:hover {
+      color: #a17b23;
+    }
 
-        .useful-link:hover {
-            color: #b18b32;
-        }
+    .useful-link img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
 
-        .news-card {
-            background: white;
-            border-right: 5px solid #d6b45c;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
+    form {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
 
-        .news-date {
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+    }
 
-        .news-card h3 {
-            color: #174a34;
-            margin: 5px 0 10px;
-        }
+    .submit-button {
+      background: #1b5039;
+      color: white;
+      border: none;
+      padding: 11px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
 
-        .health-alert {
-            background: #ffebee;
-            border: 1px solid #ef9a9a;
-            border-right: 5px solid #e53935;
-            border-radius: 8px;
-            padding: 20px;
-            color: #8e2020;
-        }
+    .submit-button:hover {
+      background: #286344;
+    }
 
-        .health-alert h3 {
-            margin-top: 0;
-            color: #c62828;
-        }
+    .notice {
+      background: #fff7df;
+      border-right: 4px solid #d5b65d;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-top: 15px;
+    }
 
-        .calendar-intro {
-            color: #666;
-            margin-bottom: 20px;
-        }
+    /* بخش اخبار */
+    .news-card {
+      background: #ffffff;
+      border: 1px solid #e6d9d9;
+      border-right: 5px solid #c62828;
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
 
-        .calendar-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-        }
+    .news-card h3 {
+      color: #b71c1c;
+      margin-top: 0;
+    }
 
-        .calendar-item {
-            background: white;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            padding: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
+    .news-card p {
+      color: #333333;
+      line-height: 2.2;
+      margin-bottom: 0;
+    }
 
-        .calendar-date {
-            color: #9a7629;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 5px;
-        }
+    .news-date {
+      display: inline-block;
+      background: #ffebee;
+      color: #b71c1c;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
 
-        form {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
+    /* بخش بهداشت */
+    .health-alert {
+      background: #fff0f0;
+      color: #a40000;
+      border: 2px solid #d32f2f;
+      border-right: 7px solid #c62828;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 2.2;
+      box-shadow: 0 3px 12px rgba(198,40,40,0.10);
+    }
 
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-family: Tahoma, Arial, sans-serif;
-            font-size: 14px;
-        }
+    .health-alert h3 {
+      color: #b71c1c;
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
 
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
+    /* بخش تقویم */
+    .calendar-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
 
-        button {
-            background: #1b563d;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: Tahoma, Arial, sans-serif;
-            font-size: 15px;
-        }
+    .calendar-item {
+      background: #ffffff;
+      border: 1px solid #e8e2d5;
+      border-right: 5px solid #1b5039;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease;
+    }
 
-        button:hover {
-            background: #d6b45c;
-            color: #173c2c;
-        }
+    .calendar-item:hover {
+      transform: translateY(-3px);
+    }
 
-        .form-note {
-            color: #777;
-            font-size: 13px;
-            margin-top: 12px;
-        }
+    .calendar-date {
+      display: inline-block;
+      background: #e9f2eb;
+      color: #174b34;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
 
-        footer {
-            background: #123d2b;
-            color: white;
-            text-align: center;
-            padding: 22px 15px;
-            margin-top: 40px;
-        }
+    .calendar-item h3 {
+      color: #26352d;
+      font-size: 15px;
+      margin: 5px 0 0;
+    }
 
-        footer p {
-            margin: 5px 0;
-        }
+    .calendar-intro {
+      color: #666;
+      margin-top: 10px;
+    }
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 24px;
-            }
+    footer {
+      background: #123d2b;
+      color: white;
+      text-align: center;
+      padding: 22px 10px;
+      margin-top: 30px;
+    }
 
-            .hero h2 {
-                font-size: 23px;
-            }
+    footer p {
+      margin: 5px;
+    }
 
-            nav a {
-                font-size: 12px;
-                padding: 7px 8px;
-            }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 24px;
+      }
 
-            section {
-                padding: 20px 15px;
-            }
+      .hero {
+        padding: 60px 15px;
+      }
 
-            .update-banner,
-            .update-warning {
-                font-size: 13px;
-                padding: 12px;
-            }
-        }
-    </style>
+      .hero h2 {
+        font-size: 26px;
+      }
+
+      nav a, nav button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+
+      .update-banner {
+        font-size: 14px;
+        padding: 12px;
+      }
+
+      .update-warning {
+        font-size: 13px;
+        padding: 12px;
+      }
+
+      .health-alert {
+        font-size: 14px;
+        padding: 15px;
+      }
+
+      .calendar-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>خیریه ارشدی</h1>
-        <p>زندگی برای همه روشن است</p>
-    </header>
+  <header id="home">
+    <h1>خیریه ارشدی</h1>
+    <p>زندگی برای همه روشن است</p>
+  </header>
 
-    <nav>
-        <a href="#home">صفحه اصلی</a>
-        <a href="#about">درباره ما</a>
-        <a href="#activities">فعالیت‌ها</a>
-        <a href="#useful-links">لینک‌های مفید</a>
-        <a href="#volunteer">همکاری</a>
-        <a href="#contact">ارتباط با ما</a>
-        <a href="#" onclick="comingSoon(event)">🔐 ورود <span class="soon-badge">به‌زودی</span></a>
-        <a href="#" onclick="comingSoon(event)">👤 ثبت‌نام <span class="soon-badge">به‌زودی</span></a>
-        <a href="#" onclick="comingSoon(event)">💬 نظرات <span class="soon-badge">به‌زودی</span></a>
-        <a href="#news">📰 اخبار <span class="new-badge">جدید</span></a>
-        <a href="#" onclick="comingSoon(event)">🗂️ آرشیو <span class="soon-badge">به‌زودی</span></a>
-        <a href="#" onclick="comingSoon(event)">📅 رویداد <span class="soon-badge">به‌زودی</span></a>
-        <a href="#health">🩺 بهداشت <span class="new-badge">جدید</span></a>
-        <a href="#calendar">📅 تقویم <span class="new-badge">جدید</span></a>
-    </nav>
+  <nav>
+    <a href="#home">صفحه اصلی</a>
+    <a href="#about">درباره ما</a>
+    <a href="#activities">فعالیت‌ها</a>
+    <a href="#useful-links">لینک‌های مفید</a>
+    <a href="#volunteer">همکاری</a>
+    <a href="#contact">ارتباط با ما</a>
 
-    <main>
+    <button type="button" onclick="comingSoon('ورود')">
+      <span class="nav-icon">🔐</span>
+      ورود <span class="coming-soon">(به‌زودی)</span>
+    </button>
 
-        <div class="hero" id="home">
-            <h2>زندگی برای همه روشن است</h2>
-            <p>با همدلی و نیکوکاری، دنیایی روشن‌تر می‌سازیم.</p>
+    <button type="button" onclick="comingSoon('ثبت‌نام')">
+      <span class="nav-icon">👤</span>
+      ثبت‌نام <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('نظرات')">
+      <span class="nav-icon">💬</span>
+      نظرات <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <a href="#news">
+      <span class="nav-icon">📰</span>
+      اخبار <span class="new-badge">(جدید)</span>
+    </a>
+
+    <button type="button" onclick="comingSoon('آرشیو')">
+      <span class="nav-icon">🗂️</span>
+      آرشیو <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <button type="button" onclick="comingSoon('رویداد')">
+      <span class="nav-icon">📅</span>
+      رویداد <span class="coming-soon">(به‌زودی)</span>
+    </button>
+
+    <a href="#health">
+      <span class="nav-icon">🩺</span>
+      بهداشت <span class="new-badge">(جدید)</span>
+    </a>
+
+    <a href="#calendar">
+      <span class="nav-icon">📅</span>
+      تقویم <span class="new-badge">(جدید)</span>
+    </a>
+  </nav>
+
+  <div class="hero">
+    <h2>زندگی برای همه روشن است</h2>
+    <p>با همدلی و همراهی، می‌توانیم چراغ امید را در زندگی دیگران روشن کنیم.</p>
+  </div>
+
+  <!-- پیام موفقیت بروزرسانی سایت -->
+  <div class="update-banner" role="status">
+    سایت بروزرسانی شد.
+  </div>
+
+  <!-- اطلاعیه زردرنگ زمان بروزرسانی -->
+  <div class="update-warning" role="status">
+    سایت در تاریخ ۱۷ آذر ۱۴۰۵ ساعت ۱۳:۱۵ الی ۱۳:۳۰ در حال بروزرسانی است؛ ممکن است با خطا مواجه شوید، از صبر و شکیبایی شما سپاسگزاریم.
+  </div>
+
+  <main class="container">
+
+    <section id="about">
+      <h2>درباره ما</h2>
+      <p>
+        خیریه ارشدی با هدف ترویج فرهنگ نیکوکاری، همدلی و حمایت از
+        نیازمندان فعالیت می‌کند. باور ما این است که با همکاری و
+        مشارکت افراد جامعه، می‌توان گام‌های ارزشمندی برای ساختن
+        آینده‌ای بهتر برداشت.
+      </p>
+    </section>
+
+    <section id="activities">
+      <h2>فعالیت‌های خیریه</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>حمایت از کودکان</h3>
+          <p>تلاش برای ایجاد فرصت‌های بهتر آموزشی و رفاهی برای کودکان نیازمند.</p>
         </div>
 
-        <!-- پیام موفقیت بروزرسانی سایت -->
-        <div class="update-banner" role="status">
-            سایت بروزرسانی شد.
+        <div class="card">
+          <h3>حمایت از خانواده‌ها</h3>
+          <p>همراهی با خانواده‌های نیازمند و تلاش برای کاهش مشکلات معیشتی آن‌ها.</p>
         </div>
 
-        <!-- اطلاعیه زردرنگ بروزرسانی -->
-        <div class="update-warning" role="status">
-            سایت در تاریخ ۱۷ آذر ۱۴۰۵ ساعت ۱۳:۱۵ الی ۱۳:۳۰ در حال بروزرسانی است؛ ممکن است با خطا مواجه شوید. از صبر و شکیبایی شما سپاسگزاریم.
+        <div class="card">
+          <h3>گسترش نیکوکاری</h3>
+          <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="useful-links">
+      <h2>لینک‌های مفید</h2>
+      <p>دسترسی به وب‌سایت برخی از مؤسسات و بانک‌ها:</p>
+
+      <div class="cards">
+
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.sqev.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.sqev.ir/portal/picture/?235628/95/350/logo"
+              alt="لوگوی صندوق قرض‌الحسنه امداد ولایت">
+            <span>صندوق قرض‌الحسنه امداد ولایت</span>
+          </a>
         </div>
 
-        <section id="about">
-            <h2>درباره ما</h2>
-            <p>
-                خیریه ارشدی با هدف ترویج فرهنگ نیکوکاری، همدلی و حمایت از
-                نیازمندان فعالیت می‌کند. باور ما این است که با همکاری و
-                همراهی یکدیگر می‌توانیم زندگی روشن‌تر و آینده بهتری بسازیم.
-            </p>
-        </section>
+        <div class="card">
+          <a class="useful-link"
+             href="https://www.bank-melli.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg"
+              alt="لوگوی بانک ملی ایران">
+            <span>بانک ملی ایران</span>
+          </a>
+        </div>
 
-        <section id="activities">
-            <h2>فعالیت‌های خیریه</h2>
+        <!-- بانک سپه -->
+        <div class="card">
+          <a class="useful-link"
+             href="https://sphbank.ir/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzCGMwvmsBh5zHfdo0Wzc2mC1wGHBitHk1rbQT8uIGg&s=10"
+              alt="لوگوی بانک سپه">
+            <span>بانک سپه</span>
+            <span class="new-badge">(جدید)</span>
+          </a>
+        </div>
 
-            <div class="cards">
-                <div class="card">
-                    <h3>حمایت از کودکان</h3>
-                    <p>
-                        تلاش برای حمایت از کودکان نیازمند و فراهم کردن
-                        فرصت‌های بهتر برای رشد و آموزش آن‌ها.
-                    </p>
-                </div>
+      </div>
+    </section>
 
-                <div class="card">
-                    <h3>حمایت از خانواده‌ها</h3>
-                    <p>
-                        کمک به خانواده‌های نیازمند و تلاش برای بهبود
-                        شرایط زندگی آن‌ها.
-                    </p>
-                </div>
+    <section id="volunteer">
+      <h2>دعوت به همکاری</h2>
+      <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
 
-                <div class="card">
-                    <h3>گسترش نیکوکاری</h3>
-                    <p>
-                        ترویج فرهنگ کمک به یکدیگر و گسترش مشارکت‌های
-                        داوطلبانه و انسان‌دوستانه.
-                    </p>
-                </div>
-            </div>
-        </section>
+      <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
+        <label for="name">نام و نام خانوادگی</label>
+        <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
 
-        <section id="volunteer">
-            <h2>همکاری با خیریه</h2>
-            <p>
-                اگر علاقه‌مند به همکاری و فعالیت داوطلبانه هستید،
-                می‌توانید فرم زیر را تکمیل کنید.
-            </p>
+        <label for="phone">شماره تماس</label>
+        <input id="phone" type="tel" placeholder="شماره تماس خود را وارد کنید" required>
 
-            <form onsubmit="showDemoMessage(event)">
-                <label for="name">نام و نام خانوادگی</label>
-                <input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+        <label for="message">توضیحات</label>
+        <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
 
-                <label for="phone">شماره تماس</label>
-                <input type="tel" id="phone" placeholder="شماره تماس خود را وارد کنید" required>
+        <button class="submit-button" type="submit">ارسال درخواست</button>
+      </form>
 
-                <label for="message">توضیحات</label>
-                <textarea id="message" placeholder="پیام خود را بنویسید"></textarea>
+      <div class="notice">
+        توجه: این فرم در حال حاضر نمایشی و آزمایشی است و اطلاعاتی را ذخیره یا ارسال نمی‌کند.
+      </div>
+    </section>
 
-                <button type="submit">ارسال درخواست همکاری</button>
+    <section id="contact">
+      <h2>ارتباط با ما</h2>
+      <p>برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.</p>
+    </section>
 
-                <p class="form-note">
-                    توجه: این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.
-                </p>
-            </form>
-        </section>
+    <!-- بخش اخبار -->
+    <section id="news">
+      <h2>📰 اخبار خیریه و اطلاع‌رسانی</h2>
 
-        <section id="useful-links">
-            <h2>لینک‌های مفید</h2>
+      <article class="news-card">
+        <span class="news-date">سه‌شنبه ۱۷ آذر ۱۴۰۵</span>
 
-            <div class="cards">
+        <h3>اطلاعیه وضعیت مدارس و دانشگاه‌های استان تهران</h3>
 
-                <div class="card">
-                    <a class="useful-link" href="https://www.sqev.ir/" target="_blank" rel="noopener noreferrer">
-                        <img src="https://www.sqev.ir/portal/picture/?235628/95/350/logo" alt="لوگوی صندوق قرض الحسنه امداد ولایت">
-                        صندوق قرض الحسنه امداد ولایت
-                    </a>
-                </div>
+        <p>
+          مدارس استان تهران سه‌شنبه ۱۷ آذر ۱۴۰۵ در تمامی مقاطع تحصیلی تعطیل شد،
+          فعالیت دانشگاه‌ها در روز سه‌شنبه دایر است.
+        </p>
+      </article>
+    </section>
 
-                <div class="card">
-                    <a class="useful-link" href="https://www.bank-melli.ir/" target="_blank" rel="noopener noreferrer">
-                        <img src="https://www.bank-melli.ir/app_themes/faresponsive/img/bmilogo.svg" alt="لوگوی بانک ملی ایران">
-                        بانک ملی ایران
-                    </a>
-                </div>
+    <!-- بخش بهداشت -->
+    <section id="health">
+      <h2>🩺 بهداشت</h2>
 
-                <div class="card">
-                    <a class="useful-link" href="https://sphbank.ir/" target="_blank" rel="noopener noreferrer">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzCGMwvmsBh5zHfdo0Wzc2mC1wGHBitHk1rbQT8uIGg&s=10" alt="لوگوی بانک سپه">
-                        بانک سپه
-                        <span class="new-badge">جدید</span>
-                    </a>
-                </div>
+      <div class="health-alert" role="alert">
+        <h3>⚠️ اطلاعیه بهداشتی</h3>
+        شیوع بیماری آنفولانزا همه‌گیر شده است،
+        لطفاً نکات بهداشتی را رعایت کنید.
+      </div>
+    </section>
 
-            </div>
-        </section>
+    <!-- بخش تقویم -->
+    <section id="calendar">
+      <h2>📅 تقویم مناسبت‌ها</h2>
 
-        <section id="news">
-            <h2>📰 اخبار و اطلاعیه‌ها</h2>
+      <p class="calendar-intro">
+        مناسبت‌ها و روزهای مهم تقویم خیریه ارشدی
+      </p>
 
-            <div class="news-card">
-                <div class="news-date">سه‌شنبه ۱۷ آذر ۱۴۰۵</div>
-                <h3>اطلاعیه وضعیت مدارس و دانشگاه‌های استان تهران</h3>
-                <p>
-                    مدارس استان تهران سه‌شنبه ۱۷ آذر ۱۴۰۵ در تمامی مقاطع
-                    تحصیلی تعطیل شد، فعالیت دانشگاه‌ها در روز سه‌شنبه دایر است.
-                </p>
-            </div>
-        </section>
+      <div class="calendar-list">
 
-        <section id="health">
-            <h2>🩺 اطلاعیه‌های بهداشتی</h2>
+        <div class="calendar-item">
+          <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
+          <h3>۱ رجب، آغاز ماه رجب</h3>
+        </div>
 
-            <div class="health-alert">
-                <h3>⚠️ اطلاعیه بهداشتی</h3>
-                <p>
-                    شیوع بیماری آنفولانزا همه‌گیر شده است، لطفاً نکات
-                    بهداشتی را رعایت کنید.
-                </p>
-            </div>
-        </section>
+        <div class="calendar-item">
+          <span class="calendar-date">۲۵ آذر ۱۴۰۵</span>
+          <h3>روز پژوهش</h3>
+        </div>
 
-        <section id="contact">
-            <h2>ارتباط با ما</h2>
-            <p>
-                برای ارتباط با خیریه ارشدی و دریافت اطلاعات بیشتر،
-                راه‌های ارتباطی این بخش در آینده تکمیل خواهد شد.
-            </p>
-        </section>
+        <div class="calendar-item">
+          <span class="calendar-date">۲۶ آذر ۱۴۰۵</span>
+          <h3>روز حمل و نقل و رانندگان</h3>
+        </div>
 
-        <section id="calendar">
-            <h2>📅 تقویم مناسبت‌ها</h2>
-            <p class="calendar-intro">
-                مناسبت‌ها و روزهای مهم تقویم خیریه ارشدی
-            </p>
+        <div class="calendar-item">
+          <span class="calendar-date">۲۷ آذر ۱۴۰۵</span>
+          <h3>
+            روز جهان عاری از خشونت و افراطی‌گری،
+            روز وحدت حوزه و دانشگاه
+          </h3>
+        </div>
 
-            <div class="calendar-list">
+        <div class="calendar-item">
+          <span class="calendar-date">۲۹ آذر ۱۴۰۵</span>
+          <h3>روز پسر</h3>
+        </div>
 
-                <div class="calendar-item">
-                    <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
-                    آغاز ماه رجب
-                </div>
+        <div class="calendar-item">
+          <span class="calendar-date">۳۰ آذر ۱۴۰۵</span>
+          <h3>شب یلدا</h3>
+        </div>
 
-                <div class="calendar-item">
-                    <span class="calendar-date">۲۵ آذر ۱۴۰۵</span>
-                    روز پژوهش
-                </div>
+      </div>
+    </section>
 
-                <div class="calendar-item">
-                    <span class="calendar-date">۲۶ آذر ۱۴۰۵</span>
-                    روز حمل و نقل و رانندگان
-                </div>
+  </main>
 
-                <div class="calendar-item">
-                    <span class="calendar-date">۲۷ آذر ۱۴۰۵</span>
-                    روز جهان عاری از خشونت و افراطی‌گری، روز وحدت حوزه و دانشگاه
-                </div>
+  <footer>
+    <p>خیریه ارشدی</p>
+    <p>زندگی برای همه روشن است</p>
+    <p>تمامی حقوق محفوظ است.</p>
+  </footer>
 
-                <div class="calendar-item">
-                    <span class="calendar-date">۲۹ آذر ۱۴۰۵</span>
-                    روز پسر
-                </div>
-
-                <div class="calendar-item">
-                    <span class="calendar-date">۳۰ آذر ۱۴۰۵</span>
-                    شب یلدا
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>خیریه ارشدی</p>
-        <p>زندگی برای همه روشن است</p>
-        <p>تمامی حقوق محفوظ است.</p>
-    </footer>
-
-    <script>
-        function comingSoon(event) {
-            event.preventDefault();
-            alert("این بخش به‌زودی راه‌اندازی خواهد شد.");
-        }
-
-        function showDemoMessage(event) {
-            event.preventDefault();
-            alert("این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.");
-        }
-    </script>
+  <script>
+    function comingSoon(section) {
+      alert('بخش ' + section + ' به‌زودی در خیریه ارشدی راه‌اندازی خواهد شد.');
+    }
+  </script>
 
 </body>
 </html>
