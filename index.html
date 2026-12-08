@@ -24,6 +24,10 @@
       line-height: 2;
     }
 
+    body.menu-open {
+      overflow: hidden;
+    }
+
     header {
       background: #123d2b;
       color: white;
@@ -63,6 +67,100 @@
 
     header p {
       margin: 5px 0 0;
+    }
+
+    /* دکمه منوی سه خطی */
+    .menu-button {
+      position: absolute;
+      left: max(18px, calc((100% - 1050px) / 2));
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(229,199,121,.7);
+      border-radius: 10px;
+      background: #1b5039;
+      color: white;
+      font-size: 29px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-button:hover {
+      background: #286344;
+    }
+
+    /* پنل کناری منو */
+    .side-menu {
+      position: fixed;
+      z-index: 1001;
+      top: 0;
+      left: 0;
+      width: min(330px, 85%);
+      height: 100%;
+      background: #fffdf8;
+      padding: 22px;
+      box-shadow: 5px 0 25px rgba(0,0,0,.2);
+      transform: translateX(-110%);
+      transition: transform .3s ease;
+      visibility: hidden;
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .side-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e5c779;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .side-menu-top h3 {
+      color: #174b34;
+      margin: 0;
+    }
+
+    .menu-close {
+      border: 0;
+      background: #ffebee;
+      color: #c62828;
+      border-radius: 8px;
+      font-size: 23px;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+    }
+
+    .menu-update-box {
+      background: #fff0f0;
+      border: 2px solid #d32f2f;
+      border-right: 7px solid #c62828;
+      border-radius: 10px;
+      padding: 22px 12px;
+      color: #b71c1c;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 25px;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,.45);
+      display: none;
+    }
+
+    .menu-overlay.show {
+      display: block;
     }
 
     nav {
@@ -224,6 +322,191 @@
       height: 30px;
       object-fit: contain;
       flex-shrink: 0;
+    }
+
+    /* نمایشگر حوزه فعالیت */
+    .area-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .area-slider {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      margin: 22px auto 0;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.10);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .area-slides {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 480px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #e8e8e8;
+    }
+
+    .area-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .4s ease;
+    }
+
+    .area-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .area-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .area-caption {
+      position: absolute;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      padding: 35px 15px 15px;
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      text-align: center;
+      background: linear-gradient(transparent, rgba(0,0,0,.78));
+      text-shadow: 0 2px 5px rgba(0,0,0,.5);
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 0 5px;
+      direction: ltr;
+    }
+
+    .slider-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #c8c8c8;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .slider-dot.active {
+      background: #1b5039;
+      transform: scale(1.3);
+    }
+
+    .area-description {
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+      margin: 8px 0 0;
+    }
+
+    /* کارت‌های امکانات جدید */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid #eee8dc;
+      border-radius: 13px;
+      padding: 17px 9px;
+      text-align: center;
+      text-decoration: none;
+      color: #26352d;
+      box-shadow: 0 3px 10px rgba(0,0,0,.055);
+      transition: transform .2s ease, box-shadow .2s ease;
+      min-width: 0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,.10);
+    }
+
+    .feature-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 9px;
+      border-radius: 13px;
+      background: #edf4ee;
+      color: #1b5039;
+      font-size: 25px;
+    }
+
+    .feature-card h3 {
+      color: #174b34;
+      font-size: 13px;
+      margin: 0 0 5px;
+      line-height: 1.8;
+    }
+
+    .feature-card .coming-soon {
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    /* بخش‌های در حال آماده‌سازی */
+    .placeholder-panel {
+      background: #ffffff;
+      border: 1px solid #e9e2d5;
+      border-right: 6px solid #d5b65d;
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 760px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    .placeholder-panel p {
+      margin: 0;
+      color: #555;
+    }
+
+    .donation-box {
+      background: #fffdf8;
+      border: 2px dashed #d5b65d;
+      border-radius: 13px;
+      padding: 30px 18px;
+      text-align: center;
+      max-width: 650px;
+      margin-top: 20px;
+    }
+
+    .donation-box .donation-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .donation-box p {
+      color: #a40000;
+      font-weight: bold;
+      margin: 0;
     }
 
     /* کادر تبلیغاتی طرح همدلی با محک */
@@ -500,6 +783,13 @@
         right: 12px;
       }
 
+      .menu-button {
+        left: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 25px;
+      }
+
       .header-title {
         padding: 0 68px;
       }
@@ -563,6 +853,23 @@
       .campaign-ad p {
         font-size: 14px;
       }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .feature-card {
+        padding: 14px 6px;
+      }
+
+      .area-slides {
+        aspect-ratio: 4 / 3;
+      }
+
+      .area-caption {
+        font-size: 19px;
+      }
     }
   </style>
 </head>
@@ -572,19 +879,38 @@
   <header id="home">
     <img
       class="header-logo"
-      src="data:image/jpeg;base64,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"
+      src="data:image/jpeg;base64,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"
       alt="نشان خیریه ارشدی">
 
     <div class="header-title">
       <h1>خیریه ارشدی</h1>
       <p>زندگی برای همه روشن است</p>
     </div>
+
+    <button class="menu-button" type="button" aria-label="باز کردن منو" onclick="toggleMenu()">
+      ≡
+    </button>
   </header>
+
+  <!-- منوی کناری سه خطی -->
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+  <aside class="side-menu" id="sideMenu" aria-label="منوی اصلی">
+    <div class="side-menu-top">
+      <h3>منوی خیریه ارشدی</h3>
+      <button class="menu-close" type="button" onclick="closeMenu()" aria-label="بستن منو">×</button>
+    </div>
+
+    <div class="menu-update-box">
+      این بخش در حال بروزرسانی می‌باشد .
+    </div>
+  </aside>
 
   <nav>
     <a href="#home">صفحه اصلی</a>
     <a href="#about">درباره ما</a>
     <a href="#activities">فعالیت‌ها</a>
+    <a href="#areas">حوزه فعالیت</a>
     <a href="#useful-links">لینک‌های مفید</a>
     <a href="#volunteer">همکاری</a>
     <a href="#contact">ارتباط با ما</a>
@@ -673,6 +999,127 @@
           <h3>گسترش نیکوکاری</h3>
           <p>ترویج فرهنگ کمک، همدلی و مشارکت اجتماعی در جامعه.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- حوزه فعالیت جدید -->
+    <section id="areas">
+      <div class="area-heading">
+        <h2>حوزه فعالیت</h2>
+        <span class="new-badge">جدید</span>
+      </div>
+
+      <p>شهرهایی که حوزه فعالیت خیریه ارشدی را تشکیل می‌دهند:</p>
+
+      <div class="area-slider" id="areaSlider">
+        <div class="area-slides">
+
+          <div class="area-slide active">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Tehran-Azadi-Tower.jpg"
+              alt="نمای برج آزادی تهران">
+            <div class="area-caption">تهران</div>
+          </div>
+
+          <div class="area-slide">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/El_goli_tabriz.jpg"
+              alt="نمای ائل گلی تبریز">
+            <div class="area-caption">تبریز</div>
+          </div>
+
+          <div class="area-slide">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Sheikh_safi_-_ardabil.jpg"
+              alt="نمای مجموعه شیخ صفی‌الدین اردبیلی">
+            <div class="area-caption">اردبیل</div>
+          </div>
+
+          <div class="area-slide">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanandaj.jpg"
+              alt="نمای شهر سنندج">
+            <div class="area-caption">سنندج</div>
+          </div>
+
+        </div>
+
+        <div class="slider-dots" aria-label="انتخاب تصویر شهر">
+          <button class="slider-dot active" type="button" aria-label="تهران" onclick="showAreaSlide(0)"></button>
+          <button class="slider-dot" type="button" aria-label="تبریز" onclick="showAreaSlide(1)"></button>
+          <button class="slider-dot" type="button" aria-label="اردبیل" onclick="showAreaSlide(2)"></button>
+          <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(3)"></button>
+        </div>
+
+        <p class="area-description">برای دیدن شهر بعدی، تصویر را به چپ یا راست بکشید.</p>
+      </div>
+    </section>
+
+    <!-- دسترسی سریع به بخش‌های جدید -->
+    <section id="new-services">
+      <h2>خدمات و امکانات</h2>
+
+      <div class="feature-grid">
+
+        <a class="feature-card" href="#announcements">
+          <div class="feature-icon">📢</div>
+          <h3>اطلاعیه</h3>
+          <span class="coming-soon">به‌زودی</span>
+        </a>
+
+        <a class="feature-card" href="#charity-news">
+          <div class="feature-icon">📰</div>
+          <h3>اطلاعیه خیریه</h3>
+          <span class="coming-soon">به‌زودی</span>
+        </a>
+
+        <a class="feature-card" href="#donations">
+          <div class="feature-icon">💳</div>
+          <h3>کمک‌های مالی</h3>
+          <span class="coming-soon">به‌زودی</span>
+        </a>
+
+        <a class="feature-card" href="#direct-payment">
+          <div class="feature-icon">💚</div>
+          <h3>پرداخت مستقیم</h3>
+          <span class="coming-soon">به‌زودی</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- بخش اطلاعیه -->
+    <section id="announcements">
+      <h2>📢 اطلاعیه</h2>
+      <div class="placeholder-panel">
+        <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
+      </div>
+    </section>
+
+    <!-- بخش اطلاعیه خیریه -->
+    <section id="charity-news">
+      <h2>📰 اطلاعیه خیریه</h2>
+      <div class="placeholder-panel">
+        <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
+      </div>
+    </section>
+
+    <!-- بخش کمک‌های مالی -->
+    <section id="donations">
+      <h2>💳 کمک‌های مالی</h2>
+      <p>از این بخش برای مشاهده اطلاعات پرداخت و شماره کارت استفاده خواهد شد.</p>
+
+      <div class="donation-box">
+        <div class="donation-icon">💳</div>
+        <p>این سرویس در حال بروزرسانی می‌باشد .</p>
+      </div>
+    </section>
+
+    <!-- بخش پرداخت مستقیم -->
+    <section id="direct-payment">
+      <h2>💚 پرداخت مستقیم</h2>
+      <div class="placeholder-panel">
+        <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
       </div>
     </section>
 
@@ -782,9 +1229,10 @@
 
     <section id="contact">
       <h2>ارتباط با ما</h2>
-      <p>
-        برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.
-      </p>
+      <p>ما را در پیام رسان ها دنبال کنید .</p>
+      <div class="placeholder-panel" style="border:2px solid #d32f2f; border-right:7px solid #c62828; background:#fff0f0; color:#a40000; font-weight:bold;">
+        نکته : لینک پیام رسان ها بعد از تشکیل در همین صفحه قرار خواهد گرفت .
+      </div>
     </section>
 
     <!-- بخش نظرات؛ متصل به Google Forms -->
@@ -903,7 +1351,105 @@
     function comingSoon(section) {
       alert('بخش ' + section + ' به‌زودی در خیریه ارشدی راه‌اندازی خواهد شد.');
     }
+
+    /* باز و بسته کردن منوی کناری */
+    function toggleMenu() {
+      const menu = document.getElementById('sideMenu');
+      const overlay = document.getElementById('menuOverlay');
+
+      menu.classList.toggle('open');
+      overlay.classList.toggle('show');
+      document.body.classList.toggle('menu-open');
+    }
+
+    function closeMenu() {
+      document.getElementById('sideMenu').classList.remove('open');
+      document.getElementById('menuOverlay').classList.remove('show');
+      document.body.classList.remove('menu-open');
+    }
+
+    /* اسلایدر چهار شهر */
+    let currentAreaSlide = 0;
+
+    function showAreaSlide(index) {
+      const slides = document.querySelectorAll('.area-slide');
+      const dots = document.querySelectorAll('.slider-dot');
+
+      if (index < 0) {
+        index = slides.length - 1;
+      }
+
+      if (index >= slides.length) {
+        index = 0;
+      }
+
+      currentAreaSlide = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    /* تشخیص کشیدن انگشت روی تصویر */
+    const areaSlider = document.getElementById('areaSlider');
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    areaSlider.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    areaSlider.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleAreaSwipe();
+    }, { passive: true });
+
+    function handleAreaSwipe() {
+      const difference = touchStartX - touchEndX;
+
+      if (Math.abs(difference) < 40) {
+        return;
+      }
+
+      if (difference > 0) {
+        showAreaSlide(currentAreaSlide + 1);
+      } else {
+        showAreaSlide(currentAreaSlide - 1);
+      }
+    }
+
+    /* پشتیبانی از ورق زدن با ماوس */
+    let mouseStartX = 0;
+    let mouseDown = false;
+
+    areaSlider.addEventListener('mousedown', function(event) {
+      mouseDown = true;
+      mouseStartX = event.clientX;
+    });
+
+    areaSlider.addEventListener('mouseup', function(event) {
+      if (!mouseDown) return;
+
+      const difference = mouseStartX - event.clientX;
+      mouseDown = false;
+
+      if (Math.abs(difference) < 40) return;
+
+      if (difference > 0) {
+        showAreaSlide(currentAreaSlide + 1);
+      } else {
+        showAreaSlide(currentAreaSlide - 1);
+      }
+    });
+
+    areaSlider.addEventListener('mouseleave', function() {
+      mouseDown = false;
+    });
   </script>
 
 </body>
-  </html>
+</html>
