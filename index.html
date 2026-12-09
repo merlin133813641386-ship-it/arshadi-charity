@@ -603,6 +603,20 @@
       margin-top: 15px;
     }
 
+    /* کادر قرمز غیرفعال بودن دعوت به همکاری */
+    .volunteer-disabled {
+      background: #fff0f0;
+      border: 2px solid #d32f2f;
+      border-right: 7px solid #c62828;
+      border-radius: 10px;
+      padding: 16px;
+      color: #b71c1c;
+      text-align: center;
+      font-weight: bold;
+      margin: 18px 0;
+      max-width: 600px;
+    }
+
     /* بخش نظرات و فرم گوگل */
     .comments-form {
       background: #ffffff;
@@ -1252,7 +1266,7 @@
           </a>
         </div>
 
-        <!-- مؤسسه خیریه محک؛ لینک جدید -->
+        <!-- مؤسسه خیریه محک؛ نشان جدید -->
         <div class="card">
           <a class="useful-link"
              href="https://mahak-charity.org/"
@@ -1262,6 +1276,7 @@
               src="https://mahak-charity.org/wp-content/themes/kalhors-mahak/images/logo.svg"
               alt="لوگوی مؤسسه خیریه محک">
             <span>مؤسسه خیریه محک</span>
+            <span class="new-badge">(جدید)</span>
           </a>
         </div>
 
@@ -1270,6 +1285,11 @@
 
     <section id="volunteer">
       <h2>دعوت به همکاری</h2>
+
+      <div class="volunteer-disabled" role="status">
+        این بخش موقتاً غیر فعال است .
+      </div>
+
       <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
 
       <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
@@ -1536,4 +1556,4 @@
   </script>
 
 </body>
-            </html>
+  </html>
