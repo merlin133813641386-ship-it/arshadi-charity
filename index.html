@@ -259,22 +259,6 @@
       line-height: 2;
     }
 
-    .update-warning {
-      background: #fff3cd;
-      color: #856404;
-      text-align: center;
-      padding: 15px 20px;
-      margin: 12px auto 0;
-      width: calc(100% - 30px);
-      max-width: 1050px;
-      border-radius: 10px;
-      border: 1px solid #ffe08a;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      font-size: 15px;
-      font-weight: bold;
-      line-height: 2;
-    }
-
     .container {
       max-width: 1050px;
       margin: auto;
@@ -725,6 +709,21 @@
       font-size: 19px;
     }
 
+    /* کادر بهداشتی جدید و جداگانه */
+    .health-alert-secondary {
+      background: #fff0f0;
+      color: #a40000;
+      border: 2px solid #d32f2f;
+      border-right: 7px solid #c62828;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 2.2;
+      box-shadow: 0 3px 12px rgba(198,40,40,0.10);
+    }
+
     .calendar-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -834,12 +833,8 @@
         padding: 12px;
       }
 
-      .update-warning {
-        font-size: 13px;
-        padding: 12px;
-      }
-
-      .health-alert {
+      .health-alert,
+      .health-alert-secondary {
         font-size: 14px;
         padding: 15px;
       }
@@ -922,7 +917,6 @@
 
   <!-- منوی اصلی با آیکون‌های مرتب‌شده -->
   <nav>
-    <!-- بخش‌های اصلی -->
     <a href="#home">
       <span class="nav-icon">🏠</span>
       صفحه اصلی
@@ -946,12 +940,12 @@
     <!-- اخبار و اطلاع‌رسانی -->
     <a href="#news">
       <span class="nav-icon">📰</span>
-      اخبار <span class="new-badge">(جدید)</span>
+      اخبار
     </a>
 
     <a href="#comments">
       <span class="nav-icon">💬</span>
-      نظرات <span class="new-badge">(جدید)</span>
+      نظرات
     </a>
 
     <button type="button" onclick="comingSoon('آرشیو')">
@@ -983,12 +977,12 @@
     <!-- بهداشت و تقویم -->
     <a href="#health">
       <span class="nav-icon">🩺</span>
-      بهداشت <span class="new-badge">(جدید)</span>
+      بهداشت
     </a>
 
     <a href="#calendar">
       <span class="nav-icon">🗓️</span>
-      تقویم <span class="new-badge">(جدید)</span>
+      تقویم
     </a>
 
     <!-- حساب کاربری -->
@@ -1011,10 +1005,6 @@
   <!-- کادر قرمز وضعیت سایت -->
   <div class="update-banner" role="status">
     سایت در حال بروزرسانی می‌ باشد .
-  </div>
-
-  <div class="update-warning" role="status">
-    سایت در تاریخ ۱۷ آذر ۱۴۰۵ ساعت ۱۳:۱۵ الی ۱۳:۳۰ در حال بروزرسانی است؛ ممکن است با خطا مواجه شوید، از صبر و شکیبایی شما سپاسگزاریم.
   </div>
 
   <main class="container">
@@ -1050,7 +1040,7 @@
       </div>
     </section>
 
-    <!-- حوزه فعالیت جدید -->
+    <!-- حوزه فعالیت پنج شهر -->
     <section id="areas">
       <div class="area-heading">
         <h2>حوزه فعالیت</h2>
@@ -1085,6 +1075,13 @@
 
           <div class="area-slide">
             <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Mogan-ir-10-1030x579.jpg"
+              alt="نمای شهر پارس‌آباد مغان">
+            <div class="area-caption">پارس‌آباد مغان</div>
+          </div>
+
+          <div class="area-slide">
+            <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanandaj.jpg"
               alt="نمای شهر سنندج">
             <div class="area-caption">سنندج</div>
@@ -1093,10 +1090,11 @@
         </div>
 
         <div class="slider-dots" aria-label="انتخاب تصویر شهر">
-          <button class="slider-dot active" type="button" aria-label="تهران" onclick="showAreaSlide(0)"></button>
+          <button class="slider-dot active" type="button" aria-label="تهران" aria-current="true" onclick="showAreaSlide(0)"></button>
           <button class="slider-dot" type="button" aria-label="تبریز" onclick="showAreaSlide(1)"></button>
           <button class="slider-dot" type="button" aria-label="اردبیل" onclick="showAreaSlide(2)"></button>
-          <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(3)"></button>
+          <button class="slider-dot" type="button" aria-label="پارس‌آباد مغان" onclick="showAreaSlide(3)"></button>
+          <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(4)"></button>
         </div>
 
         <p class="area-description">برای دیدن شهر بعدی، تصویر را به چپ یا راست بکشید.</p>
@@ -1188,7 +1186,7 @@
       </p>
 
       <div class="campaign-highlight">
-        به‌زودی؛ منتظر آغاز این حرکت مهربانانه باشید.
+        به‌زودی؛ منتظر آغاز این حرکت مهربانه باشید.
       </div>
 
       <div class="campaign-footer">
@@ -1234,7 +1232,6 @@
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzCGMwvmsBh5zHfdo0Wzc2mC1wGHBitHk1rbQT8uIGg&s=10"
               alt="لوگوی بانک سپه">
             <span>بانک سپه</span>
-            <span class="new-badge">(جدید)</span>
           </a>
         </div>
 
@@ -1247,7 +1244,6 @@
               src="https://www.pb24.ir/image/layout_set_logo?img_id=42247&t=1796631421975"
               alt="لوگوی پست بانک ایران">
             <span>پست بانک ایران</span>
-            <span class="new-badge">(جدید)</span>
           </a>
         </div>
       </div>
@@ -1277,10 +1273,9 @@
 
     <section id="contact">
       <h2>ارتباط با ما</h2>
-      <p>ما را در پیام رسان ها دنبال کنید .</p>
-      <div class="placeholder-panel" style="border:2px solid #d32f2f; border-right:7px solid #c62828; background:#fff0f0; color:#a40000; font-weight:bold;">
-        نکته : لینک پیام رسان ها بعد از تشکیل در همین صفحه قرار خواهد گرفت .
-      </div>
+      <p>
+        برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.
+      </p>
     </section>
 
     <!-- بخش نظرات؛ متصل به Google Forms -->
@@ -1337,10 +1332,19 @@
 
     <section id="health">
       <h2>🩺 بهداشت</h2>
+
+      <!-- کادر بهداشتی قبلی؛ بدون تغییر -->
       <div class="health-alert" role="alert">
         <h3>⚠️ اطلاعیه بهداشتی</h3>
         شیوع بیماری آنفولانزا همه‌گیر شده است،
         لطفاً نکات بهداشتی را رعایت کنید.
+      </div>
+
+      <!-- کادر بهداشتی جدید -->
+      <div class="health-alert-secondary" role="alert">
+        بیماری آنفولانزا همه‌گیر شده است ،
+        به کودکان ، جوانان و نزدیکان خود نکات بهداشتی را توصیه کنید ،
+        برای جلوگیری از بیماری بهترین کار رعایت نکات بهداشتی است .
       </div>
     </section>
 
@@ -1423,7 +1427,7 @@
       }
     });
 
-    /* اسلایدر چهار شهر */
+    /* اسلایدر پنج شهر */
     let currentAreaSlide = 0;
 
     function showAreaSlide(index) {
@@ -1446,6 +1450,12 @@
 
       dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === index);
+
+        if (i === index) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
       });
     }
 
@@ -1507,4 +1517,4 @@
   </script>
 
 </body>
-  </html>
+              </html>
