@@ -1985,19 +1985,19 @@
 
       </div>
 
-      <!-- بازی قابل اجرای X و O؛ دونفره روی یک دستگاه -->
+      <!-- بازی تک‌نفره X و O در برابر ربات -->
       <div class="xo-game" id="xoGame" aria-label="بازی دوز یا X و O">
         <h3 class="xo-heading">⭕ بازی X و O ❌</h3>
-        <p class="xo-description">دو نفره بازی کنید؛ هرکس زودتر سه علامت پشت سر هم بسازد برنده است.</p>
+        <p class="xo-description">تو با X بازی می‌کنی و ربات با O؛ هرکس زودتر سه علامت پشت سر هم بسازد برنده است. نوبت ربات به‌صورت خودکار انجام می‌شود.</p>
 
         <div class="xo-scoreboard" aria-label="امتیازهای بازی">
-          <div class="xo-score">امتیاز X<strong id="xoScoreX">۰</strong></div>
+          <div class="xo-score">امتیاز شما (X)<strong id="xoScoreX">۰</strong></div>
           <div class="xo-score">مساوی<strong id="xoScoreDraw">۰</strong></div>
-          <div class="xo-score">امتیاز O<strong id="xoScoreO">۰</strong></div>
+          <div class="xo-score">امتیاز ربات (O)<strong id="xoScoreO">۰</strong></div>
         </div>
 
         <div class="xo-status" id="xoStatus" role="status" aria-live="polite">
-          نوبت بازیکن <span class="xo-turn-symbol">X</span>
+          نوبت شما <span class="xo-turn-symbol">X</span>
         </div>
 
         <div class="xo-board" id="xoBoard" role="group" aria-label="صفحه بازی سه در سه">
@@ -2016,7 +2016,7 @@
           <button class="xo-action" id="xoNewRound" type="button">بازی جدید</button>
           <button class="xo-action secondary" id="xoResetScore" type="button">صفر کردن امتیازها</button>
         </div>
-        <p class="xo-footnote">بازیکن اول X و بازیکن دوم O است. امتیازها تا زمان بستن یا تازه‌سازی صفحه در همین دستگاه باقی می‌مانند.</p>
+        <p class="xo-footnote">شما همیشه X هستید و ربات O را بازی می‌کند. امتیازها تا زمان تازه‌سازی صفحه در همین دستگاه باقی می‌مانند.</p>
       </div>
 
       <div class="happiness-footer">
@@ -2488,11 +2488,10 @@
     });
   
 
-    /* منطق بازی X و O */
+    /* بازی تک‌نفره X و O: کاربر در برابر ربات هوشمند */
     (function initTicTacToe() {
       const boardElement = document.getElementById('xoBoard');
       if (!boardElement) return;
-
       const cells = Array.from(boardElement.querySelectorAll('.xo-cell'));
       const statusElement = document.getElementById('xoStatus');
       const scoreXElement = document.getElementById('xoScoreX');
@@ -2500,114 +2499,126 @@
       const scoreDrawElement = document.getElementById('xoScoreDraw');
       const newRoundButton = document.getElementById('xoNewRound');
       const resetScoreButton = document.getElementById('xoResetScore');
-
+      const HUMAN = 'X', BOT = 'O';
       const winningPatterns = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],
-        [0, 4, 8], [2, 4, 6]
+        [0,1,2], [3,4,5], [6,7,8], [0,3,6],
+        [1,4,7], [2,5,8], [0,4,8], [2,4,6]
       ];
-
       let gameBoard = Array(9).fill('');
-      let currentPlayer = 'X';
       let gameActive = true;
+      let botThinking = false;
+      let botTimer = null;
       let scores = { X: 0, O: 0, draw: 0 };
-
-      function toPersianNumber(number) {
-        return String(number).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+      function toPersianNumber(n) {
+        return String(n).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
       }
-
       function updateScores() {
         scoreXElement.textContent = toPersianNumber(scores.X);
         scoreOElement.textContent = toPersianNumber(scores.O);
         scoreDrawElement.textContent = toPersianNumber(scores.draw);
       }
-
       function setStatus(message, symbol) {
-        statusElement.replaceChildren();
-        statusElement.append(document.createTextNode(message));
+        statusElement.replaceChildren(document.createTextNode(message));
         if (symbol) {
           const mark = document.createElement('span');
-          mark.className = 'xo-turn-symbol';
-          mark.textContent = symbol;
+          mark.className = 'xo-turn-symbol'; mark.textContent = symbol;
           statusElement.append(mark);
         }
       }
-
       function renderBoard() {
-        cells.forEach((cell, index) => {
-          const value = gameBoard[index];
+        cells.forEach((cell, i) => {
+          const value = gameBoard[i];
           cell.textContent = value;
-          cell.disabled = !gameActive || value !== '';
-          cell.classList.toggle('mark-x', value === 'X');
-          cell.classList.toggle('mark-o', value === 'O');
+          cell.disabled = !gameActive || botThinking || value !== '' || !gameActive;
+          cell.classList.toggle('mark-x', value === HUMAN);
+          cell.classList.toggle('mark-o', value === BOT);
           cell.classList.remove('winning-cell');
-          cell.setAttribute('aria-label', `خانه ${toPersianNumber(index + 1)} ${value ? 'علامت ' + value : 'خالی'}`);
+          cell.setAttribute('aria-label', `خانه ${toPersianNumber(i+1)} ${value ? 'علامت '+value : 'خالی'}`);
         });
       }
-
-      function findWinner() {
+      function findWinner(board = gameBoard) {
         for (const pattern of winningPatterns) {
-          const [a, b, c] = pattern;
-          if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
-            return { player: gameBoard[a], pattern };
-          }
+          const [a,b,c] = pattern;
+          if (board[a] && board[a] === board[b] && board[a] === board[c])
+            return { player: board[a], pattern };
         }
         return null;
       }
-
-      function playCell(index) {
-        if (!gameActive || gameBoard[index]) return;
-
-        gameBoard[index] = currentPlayer;
+      function finishIfNeeded() {
         const result = findWinner();
-
         if (result) {
           gameActive = false;
-          scores[result.player] += 1;
+          scores[result.player]++;
           renderBoard();
-          result.pattern.forEach(cellIndex => cells[cellIndex].classList.add('winning-cell'));
-          setStatus(`تبریک! بازیکن ${result.player} برنده شد 🎉`, result.player);
+          result.pattern.forEach(i => cells[i].classList.add('winning-cell'));
+          setStatus(result.player === HUMAN ? 'آفرین! تو ربات را بردی 🎉' : 'ربات این دور را برد! دوباره تلاش کن 🤖', result.player);
           updateScores();
-          return;
+          return true;
         }
-
         if (gameBoard.every(Boolean)) {
-          gameActive = false;
-          scores.draw += 1;
-          renderBoard();
-          setStatus('بازی مساوی شد! 🤝');
-          updateScores();
-          return;
+          gameActive = false; scores.draw++;
+          renderBoard(); setStatus('بازی مساوی شد! 🤝'); updateScores();
+          return true;
         }
-
-        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-        renderBoard();
-        setStatus('نوبت بازیکن', currentPlayer);
+        return false;
       }
-
+      // الگوریتم minimax: ربات حرکت برتر را انتخاب می‌کند و به‌سادگی فریب نمی‌خورد.
+      function minimax(board, isBot, depth) {
+        const result = findWinner(board);
+        if (result) return result.player === BOT ? 10-depth : depth-10;
+        const available = board.map((v,i) => v ? -1 : i).filter(i => i !== -1);
+        if (!available.length) return 0;
+        if (isBot) {
+          let best = -Infinity;
+          for (const i of available) { board[i]=BOT; best=Math.max(best,minimax(board,false,depth+1)); board[i]=''; }
+          return best;
+        }
+        let best = Infinity;
+        for (const i of available) { board[i]=HUMAN; best=Math.min(best,minimax(board,true,depth+1)); board[i]=''; }
+        return best;
+      }
+      function chooseBotMove() {
+        let bestScore = -Infinity, bestMoves = [];
+        for (let i=0;i<9;i++) if (!gameBoard[i]) {
+          gameBoard[i]=BOT;
+          const score=minimax(gameBoard,false,0);
+          gameBoard[i]='';
+          if (score>bestScore) { bestScore=score; bestMoves=[i]; }
+          else if (score===bestScore) bestMoves.push(i);
+        }
+        return bestMoves[Math.floor(Math.random()*bestMoves.length)];
+      }
+      function botMove() {
+        if (!gameActive) return;
+        const move=chooseBotMove();
+        if (move === undefined) return;
+        gameBoard[move]=BOT;
+        botThinking=false;
+        if (!finishIfNeeded()) {
+          renderBoard(); setStatus('نوبت توست؛ یک خانه را انتخاب کن', HUMAN);
+        }
+        renderBoard();
+      }
+      function humanMove(index) {
+        if (!gameActive || botThinking || gameBoard[index]) return;
+        gameBoard[index]=HUMAN;
+        if (finishIfNeeded()) return;
+        botThinking=true;
+        renderBoard(); setStatus('ربات در حال فکر کردن است...', BOT);
+        botTimer=setTimeout(botMove, 420);
+      }
       function startNewRound() {
-        gameBoard = Array(9).fill('');
-        currentPlayer = 'X';
-        gameActive = true;
-        renderBoard();
-        setStatus('نوبت بازیکن', currentPlayer);
+        if (botTimer) clearTimeout(botTimer);
+        botTimer=null; gameBoard=Array(9).fill(''); gameActive=true; botThinking=false;
+        renderBoard(); setStatus('نوبت توست؛ با X شروع کن', HUMAN);
       }
-
-      cells.forEach((cell, index) => {
-        cell.addEventListener('click', () => playCell(index));
+      cells.forEach((cell,i)=>cell.addEventListener('click',()=>humanMove(i)));
+      newRoundButton.addEventListener('click',startNewRound);
+      resetScoreButton.addEventListener('click',()=>{
+        scores={X:0,O:0,draw:0}; updateScores(); startNewRound();
+        setStatus('امتیازها صفر شد؛ تو با X شروع کن!', HUMAN);
       });
-
-      newRoundButton.addEventListener('click', startNewRound);
-      resetScoreButton.addEventListener('click', () => {
-        scores = { X: 0, O: 0, draw: 0 };
-        updateScores();
-        startNewRound();
-        setStatus('امتیازها صفر شد؛ شروع کنید!', 'X');
-      });
-
-      updateScores();
-      renderBoard();
-      setStatus('نوبت بازیکن', currentPlayer);
+      updateScores(); startNewRound();
     })();
 
   </script>
