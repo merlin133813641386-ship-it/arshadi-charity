@@ -69,6 +69,39 @@
       margin: 5px 0 0;
     }
 
+    /* نسخه سایت در انتهای صفحه */
+    .site-version {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: #fffdf8;
+      color: #174b34;
+      border: 1px solid #e5c779;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 25px auto 10px;
+      max-width: 1050px;
+      width: calc(100% - 30px);
+      font-size: 13px;
+      font-weight: bold;
+      direction: rtl;
+    }
+
+    .site-version-icon {
+      font-size: 18px;
+    }
+
+    .site-version-number {
+      color: #b71c1c;
+      background: #fff0f0;
+      border: 1px solid #e8b6b6;
+      border-radius: 20px;
+      padding: 1px 10px;
+      direction: ltr;
+      display: inline-block;
+    }
+
     /* دکمه منوی سه خطی */
     .menu-button {
       position: absolute;
@@ -107,6 +140,7 @@
       transform: translateX(-110%);
       transition: transform .3s ease;
       visibility: hidden;
+      overflow-y: auto;
     }
 
     .side-menu.open {
@@ -149,6 +183,11 @@
       text-align: center;
       font-weight: bold;
       margin-top: 25px;
+    }
+
+    /* فاصله بین کادرهای قرمز منو */
+    .menu-update-box + .menu-update-box {
+      margin-top: 15px;
     }
 
     .menu-overlay {
@@ -380,6 +419,50 @@
       text-align: center;
       background: linear-gradient(transparent, rgba(0,0,0,.78));
       text-shadow: 0 2px 5px rgba(0,0,0,.5);
+    }
+
+    /* اسلاید ششم؛ شهر نامشخص */
+    .mystery-city {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, #e8eee9, #cbd9ce);
+      color: #174b34;
+      padding: 20px;
+    }
+
+    .mystery-question {
+      width: 125px;
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #1b5039;
+      color: #ffffff;
+      border: 5px solid #e5c779;
+      font-size: 85px;
+      font-weight: bold;
+      line-height: 1;
+      box-shadow: 0 5px 18px rgba(0,0,0,.18);
+      margin-bottom: 20px;
+    }
+
+    .mystery-city h3 {
+      font-size: 23px;
+      margin: 0 0 8px;
+      color: #174b34;
+    }
+
+    .mystery-city p {
+      margin: 0;
+      color: #b71c1c;
+      font-size: 16px;
+      font-weight: bold;
     }
 
     .slider-dots {
@@ -980,6 +1063,20 @@
         font-size: 19px;
       }
 
+      .mystery-question {
+        width: 95px;
+        height: 95px;
+        font-size: 65px;
+      }
+
+      .mystery-city h3 {
+        font-size: 18px;
+      }
+
+      .mystery-city p {
+        font-size: 13px;
+      }
+
       .happiness-ad {
         padding: 18px;
       }
@@ -1022,8 +1119,19 @@
       <button class="menu-close" type="button" onclick="closeMenu()" aria-label="بستن منو">×</button>
     </div>
 
+    <!-- کادر قرمز قبلی؛ حفظ شده -->
     <div class="menu-update-box">
       این بخش در حال بروزرسانی می‌باشد .
+    </div>
+
+    <!-- کادر قرمز جدید اول -->
+    <div class="menu-update-box">
+      به زودی راه اندازی می شود .
+    </div>
+
+    <!-- کادر قرمز جدید دوم -->
+    <div class="menu-update-box">
+      به زودی راه اندازی می شود .
     </div>
   </aside>
 
@@ -1049,7 +1157,6 @@
       حوزه فعالیت
     </a>
 
-    <!-- اخبار و اطلاع‌رسانی -->
     <a href="#news">
       <span class="nav-icon">📰</span>
       اخبار
@@ -1070,7 +1177,6 @@
       رویداد <span class="coming-soon">(به‌زودی)</span>
     </button>
 
-    <!-- خدمات و ارتباطات -->
     <a href="#volunteer">
       <span class="nav-icon">🙋</span>
       همکاری
@@ -1086,7 +1192,6 @@
       لینک‌های مفید
     </a>
 
-    <!-- بهداشت و تقویم -->
     <a href="#health">
       <span class="nav-icon">🩺</span>
       بهداشت
@@ -1097,7 +1202,6 @@
       تقویم
     </a>
 
-    <!-- حساب کاربری -->
     <button type="button" onclick="comingSoon('ورود')">
       <span class="nav-icon">🔐</span>
       ورود <span class="coming-soon">(به‌زودی)</span>
@@ -1156,7 +1260,7 @@
       </div>
     </section>
 
-    <!-- حوزه فعالیت پنج شهر -->
+    <!-- حوزه فعالیت شش اسلاید -->
     <section id="areas">
       <div class="area-heading">
         <h2>حوزه فعالیت</h2>
@@ -1203,6 +1307,15 @@
             <div class="area-caption">سنندج</div>
           </div>
 
+          <!-- اسلاید ششم: شهر نامشخص -->
+          <div class="area-slide">
+            <div class="mystery-city">
+              <div class="mystery-question">؟</div>
+              <h3>به‌نظرتان کدام شهر است؟</h3>
+              <p>به زودی راه اندازی می شود .</p>
+            </div>
+          </div>
+
         </div>
 
         <div class="slider-dots" aria-label="انتخاب تصویر شهر">
@@ -1211,6 +1324,7 @@
           <button class="slider-dot" type="button" aria-label="اردبیل" onclick="showAreaSlide(2)"></button>
           <button class="slider-dot" type="button" aria-label="پارس‌آباد مغان" onclick="showAreaSlide(3)"></button>
           <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(4)"></button>
+          <button class="slider-dot" type="button" aria-label="شهر نامشخص" onclick="showAreaSlide(5)"></button>
         </div>
 
         <p class="area-description">برای دیدن شهر بعدی، تصویر را به چپ یا راست بکشید.</p>
@@ -1255,6 +1369,10 @@
       <h2>📢 اطلاعیه</h2>
       <div class="placeholder-panel">
         <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
+      </div>
+
+      <div class="section-update-box" role="status">
+        این بخش در حال بروزرسانی است .
       </div>
     </section>
 
@@ -1532,27 +1650,23 @@
     <section id="health">
       <h2>🩺 بهداشت</h2>
 
-      <!-- کادر بهداشتی قبلی؛ بدون تغییر -->
       <div class="health-alert" role="alert">
         <h3>⚠️ اطلاعیه بهداشتی</h3>
         شیوع بیماری آنفولانزا همه‌گیر شده است،
         لطفاً نکات بهداشتی را رعایت کنید.
       </div>
 
-      <!-- کادر بهداشتی قبلی؛ بدون تغییر -->
       <div class="health-alert-secondary" role="alert">
         بیماری آنفولانزا همه‌گیر شده است ،
         به کودکان ، جوانان و نزدیکان خود نکات بهداشتی را توصیه کنید ،
         برای جلوگیری از بیماری بهترین کار رعایت نکات بهداشتی است .
       </div>
 
-      <!-- کادر بهداشتی جدید اول -->
       <div class="health-alert-secondary" role="alert">
         مدارس و دانشگاه‌ ها غیر حضوری شدن ، از فرزندان خود بخواهید
         از رفتن غیر ضروری به بیرون خودداری کنند .
       </div>
 
-      <!-- کادر بهداشتی جدید دوم -->
       <div class="health-alert-secondary" role="alert">
         در منزل دمای خانه را در حد استاندارد تنظیم کنید و لباس گرم بپوشید .
       </div>
@@ -1602,6 +1716,13 @@
       </div>
     </section>
 
+    <!-- نسخه سایت؛ منتقل‌شده به انتهای محتوای صفحه -->
+    <div class="site-version">
+      <span class="site-version-icon">🏷️</span>
+      <span>نسخه سایت</span>
+      <span class="site-version-number">۰.۰.۱۷</span>
+    </div>
+
   </main>
 
   <footer>
@@ -1638,7 +1759,7 @@
       }
     });
 
-    /* اسلایدر پنج شهر */
+    /* اسلایدر شش شهر */
     let currentAreaSlide = 0;
 
     function showAreaSlide(index) {
