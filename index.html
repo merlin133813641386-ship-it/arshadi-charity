@@ -659,35 +659,65 @@
       margin-top: 12px;
     }
 
-    /* کادر تبلیغاتی طرح خوشحالی */
+    /* کادر تبلیغاتی جدید طرح خوشحالی */
     .happiness-ad {
+      position: relative;
       width: 100%;
-      max-width: 650px;
-      aspect-ratio: 1 / 1;
+      max-width: 850px;
       margin: 35px auto;
-      padding: 25px;
+      padding: 32px 25px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: linear-gradient(145deg, #ef5350, #b71c1c);
-      border: 5px solid #8e0000;
-      border-radius: 18px;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(255,255,255,.22) 0 7px, transparent 8px),
+        radial-gradient(circle at 92% 78%, rgba(255,255,255,.18) 0 10px, transparent 11px),
+        linear-gradient(125deg, #5426a8, #8b3fc9 48%, #e34f91);
+      border: 3px solid #6d35a7;
+      border-radius: 22px;
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(183,28,28,0.22);
+      box-shadow: 0 8px 24px rgba(105,45,160,.22);
       overflow: hidden;
     }
 
-    .happiness-ad .happiness-label {
-      display: inline-block;
+    .happiness-ad::before,
+    .happiness-ad::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(255,255,255,.25);
+      font-size: 85px;
+      pointer-events: none;
+    }
+
+    .happiness-ad::before {
+      top: 8px;
+      right: 20px;
+      transform: rotate(15deg);
+    }
+
+    .happiness-ad::after {
+      bottom: 8px;
+      left: 22px;
+      transform: rotate(-15deg);
+    }
+
+    .happiness-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       background: #ffffff;
-      color: #b71c1c;
-      border-radius: 20px;
-      padding: 6px 18px;
+      color: #7633a9;
+      border-radius: 25px;
+      padding: 6px 17px;
       font-size: 13px;
       font-weight: bold;
-      margin-bottom: 22px;
+      margin-bottom: 13px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+      position: relative;
+      z-index: 1;
     }
 
     .happiness-ad h2 {
@@ -696,22 +726,91 @@
       display: block;
       padding: 0;
       margin: 0;
-      font-size: 30px;
-      line-height: 2;
+      font-size: 34px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
     }
 
-    .happiness-ad p {
-      color: #ffffff;
+    .happiness-subtitle {
+      color: #fff3c9;
       font-size: 17px;
       font-weight: bold;
-      margin-top: 22px;
+      margin: 4px 0 18px;
+      position: relative;
+      z-index: 1;
     }
 
-    .happiness-ad .happiness-footer {
-      color: #ffe0e0;
+    .happiness-description {
+      color: #ffffff;
+      font-size: 15px;
+      max-width: 650px;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .happiness-games {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+      margin: 5px auto 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .happiness-game {
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 14px;
+      padding: 14px 8px;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .happiness-game-icon {
+      display: block;
+      font-size: 32px;
+      line-height: 1.5;
+      margin-bottom: 5px;
+    }
+
+    .happiness-game strong {
+      display: block;
+      font-size: 14px;
+      color: #fff3c9;
+    }
+
+    .happiness-game small {
+      display: block;
+      font-size: 11px;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .happiness-coming {
+      display: inline-block;
+      background: #ffdf73;
+      color: #59318a;
+      border-radius: 25px;
+      padding: 9px 22px;
       font-size: 14px;
       font-weight: bold;
-      margin-top: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .happiness-footer {
+      color: #fceaff;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
     }
 
     form {
@@ -1078,15 +1177,47 @@
       }
 
       .happiness-ad {
-        padding: 18px;
+        padding: 25px 14px;
       }
 
       .happiness-ad h2 {
-        font-size: 23px;
+        font-size: 26px;
       }
 
-      .happiness-ad p {
+      .happiness-subtitle {
         font-size: 14px;
+      }
+
+      .happiness-description {
+        font-size: 13px;
+      }
+
+      .happiness-games {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        gap: 9px;
+      }
+
+      .happiness-game {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        text-align: right;
+        padding: 9px 14px;
+      }
+
+      .happiness-game-icon {
+        font-size: 27px;
+        margin: 0;
+      }
+
+      .happiness-game strong {
+        font-size: 13px;
+      }
+
+      .happiness-game small {
+        font-size: 10px;
       }
     }
   </style>
@@ -1436,19 +1567,65 @@
       </div>
     </section>
 
-    <!-- تبلیغات طرح خوشحالی -->
+    <!-- تبلیغات جدید طرح خوشحالی -->
     <section class="happiness-ad" aria-label="معرفی طرح خوشحالی">
-      <span class="happiness-label">طرح جدید خیریه ارشدی</span>
 
-      <h2>طرح خوشحالی</h2>
+      <span class="happiness-label">
+        ✨ طرح جدید خیریه ارشدی
+        <span class="new-badge">جدید</span>
+      </span>
 
-      <p>
-        به زودی راه اندازی می شود .
+      <h2>🎉 طرح خوشحالی 🎉</h2>
+
+      <div class="happiness-subtitle">
+        جایی برای لبخند، فکر کردن و سرگرمی!
+      </div>
+
+      <p class="happiness-description">
+        آماده یک تجربه جذاب و متفاوت باشید!
+        در طرح خوشحالی قرار است با مجموعه‌ای از بازی‌ها،
+        چیستان‌ها، معماهای فکری و سرگرمی‌های متنوع
+        لحظات شاد و هیجان‌انگیزی را کنار هم تجربه کنیم.
       </p>
 
-      <div class="happiness-footer">
-        خیریه ارشدی | زندگی برای همه روشن است
+      <div class="happiness-games">
+
+        <div class="happiness-game">
+          <span class="happiness-game-icon">🧩</span>
+          <div>
+            <strong>بازی چیستان</strong>
+            <small>ذهن خودت را به چالش بکش!</small>
+          </div>
+        </div>
+
+        <div class="happiness-game">
+          <span class="happiness-game-icon">🔍</span>
+          <div>
+            <strong>معماهای فکری</strong>
+            <small>می‌توانی جواب را پیدا کنی؟</small>
+          </div>
+        </div>
+
+        <div class="happiness-game">
+          <span class="happiness-game-icon">🎮</span>
+          <div>
+            <strong>بازی و سرگرمی</strong>
+            <small>لحظاتی پر از نشاط و هیجان!</small>
+          </div>
+        </div>
+
       </div>
+
+      <div class="happiness-coming">
+        🚀 به‌زودی راه‌اندازی می‌شود!
+      </div>
+
+      <div class="happiness-footer">
+        طرح خوشحالی | خیریه ارشدی
+        <br>
+        زندگی برای همه روشن است
+      </div>
+
     </section>
 
     <section id="useful-links">
