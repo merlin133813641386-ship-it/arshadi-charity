@@ -1415,6 +1415,180 @@
         font-size: 10px;
       }
     }
+  
+
+    /* بازی تعاملی X و O در طرح خوشحالی */
+    .xo-game {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      margin: 22px auto 4px;
+      padding: 22px;
+      color: #38234f;
+      background: linear-gradient(145deg, #fffaff, #f7edff);
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(35,12,65,.22);
+      text-align: center;
+    }
+
+    .xo-heading {
+      margin: 0 0 5px;
+      color: #63329a;
+      font-size: 23px;
+    }
+
+    .xo-description {
+      margin: 0 0 15px;
+      color: #705b80;
+      font-size: 13px;
+    }
+
+    .xo-scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 auto 15px;
+    }
+
+    .xo-score {
+      padding: 8px 5px;
+      background: #ffffff;
+      border: 1px solid #e8d9f5;
+      border-radius: 11px;
+      color: #64427f;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .xo-score strong {
+      display: block;
+      color: #7136a7;
+      font-size: 22px;
+      line-height: 1.5;
+      direction: ltr;
+    }
+
+    .xo-status {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      color: #58317c;
+      background: #f0e4fb;
+      border: 1px solid #dfc8f2;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .xo-status .xo-turn-symbol {
+      font-size: 22px;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .xo-board {
+      width: min(100%, 330px);
+      margin: 0 auto 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      direction: ltr;
+    }
+
+    .xo-cell {
+      aspect-ratio: 1;
+      min-width: 0;
+      border: 2px solid #e1c9f3;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ffffff, #f8f1ff);
+      color: #7136a7;
+      font-family: Arial, sans-serif;
+      font-size: clamp(42px, 12vw, 66px);
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(83,42,120,.09);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .xo-cell:not(:disabled):hover {
+      transform: translateY(-2px);
+      border-color: #a76bd0;
+      background: #f1e4ff;
+    }
+
+    .xo-cell:focus-visible,
+    .xo-action:focus-visible {
+      outline: 3px solid #ffbd4a;
+      outline-offset: 3px;
+    }
+
+    .xo-cell.mark-x { color: #6d35b1; }
+    .xo-cell.mark-o { color: #e04f91; }
+
+    .xo-cell.winning-cell {
+      color: #ffffff;
+      background: linear-gradient(145deg, #36a66c, #218653);
+      border-color: #187447;
+      animation: xoWinnerPulse .7s ease-in-out infinite alternate;
+    }
+
+    .xo-cell:disabled { cursor: default; opacity: 1; }
+
+    @keyframes xoWinnerPulse {
+      from { box-shadow: 0 0 0 0 rgba(46,157,94,.12); }
+      to { box-shadow: 0 0 0 5px rgba(46,157,94,.16); }
+    }
+
+    .xo-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .xo-action {
+      min-height: 43px;
+      padding: 8px 17px;
+      border: 0;
+      border-radius: 10px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7136a7, #9b4fc5);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 9px rgba(83,42,120,.18);
+    }
+
+    .xo-action.secondary {
+      color: #63329a;
+      background: #eee1fa;
+      border: 1px solid #d9c0ee;
+      box-shadow: none;
+    }
+
+    .xo-footnote {
+      margin: 13px 0 0;
+      color: #806b90;
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      .xo-game { padding: 16px 11px; border-radius: 16px; }
+      .xo-heading { font-size: 20px; }
+      .xo-board { gap: 7px; width: min(100%, 290px); }
+      .xo-cell { border-radius: 12px; }
+      .xo-action { flex: 1 1 130px; }
+    }
+
   </style>
 </head>
 
@@ -1811,13 +1985,44 @@
 
       </div>
 
-      <div class="happiness-coming">
-        🚀 به‌زودی راه‌اندازی می‌شود!
+      <!-- بازی قابل اجرای X و O؛ دونفره روی یک دستگاه -->
+      <div class="xo-game" id="xoGame" aria-label="بازی دوز یا X و O">
+        <h3 class="xo-heading">⭕ بازی X و O ❌</h3>
+        <p class="xo-description">دو نفره بازی کنید؛ هرکس زودتر سه علامت پشت سر هم بسازد برنده است.</p>
+
+        <div class="xo-scoreboard" aria-label="امتیازهای بازی">
+          <div class="xo-score">امتیاز X<strong id="xoScoreX">۰</strong></div>
+          <div class="xo-score">مساوی<strong id="xoScoreDraw">۰</strong></div>
+          <div class="xo-score">امتیاز O<strong id="xoScoreO">۰</strong></div>
+        </div>
+
+        <div class="xo-status" id="xoStatus" role="status" aria-live="polite">
+          نوبت بازیکن <span class="xo-turn-symbol">X</span>
+        </div>
+
+        <div class="xo-board" id="xoBoard" role="group" aria-label="صفحه بازی سه در سه">
+          <button class="xo-cell" type="button" data-cell="0" aria-label="خانه ۱ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="1" aria-label="خانه ۲ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="2" aria-label="خانه ۳ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="3" aria-label="خانه ۴ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="4" aria-label="خانه ۵ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="5" aria-label="خانه ۶ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="6" aria-label="خانه ۷ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="7" aria-label="خانه ۸ خالی"></button>
+          <button class="xo-cell" type="button" data-cell="8" aria-label="خانه ۹ خالی"></button>
+        </div>
+
+        <div class="xo-actions">
+          <button class="xo-action" id="xoNewRound" type="button">بازی جدید</button>
+          <button class="xo-action secondary" id="xoResetScore" type="button">صفر کردن امتیازها</button>
+        </div>
+        <p class="xo-footnote">بازیکن اول X و بازیکن دوم O است. امتیازها تا زمان بستن یا تازه‌سازی صفحه در همین دستگاه باقی می‌مانند.</p>
       </div>
 
       <div class="happiness-footer">
         طرح خوشحالی | خیریه ارشدی
-        <br>
+        
+
         زندگی برای همه روشن است
       </div>
 
@@ -1879,7 +2084,8 @@
 
       <div class="story-footer">
         طرح داستان | خیریه ارشدی
-        <br>
+        
+
         دانستن، آغاز یک ماجرای تازه است.
       </div>
 
@@ -2280,6 +2486,130 @@
     areaSlider.addEventListener('mouseleave', function() {
       mouseDown = false;
     });
+  
+
+    /* منطق بازی X و O */
+    (function initTicTacToe() {
+      const boardElement = document.getElementById('xoBoard');
+      if (!boardElement) return;
+
+      const cells = Array.from(boardElement.querySelectorAll('.xo-cell'));
+      const statusElement = document.getElementById('xoStatus');
+      const scoreXElement = document.getElementById('xoScoreX');
+      const scoreOElement = document.getElementById('xoScoreO');
+      const scoreDrawElement = document.getElementById('xoScoreDraw');
+      const newRoundButton = document.getElementById('xoNewRound');
+      const resetScoreButton = document.getElementById('xoResetScore');
+
+      const winningPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+
+      let gameBoard = Array(9).fill('');
+      let currentPlayer = 'X';
+      let gameActive = true;
+      let scores = { X: 0, O: 0, draw: 0 };
+
+      function toPersianNumber(number) {
+        return String(number).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+      }
+
+      function updateScores() {
+        scoreXElement.textContent = toPersianNumber(scores.X);
+        scoreOElement.textContent = toPersianNumber(scores.O);
+        scoreDrawElement.textContent = toPersianNumber(scores.draw);
+      }
+
+      function setStatus(message, symbol) {
+        statusElement.replaceChildren();
+        statusElement.append(document.createTextNode(message));
+        if (symbol) {
+          const mark = document.createElement('span');
+          mark.className = 'xo-turn-symbol';
+          mark.textContent = symbol;
+          statusElement.append(mark);
+        }
+      }
+
+      function renderBoard() {
+        cells.forEach((cell, index) => {
+          const value = gameBoard[index];
+          cell.textContent = value;
+          cell.disabled = !gameActive || value !== '';
+          cell.classList.toggle('mark-x', value === 'X');
+          cell.classList.toggle('mark-o', value === 'O');
+          cell.classList.remove('winning-cell');
+          cell.setAttribute('aria-label', `خانه ${toPersianNumber(index + 1)} ${value ? 'علامت ' + value : 'خالی'}`);
+        });
+      }
+
+      function findWinner() {
+        for (const pattern of winningPatterns) {
+          const [a, b, c] = pattern;
+          if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
+            return { player: gameBoard[a], pattern };
+          }
+        }
+        return null;
+      }
+
+      function playCell(index) {
+        if (!gameActive || gameBoard[index]) return;
+
+        gameBoard[index] = currentPlayer;
+        const result = findWinner();
+
+        if (result) {
+          gameActive = false;
+          scores[result.player] += 1;
+          renderBoard();
+          result.pattern.forEach(cellIndex => cells[cellIndex].classList.add('winning-cell'));
+          setStatus(`تبریک! بازیکن ${result.player} برنده شد 🎉`, result.player);
+          updateScores();
+          return;
+        }
+
+        if (gameBoard.every(Boolean)) {
+          gameActive = false;
+          scores.draw += 1;
+          renderBoard();
+          setStatus('بازی مساوی شد! 🤝');
+          updateScores();
+          return;
+        }
+
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        renderBoard();
+        setStatus('نوبت بازیکن', currentPlayer);
+      }
+
+      function startNewRound() {
+        gameBoard = Array(9).fill('');
+        currentPlayer = 'X';
+        gameActive = true;
+        renderBoard();
+        setStatus('نوبت بازیکن', currentPlayer);
+      }
+
+      cells.forEach((cell, index) => {
+        cell.addEventListener('click', () => playCell(index));
+      });
+
+      newRoundButton.addEventListener('click', startNewRound);
+      resetScoreButton.addEventListener('click', () => {
+        scores = { X: 0, O: 0, draw: 0 };
+        updateScores();
+        startNewRound();
+        setStatus('امتیازها صفر شد؛ شروع کنید!', 'X');
+      });
+
+      updateScores();
+      renderBoard();
+      setStatus('نوبت بازیکن', currentPlayer);
+    })();
+
   </script>
 
 </body>
