@@ -808,6 +808,22 @@
       box-shadow: 0 3px 12px rgba(198,40,40,0.10);
     }
 
+    /* علامت سبز انجام‌شدن مناسبت تقویم */
+    .calendar-completed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: #2e9d50;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: bold;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
     .calendar-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1271,6 +1287,10 @@
       <div class="placeholder-panel">
         <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
       </div>
+
+      <div class="section-update-box" role="status">
+        این بخش در حال بروزرسانی است .
+      </div>
     </section>
 
     <!-- تبلیغات طرح همدلی با محک -->
@@ -1486,6 +1506,27 @@
           شعب بانک‌ها به صورت کشیک فعال هستند.
         </p>
       </article>
+
+      <!-- خبر فوری جدید اول -->
+      <article class="news-card new-announcement">
+        <span class="news-date">پنجشنبه ۱۹ آذر ۱۴۰۵</span>
+        <div class="news-label">خبر فوری</div>
+        <p>
+          مدارس و دانشگاه‌ های استان های تهران ، آذربایجان شرقی ،
+          آذربایجان غربی ، اردبیل ، کردستان ، کرمانشاه ،
+          خراسان رضوی و... تا پایان آذر ماه غیر حضوری خواهد بود .
+        </p>
+      </article>
+
+      <!-- خبر فوری جدید دوم -->
+      <article class="news-card new-announcement">
+        <span class="news-date">پنجشنبه ۱۹ آذر ۱۴۰۵</span>
+        <div class="news-label">خبر فوری</div>
+        <p>
+          استاندار تهران : مدارس و دانشگاه های استان تهران
+          تا پایان آذر ماه به صورت غیر حضوری خواهد بود .
+        </p>
+      </article>
     </section>
 
     <section id="health">
@@ -1498,11 +1539,22 @@
         لطفاً نکات بهداشتی را رعایت کنید.
       </div>
 
-      <!-- کادر بهداشتی جدید -->
+      <!-- کادر بهداشتی قبلی؛ بدون تغییر -->
       <div class="health-alert-secondary" role="alert">
         بیماری آنفولانزا همه‌گیر شده است ،
         به کودکان ، جوانان و نزدیکان خود نکات بهداشتی را توصیه کنید ،
         برای جلوگیری از بیماری بهترین کار رعایت نکات بهداشتی است .
+      </div>
+
+      <!-- کادر بهداشتی جدید اول -->
+      <div class="health-alert-secondary" role="alert">
+        مدارس و دانشگاه‌ ها غیر حضوری شدن ، از فرزندان خود بخواهید
+        از رفتن غیر ضروری به بیرون خودداری کنند .
+      </div>
+
+      <!-- کادر بهداشتی جدید دوم -->
+      <div class="health-alert-secondary" role="alert">
+        در منزل دمای خانه را در حد استاندارد تنظیم کنید و لباس گرم بپوشید .
       </div>
     </section>
 
@@ -1516,6 +1568,7 @@
       <div class="calendar-list">
         <div class="calendar-item">
           <span class="calendar-date">۲۰ آذر ۱۴۰۵</span>
+          <span class="calendar-completed" title="انجام شد" aria-label="انجام شد">✓</span>
           <h3>۱ رجب، آغاز ماه رجب</h3>
         </div>
 
@@ -1675,4 +1728,4 @@
   </script>
 
 </body>
-              </html>
+  </html>
