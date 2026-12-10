@@ -813,6 +813,156 @@
       z-index: 1;
     }
 
+    /* کادر تبلیغاتی جدید طرح داستان */
+    .story-ad {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 32px 25px;
+      overflow: hidden;
+      text-align: center;
+      color: #fff8e9;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(222,181,105,.17) 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 78%, rgba(222,181,105,.15) 0 4px, transparent 5px),
+        linear-gradient(135deg, #172b3b, #29465a 52%, #513d32);
+      border: 3px solid #b68b4b;
+      border-right: 8px solid #d0a45c;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(34,43,48,.20);
+    }
+
+    .story-ad::before {
+      content: "✧";
+      position: absolute;
+      top: 8px;
+      right: 22px;
+      color: rgba(232,198,135,.25);
+      font-size: 75px;
+      pointer-events: none;
+    }
+
+    .story-ad::after {
+      content: "✧";
+      position: absolute;
+      bottom: 5px;
+      left: 22px;
+      color: rgba(232,198,135,.22);
+      font-size: 85px;
+      pointer-events: none;
+    }
+
+    .story-label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 16px;
+      margin-bottom: 13px;
+      color: #273b49;
+      background: #f1d49b;
+      border: 1px solid #e5bd70;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    }
+
+    .story-ad h2 {
+      position: relative;
+      z-index: 1;
+      display: block;
+      padding: 0;
+      margin: 0;
+      border: none;
+      color: #f4d59b;
+      font-size: 34px;
+      line-height: 1.8;
+    }
+
+    .story-subtitle {
+      position: relative;
+      z-index: 1;
+      margin: 3px 0 17px;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .story-description {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto 22px;
+      color: #f4eee2;
+      font-size: 15px;
+      line-height: 2.2;
+    }
+
+    .story-themes {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto 22px;
+    }
+
+    .story-theme {
+      padding: 15px 9px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(230,197,143,.55);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    }
+
+    .story-theme-icon {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 34px;
+      line-height: 1.5;
+    }
+
+    .story-theme strong {
+      display: block;
+      color: #f4d59b;
+      font-size: 14px;
+    }
+
+    .story-theme small {
+      display: block;
+      margin-top: 4px;
+      color: #f5eee2;
+      font-size: 11px;
+    }
+
+    .story-coming {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding: 9px 22px;
+      color: #263b49;
+      background: linear-gradient(135deg, #f6dda9, #d6ad68);
+      border: 1px solid #f1d49b;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    }
+
+    .story-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      color: #e8d2ad;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     form {
       background: white;
       padding: 22px;
@@ -1217,6 +1367,51 @@
       }
 
       .happiness-game small {
+        font-size: 10px;
+      }
+
+      /* نمایش مناسب طرح داستان در موبایل */
+      .story-ad {
+        padding: 25px 14px;
+      }
+
+      .story-ad h2 {
+        font-size: 27px;
+      }
+
+      .story-subtitle {
+        font-size: 14px;
+      }
+
+      .story-description {
+        font-size: 13px;
+      }
+
+      .story-themes {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        gap: 9px;
+      }
+
+      .story-theme {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        text-align: right;
+        padding: 9px 14px;
+      }
+
+      .story-theme-icon {
+        font-size: 27px;
+        margin: 0;
+      }
+
+      .story-theme strong {
+        font-size: 13px;
+      }
+
+      .story-theme small {
         font-size: 10px;
       }
     }
@@ -1624,6 +1819,68 @@
         طرح خوشحالی | خیریه ارشدی
         <br>
         زندگی برای همه روشن است
+      </div>
+
+    </section>
+
+    <!-- تبلیغات جدید طرح داستان -->
+    <section class="story-ad" aria-label="معرفی طرح داستان">
+
+      <div class="story-label">
+        📚 طرح جدید خیریه ارشدی
+        <span class="new-badge">جدید</span>
+      </div>
+
+      <h2>📖 طرح داستان</h2>
+
+      <div class="story-subtitle">
+        سفری به دنیای دانستنی‌ها، تاریخ و شگفتی‌ها
+      </div>
+
+      <p class="story-description">
+        آماده باشید تا در دنیای داستان‌ها قدم بگذاریم!
+        در طرح داستان قرار است روایت‌هایی جذاب از تاریخ،
+        کشف‌های علمی، اتفاقات شگفت‌انگیز و ماجراهای
+        فراموش‌نشدنی را با شما به اشتراک بگذاریم.
+        هر داستان، پنجره‌ای تازه به سوی دانایی و شناخت جهان است.
+      </p>
+
+      <div class="story-themes">
+
+        <div class="story-theme">
+          <span class="story-theme-icon">🔬</span>
+          <div>
+            <strong>داستان‌های علمی</strong>
+            <small>از کشفیات تا رازهای جهان</small>
+          </div>
+        </div>
+
+        <div class="story-theme">
+          <span class="story-theme-icon">🏛️</span>
+          <div>
+            <strong>داستان‌های تاریخی</strong>
+            <small>روایت تمدن‌ها و گذشته</small>
+          </div>
+        </div>
+
+        <div class="story-theme">
+          <span class="story-theme-icon">🌌</span>
+          <div>
+            <strong>شگفتی‌های جهان</strong>
+            <small>ماجراهای جالب و دانستنی</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="story-coming">
+        ✨ به‌زودی راه‌اندازی می‌شود!
+      </div>
+
+      <div class="story-footer">
+        طرح داستان | خیریه ارشدی
+        <br>
+        دانستن، آغاز یک ماجرای تازه است.
       </div>
 
     </section>
