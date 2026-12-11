@@ -1572,6 +1572,20 @@
     .xo-select { width:100%; min-height:40px; padding:7px 10px; border:1px solid #d9c4eb; border-radius:10px; background:#fff; color:#50316c; font:inherit; font-size:13px; }
     @media (max-width:600px) { .story-library { padding:19px 13px; margin:42px 0; } .story-file-shelf { padding:14px 11px; align-items:flex-start; } .need-search-notice { padding:15px 13px; } }
 
+
+
+    /* بازی حرفه‌ای مار و پله */
+    #snakes-ladders-section{max-width:1080px;margin:58px auto;padding:30px 22px 34px;background:radial-gradient(circle at 15% 5%,#fff6d7 0,transparent 30%),linear-gradient(145deg,#e7f5ff,#f4fff5 55%,#fff6e9);border:1px solid #c7dfd2;border-radius:28px;box-shadow:0 18px 48px rgba(27,70,55,.13);overflow:hidden}
+    .sl-intro{text-align:center;margin:0 auto 22px}.sl-label{display:inline-block;padding:7px 17px;border-radius:30px;background:linear-gradient(135deg,#176b4b,#279c69);color:#fff;font-size:12px;font-weight:bold;box-shadow:0 5px 14px #176b4b33}.sl-intro h2{border:0;padding:0;margin:12px 0 7px;color:#174e3b;font-size:clamp(24px,4vw,34px)}.sl-intro p{margin:0 auto;max-width:700px;color:#577466;font-size:14px;line-height:2}
+    .sl-game{max-width:950px;margin:auto;padding:20px;background:rgba(255,255,255,.88);border:1px solid #d6e8dd;border-radius:24px;box-shadow:0 12px 32px rgba(34,86,57,.09)}
+    .sl-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sl-settings{display:flex;gap:12px;flex-wrap:wrap}.sl-settings label{display:flex;flex-direction:column;gap:6px;min-width:190px;color:#315f43;font-size:13px;font-weight:bold}.sl-select{min-height:43px;padding:8px 12px;border:1px solid #b9d9c4;border-radius:12px;background:#fbfffc;color:#254d34;font:inherit}.sl-mode-hint{font-size:12px;color:#6c7d72;background:#f1f8f3;padding:10px 13px;border-radius:12px;line-height:1.8}.sl-color-choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sl-color-choice{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #dce9df;border-radius:11px;background:#fff;font-size:12px;color:#315f43}.sl-color-choice label{font-weight:bold}.sl-color-choice select{max-width:112px;padding:5px 7px;border:1px solid #cbded0;border-radius:8px;background:#fbfffc;color:#254d34;font:inherit}.sl-token-dot{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:21px;line-height:15px;text-shadow:0 1px 2px #0004}.sl-move-token{filter:drop-shadow(0 2px 3px #102c1e99)}.sl-move-token circle{stroke:#fff;stroke-width:5}.sl-move-token text{font-size:30px;font-weight:900;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#173d2d;stroke-width:2px}
+    .sl-status{margin:10px auto 16px;padding:13px 16px;border-radius:14px;background:linear-gradient(100deg,#e8f8ee,#eff8ff);border:1px solid #d7e9dc;color:#245c38;text-align:center;font-weight:bold;line-height:1.9;min-height:50px}
+    .sl-layout{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;align-items:start}.sl-board-wrap{width:100%;max-width:690px;margin:0 auto}.sl-board-frame{position:relative;padding:9px;border-radius:19px;background:linear-gradient(145deg,#176347,#0f4b40 55%,#267e5c);box-shadow:0 12px 24px rgba(17,75,55,.22);isolation:isolate}.sl-board{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:2px;aspect-ratio:1/1;overflow:hidden;border-radius:11px;background:#184d3c}.sl-cell{position:relative;z-index:auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:4px 4px 3px;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:5px;background:rgba(255,250,231,.88);color:#294c34;font-size:clamp(8px,1.15vw,13px);backdrop-filter:blur(1px)}.sl-cell:nth-child(4n),.sl-cell:nth-child(4n+1){background:rgba(220,242,221,.88)}.sl-cell.sl-start{background:rgba(191,231,255,.94);border-color:#7cb8e2}.sl-cell.sl-finish{background:rgba(255,224,153,.96);border-color:#e8ad39}.sl-cell-number{font-weight:900;line-height:1;text-shadow:0 1px 0 #fff}.sl-cell-mark{display:none}.sl-tokens{position:relative;z-index:5;align-self:center;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1px;min-height:14px;font-size:clamp(10px,1.8vw,20px);line-height:1;text-shadow:0 2px 3px #fff,0 0 3px #fff}.sl-overlay{position:absolute;inset:9px;z-index:3;width:calc(100% - 18px);height:calc(100% - 18px);pointer-events:none;overflow:visible}.sl-overlay .snake-shadow{fill:none;stroke:#153d31;stroke-width:24;stroke-linecap:round;opacity:.18}.sl-overlay .snake-body{fill:none;stroke:url(#slSnakeGrad);stroke-width:17;stroke-linecap:round;filter:drop-shadow(0 3px 2px #173b2e88)}.sl-overlay .snake-stripe{fill:none;stroke:#f6d98a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2 13;opacity:.8}.sl-overlay .snake-head{fill:url(#slHeadGrad);stroke:#174c37;stroke-width:3}.sl-overlay .snake-eye{fill:#fff}.sl-overlay .snake-pupil{fill:#172f29}.sl-overlay .ladder-rail{stroke:#9a5b20;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 2px 1px #fff8)}.sl-overlay .ladder-rung{stroke:#d99a48;stroke-width:4;stroke-linecap:round}
+    .sl-side{display:flex;flex-direction:column;gap:12px}.sl-dice-panel{padding:15px;border-radius:18px;background:linear-gradient(145deg,#fff9e9,#fff);border:1px solid #f0dfb6;text-align:center;box-shadow:0 7px 18px #9c77301a}.sl-dice-caption{font-size:12px;color:#80683c;font-weight:bold;margin-bottom:8px}.sl-dice-stage{height:104px;display:grid;place-items:center;perspective:500px}.sl-dice-face{width:76px;height:76px;display:grid;place-items:center;border:1px solid #e4e4e4;border-radius:18px;background:linear-gradient(145deg,#fff,#f0f2f4);color:#1d4937;font-size:48px;line-height:1;box-shadow:0 9px 17px #293d3026, inset 0 2px 4px #fff;transform-style:preserve-3d}.sl-dice-face.rolling{animation:slDiceRoll .22s linear infinite}.sl-dice-face.settle{animation:slDiceSettle .45s cubic-bezier(.2,.8,.2,1)}@keyframes slDiceRoll{0%{transform:translate(-4px,-5px) rotateX(0) rotateY(0) rotateZ(0)}25%{transform:translate(5px,-8px) rotateX(90deg) rotateY(75deg) rotateZ(35deg)}50%{transform:translate(3px,3px) rotateX(180deg) rotateY(170deg) rotateZ(100deg)}75%{transform:translate(-5px,1px) rotateX(270deg) rotateY(250deg) rotateZ(220deg)}100%{transform:translate(-4px,-5px) rotateX(360deg) rotateY(360deg) rotateZ(360deg)}}@keyframes slDiceSettle{0%{transform:scale(1.22) rotate(18deg)}65%{transform:scale(.92) rotate(-5deg)}100%{transform:scale(1) rotate(0)}}
+    .sl-dice{width:100%;padding:12px 15px;border:0;border-radius:13px;background:linear-gradient(135deg,#198458,#0d6045);color:white;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 6px 14px #176b4b33;transition:transform .2s,filter .2s}.sl-dice:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.sl-dice:disabled{opacity:.48;cursor:not-allowed}.sl-reset{width:100%;padding:10px 14px;border:1px solid #c4dccb;border-radius:12px;background:#f5fbf6;color:#28583a;font:inherit;font-weight:bold;cursor:pointer}.sl-player-list{display:grid;gap:8px}.sl-player{padding:10px 11px;border:1px solid #e0ebe3;border-radius:13px;background:#fbfefc;color:#52675a;text-align:right;font-size:12px;transition:.2s}.sl-player strong{display:flex;align-items:center;justify-content:space-between;margin-top:5px;color:#254d34;font-size:13px}.sl-player.active{border:2px solid #39945c;background:#effaf2;box-shadow:0 4px 12px #39945c20}.sl-player .sl-bot-tag{font-size:10px;color:#77857b;font-weight:normal}.sl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px;margin:14px auto 2px;color:#526c59;font-size:12px}.sl-legend span{white-space:nowrap}.sl-note{margin:13px 0 0;color:#718176;font-size:11px;text-align:center;line-height:1.9}
+    @media(max-width:760px){.sl-layout{grid-template-columns:1fr}.sl-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sl-player-list{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.sl-dice-panel{grid-row:span 2}.sl-dice-stage{height:90px}}
+    @media(max-width:600px){#snakes-ladders-section{margin:38px 0;padding:19px 9px;border-radius:19px}.sl-game{padding:11px 8px}.sl-board-frame{padding:5px;border-radius:13px}.sl-board{gap:1px}.sl-cell{padding:2px 1px}.sl-overlay{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}.sl-overlay .snake-body{stroke-width:19}.sl-overlay .snake-shadow{stroke-width:27}.sl-settings label{min-width:135px;flex:1}.sl-side{grid-template-columns:1fr}.sl-dice-panel{grid-row:auto}.sl-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-dice-stage{height:84px}}
+
   </style>
 </head>
 
@@ -1949,6 +1963,59 @@
           <button class="xo-action secondary" id="xoResetScore" type="button">صفر کردن امتیازها</button>
         </div>
         <p class="xo-footnote">در حالت دو نفره، بازیکن اول X و بازیکن دوم O است. در حالت تک‌نفره، شما X و ربات O هستید.</p>
+      </div>
+    </section>
+
+
+
+    <!-- بازی مستقل و گرافیکی مار و پله -->
+    <section id="snakes-ladders-section" aria-label="بازی مار و پله">
+      <div class="sl-intro">
+        <span class="sl-label">🎲 بازی و سرگرمی</span>
+        <h2>🐍 ماجراجویی مار و پله 🪜</h2>
+        <p>تاس را بچرخان، از نردبان‌ها بالا برو و از مارهای غول‌پیکر فرار کن! تعداد بازیکنان انسانی را انتخاب کن؛ جای خالی بازیکنان تا چهار نفر با ربات پر می‌شود.</p>
+      </div>
+      <div class="sl-game">
+        <div class="sl-topbar">
+          <div class="sl-settings">
+            <label for="slPlayerCount">تعداد بازیکنان انسانی
+              <select id="slPlayerCount" class="sl-select">
+                <option value="1">تک‌نفره (۱ شما + ۳ ربات)</option>
+                <option value="2">دو نفره (۲ شما + ۲ ربات)</option>
+                <option value="3">سه نفره (۳ شما + ۱ ربات)</option>
+                <option value="4">چهار نفره (۴ بازیکن، بدون ربات)</option>
+              </select>
+            </label>
+          </div>
+          <div id="slColorChoices" class="sl-color-choices" aria-live="polite"></div>
+          <div id="slModeHint" class="sl-mode-hint">شما در برابر سه ربات بازی می‌کنید.</div>
+        </div>
+        <div id="slStatus" class="sl-status" role="status" aria-live="polite">بازی را شروع کن؛ نوبت بازیکن اول است!</div>
+        <div class="sl-layout">
+          <div class="sl-board-wrap">
+            <div class="sl-board-frame">
+              <div id="slBoard" class="sl-board" role="group" aria-label="صفحه صد خانه‌ای مار و پله"></div>
+              <svg id="slOverlay" class="sl-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="slSnakeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a340"/><stop offset=".48" stop-color="#d94b39"/><stop offset="1" stop-color="#7f2637"/></linearGradient>
+                  <linearGradient id="slHeadGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf62"/><stop offset="1" stop-color="#c7353b"/></linearGradient>
+                </defs>
+                <g id="slLaddersLayer"></g><g id="slSnakesLayer"></g><g id="slMoveLayer"></g>
+              </svg>
+            </div>
+            <div class="sl-legend" aria-label="راهنمای صفحه بازی"><span>🐍 مارهای بزرگ و رنگی</span><span>🪜 نردبان‌های طلایی</span><span>🏁 خانه ۱۰۰: خط پایان</span></div>
+          </div>
+          <aside class="sl-side">
+            <div class="sl-dice-panel">
+              <div class="sl-dice-caption">تاس شانس تو</div>
+              <div class="sl-dice-stage"><div id="slDiceFace" class="sl-dice-face" aria-label="نتیجه تاس">⚀</div></div>
+              <button id="slRoll" class="sl-dice" type="button">🎲 انداختن تاس</button>
+            </div>
+            <button id="slReset" class="sl-reset" type="button">↻ شروع بازی جدید</button>
+            <div id="slPlayers" class="sl-player-list" aria-label="وضعیت بازیکنان"></div>
+          </aside>
+        </div>
+        <p class="sl-note">برای رسیدن به خانه ۱۰۰ باید عدد دقیق بیاوری. ربات‌ها به‌صورت خودکار و به نوبت بازی می‌کنند. در حالت چهار نفره، همه نوبت‌ها با بازیکنان انسانی است.</p>
       </div>
     </section>
 
@@ -2448,6 +2515,82 @@
       difficultySelect.addEventListener('change',start);
       updateScores();updateMode();
     })();
+
+
+    /* بازی مار و پله: حرکت خانه‌به‌خانه، بالا رفتن از نردبان و سر خوردن روی بدن مار */
+    (function initSnakesAndLadders() {
+      const boardEl=document.getElementById('slBoard'); if(!boardEl)return;
+      const countEl=document.getElementById('slPlayerCount'),statusEl=document.getElementById('slStatus'),diceEl=document.getElementById('slDiceFace'),rollBtn=document.getElementById('slRoll'),resetBtn=document.getElementById('slReset'),playersEl=document.getElementById('slPlayers'),hintEl=document.getElementById('slModeHint'),colorChoices=document.getElementById('slColorChoices'),overlayEl=document.getElementById('slOverlay');
+      const ladderPairs=[[3,22],[8,30],[20,41],[28,56],[36,44],[51,67],[71,91],[80,100]];
+      const snakePairs=[[17,4],[32,10],[48,26],[62,18],[64,60],[87,24],[93,73],[98,79]];
+      const ladders=Object.fromEntries(ladderPairs),snakes=Object.fromEntries(snakePairs);
+      const palette=[{id:'red',name:'قرمز',hex:'#e53935'},{id:'blue',name:'آبی',hex:'#1976d2'},{id:'yellow',name:'زرد',hex:'#f4c20d'},{id:'green',name:'سبز',hex:'#159957'}];
+      const names=['بازیکن اول','بازیکن دوم','بازیکن سوم','بازیکن چهارم'],dieFaces=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+      let players=[],turn=0,finished=false,busy=false,rollTimer=null,botTimer=null,turnTimer=null,chosenColors=['red','blue','yellow','green'],snakePaths={};
+      const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+      function cellCenter(n){
+        // مختصات واقعی خانه؛ نه مختصات تخمینی که با فاصله‌ی شبکه خطا می‌سازد.
+        const cell=boardEl.querySelector('[data-number="'+n+'"]');
+        if(!cell||!overlayEl)return{x:50,y:950};
+        const cr=cell.getBoundingClientRect(),or=overlayEl.getBoundingClientRect();
+        if(!or.width||!or.height)return{x:50,y:950};
+        return{x:((cr.left+cr.width/2-or.left)/or.width)*1000,y:((cr.top+cr.height/2-or.top)/or.height)*1000};
+      }
+      function svgEl(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e;}
+      function snakeCurve(head,tail,i){const a=cellCenter(head),b=cellCenter(tail),dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),bend=(i%2?1:-1)*Math.min(95,dist*.22),nx=-dy/dist,ny=dx/dist,c1={x:a.x+dx*.32+nx*bend,y:a.y+dy*.32+ny*bend},c2={x:a.x+dx*.68-nx*bend,y:a.y+dy*.68-ny*bend};return {a,b,c1,c2,d:`M ${a.x} ${a.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${b.x} ${b.y}`};}
+      function drawDecorations(){
+        const ladderLayer=document.getElementById('slLaddersLayer'),snakeLayer=document.getElementById('slSnakesLayer');ladderLayer.innerHTML='';snakeLayer.innerHTML='';snakePaths={};
+        ladderPairs.forEach(([a,b])=>{const p1=cellCenter(a),p2=cellCenter(b),dx=p2.x-p1.x,dy=p2.y-p1.y,len=Math.hypot(dx,dy),ox=-dy/len*10,oy=dx/len*10;
+          [-1,1].forEach(side=>ladderLayer.appendChild(svgEl('line',{x1:p1.x+ox*side,y1:p1.y+oy*side,x2:p2.x+ox*side,y2:p2.y+oy*side,class:'ladder-rail'})));
+          const rungs=Math.max(3,Math.floor(len/34));for(let j=1;j<rungs;j++){const t=j/rungs,x=p1.x+dx*t,y=p1.y+dy*t;ladderLayer.appendChild(svgEl('line',{x1:x-ox,y1:y-oy,x2:x+ox,y2:y+oy,class:'ladder-rung'}));}
+        });
+        snakePairs.forEach(([head,tail],i)=>{const q=snakeCurve(head,tail,i);snakePaths[head]=q;
+          snakeLayer.appendChild(svgEl('path',{d:q.d,class:'snake-shadow'}));snakeLayer.appendChild(svgEl('path',{d:q.d,class:'snake-body'}));snakeLayer.appendChild(svgEl('path',{d:q.d,class:'snake-stripe'}));
+          const angle=Math.atan2(q.c1.y-q.a.y,q.c1.x-q.a.x)*180/Math.PI;snakeLayer.appendChild(svgEl('ellipse',{cx:q.a.x,cy:q.a.y,rx:19,ry:15,transform:`rotate(${angle} ${q.a.x} ${q.a.y})`,class:'snake-head'}));
+          const ex=Math.cos((angle+90)*Math.PI/180)*6,ey=Math.sin((angle+90)*Math.PI/180)*6;
+          [-1,1].forEach(side=>{snakeLayer.appendChild(svgEl('circle',{cx:q.a.x+ex*side-2,cy:q.a.y+ey*side-2,r:4,class:'snake-eye'}));snakeLayer.appendChild(svgEl('circle',{cx:q.a.x+ex*side-2,cy:q.a.y+ey*side-2,r:1.8,class:'snake-pupil'}));});
+          snakeLayer.appendChild(svgEl('path',{d:`M ${q.a.x-5} ${q.a.y+11} q 5 8 10 0`,fill:'none',stroke:'#fff1c8','stroke-width':2.4,'stroke-linecap':'round'}));
+        });
+      }
+      function displayOrder(){const out=[];for(let row=9;row>=0;row--){const nums=Array.from({length:10},(_,i)=>row*10+i+1);if(row%2===1)nums.reverse();out.push(...nums);}return out;}
+      function renderBoard(){boardEl.innerHTML='';displayOrder().forEach(n=>{const cell=document.createElement('div');cell.className='sl-cell'+(n===1?' sl-start':'')+(n===100?' sl-finish':'');cell.dataset.number=String(n);const number=document.createElement('span');number.className='sl-cell-number';number.textContent=fa(n);const tokens=document.createElement('span');tokens.className='sl-tokens';players.filter(p=>p.position===n).forEach(p=>{const dot=document.createElement('span');dot.className='sl-token-dot';dot.style.color=p.hex;dot.textContent='●';dot.title=p.name+'؛ '+p.colorName;tokens.appendChild(dot);});cell.append(number,tokens);cell.setAttribute('aria-label','خانه '+fa(n)+(ladders[n]?'، نردبان تا '+fa(ladders[n]):snakes[n]?'، سر مار':''));boardEl.appendChild(cell);});}
+      function renderPlayers(){playersEl.innerHTML='';players.forEach((p,i)=>{const card=document.createElement('div');card.className='sl-player'+(i===turn&&!finished?' active':'');const title=document.createElement('span');title.innerHTML='';const dot=document.createElement('span');dot.className='sl-token-dot';dot.style.color=p.hex;dot.textContent='●';title.append(dot,document.createTextNode(' '+p.name));const tag=document.createElement('span');tag.className='sl-bot-tag';tag.textContent=p.bot?'🤖 ربات':'👤 انسان';const strong=document.createElement('strong');strong.textContent='خانه '+fa(p.position);strong.append(tag);card.append(title,strong);playersEl.appendChild(card);});}
+      function status(msg){statusEl.textContent=msg;}
+      function clearTimers(){if(botTimer){clearTimeout(botTimer);botTimer=null;}if(turnTimer){clearTimeout(turnTimer);turnTimer=null;}if(rollTimer){clearInterval(rollTimer);rollTimer=null;}}
+      function updateColorChoices(){const humans=Number(countEl.value);colorChoices.innerHTML='';for(let i=0;i<humans;i++){const wrap=document.createElement('div');wrap.className='sl-color-choice';const label=document.createElement('label');label.textContent=names[i]+'؛ رنگ:';const select=document.createElement('select');select.setAttribute('aria-label','انتخاب رنگ مهره '+names[i]);palette.forEach(c=>{const opt=document.createElement('option');opt.value=c.id;opt.textContent=c.name;opt.disabled=chosenColors.some((v,j)=>j!==i&&j<humans&&v===c.id);select.appendChild(opt);});select.value=chosenColors[i];select.addEventListener('change',()=>{chosenColors[i]=select.value;updateColorChoices();setup(false);});wrap.append(label,select);colorChoices.appendChild(wrap);}}
+      function setup(resetColors=true){clearTimers();if(resetColors){const humans=Number(countEl.value);chosenColors=['red','blue','yellow','green'];for(let i=0;i<humans;i++)chosenColors[i]=palette[i].id;}
+        const humans=Number(countEl.value);const used=chosenColors.slice(0,humans);const available=palette.filter(c=>!used.includes(c.id));let botIndex=0;
+        players=Array.from({length:4},(_,i)=>{const colorId=i<humans?chosenColors[i]:available[botIndex++].id;const color=palette.find(c=>c.id===colorId);return {position:1,colorId,colorName:color.name,hex:color.hex,name:names[i],bot:i>=humans};});
+        turn=0;finished=false;busy=false;diceEl.classList.remove('rolling','settle');diceEl.textContent='⚀';rollBtn.disabled=false;hintEl.textContent=humans===4?'چهار بازیکن انسانی؛ هر نفر رنگ مهره خودش را انتخاب کرده است.':`شما ${fa(humans)} نفر هستید و ${fa(4-humans)} ربات با رنگ‌های باقی‌مانده بازی می‌کنند.`;status(humans===4?'چهار بازیکن آماده‌اند؛ نوبت بازیکن اول است.':'بازی آماده است؛ نوبت '+players[0].name+' است.');renderBoard();drawDecorations();renderPlayers();}
+      function advanceTurn(){if(finished)return;turn=(turn+1)%4;renderPlayers();if(players[turn].bot){rollBtn.disabled=true;status('نوبت '+players[turn].name+' است؛ ربات در حال انداختن تاس...');botTimer=setTimeout(()=>roll(true),850);}else{rollBtn.disabled=false;status('نوبت '+players[turn].name+' است؛ تاس را بینداز!');}}
+      function pointOnCurve(q,t){const u=1-t;return{x:u*u*u*q.a.x+3*u*u*t*q.c1.x+3*u*t*t*q.c2.x+t*t*t*q.b.x,y:u*u*u*q.a.y+3*u*u*t*q.c1.y+3*u*t*t*q.c2.y+t*t*t*q.b.y};}
+      async function animateSpecial(p,from,to,type){const layer=document.getElementById('slMoveLayer');layer.innerHTML='';const g=svgEl('g',{class:'sl-move-token'}),circle=svgEl('circle',{cx:0,cy:0,r:22,fill:p.hex}),txt=svgEl('text',{x:0,y:1});txt.textContent='●';g.append(circle,txt);layer.appendChild(g);
+        const a=cellCenter(from),b=cellCenter(to),q=type==='snake'?snakePaths[from]:null,duration=type==='snake'?2300:Math.max(1800,Math.min(3000,(Math.abs(to-from))*48)),frames=60;
+        for(let frame=0;frame<=frames;frame++){
+          const t=frame/frames,ease=type==='ladder'?t*t*(3-2*t):t;
+          let pos=q?pointOnCurve(q,ease):{x:a.x+(b.x-a.x)*ease,y:a.y+(b.y-a.y)*ease};
+          // مهره روی محور واقعی نردبان حرکت می‌کند و از ابتدا تا انتها دیده می‌شود.
+          if(type==='ladder'&&frame<frames){const bob=Math.sin(t*Math.PI*16)*1.8;pos={x:pos.x+bob,y:pos.y};}
+          g.setAttribute('transform',`translate(${pos.x} ${pos.y})`);await wait(duration/frames);
+        }
+        layer.innerHTML='';p.position=to;renderBoard();renderPlayers();
+      }
+      async function applyMove(dice){const p=players[turn],start=p.position,target=start+dice;let msg=p.name+' عدد '+fa(dice)+' آورد. ';
+        if(target>100){status(msg+'برای رسیدن به خانه ۱۰۰ باید عدد دقیق بیاورد.');}
+        else{
+          for(let step=1;step<=dice;step++){p.position=start+step;renderBoard();renderPlayers();status(msg+'مهره در حال حرکت: خانه '+fa(p.position));await wait(280);}
+          if(ladders[p.position]){const from=p.position,to=ladders[from];status('🪜 مهره به پای نردبان رسید؛ دارد پله‌پله از نردبان بالا می‌رود...');await animateSpecial(p,from,to,'ladder');msg+='🪜 از نردبان بالا رفت و به خانه '+fa(to)+' رسید. ';}
+          else if(snakes[p.position]){const from=p.position,to=snakes[from];status('🐍 مار مهره را نیش زد! مهره روی بدن مار سر می‌خورد و پایین می‌آید...');await animateSpecial(p,from,to,'snake');msg+='🐍 مار او را از روی بدنش تا خانه '+fa(to)+' پایین کشید. ';}
+          else msg+='به خانه '+fa(p.position)+' رسید. ';
+        }
+        if(p.position===100){finished=true;rollBtn.disabled=true;status('🏆🎉 '+p.name+' برنده بازی مار و پله شد!');renderPlayers();return;}
+        if(!statusEl.textContent.includes('عدد دقیق'))status(msg);busy=false;turnTimer=setTimeout(advanceTurn,550);
+      }
+      function roll(isBot=false){if(finished||busy)return;if(!isBot&&players[turn].bot)return;busy=true;rollBtn.disabled=true;const final=Math.floor(Math.random()*6)+1;diceEl.classList.remove('settle');diceEl.classList.add('rolling');let ticks=0;rollTimer=setInterval(()=>{diceEl.textContent=dieFaces[1+Math.floor(Math.random()*6)];ticks++;if(ticks>=13){clearInterval(rollTimer);rollTimer=null;diceEl.classList.remove('rolling');diceEl.textContent=dieFaces[final];diceEl.classList.add('settle');status(players[turn].name+' تاس انداخت و عدد '+fa(final)+' آورد؛ حرکت مهره شروع شد.');applyMove(final);}},95);}
+      countEl.addEventListener('change',()=>{updateColorChoices();setup(true);});rollBtn.addEventListener('click',()=>roll(false));resetBtn.addEventListener('click',()=>setup(true));updateColorChoices();setup(true);window.addEventListener('resize',()=>{if(boardEl.children.length)drawDecorations();});
+    })();
+
   </script>
 
 </body>
