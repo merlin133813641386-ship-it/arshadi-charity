@@ -1536,6 +1536,42 @@
       .xo-action { flex: 1 1 130px; }
     }
 
+
+    /* وضعیت جست‌وجوی افراد نیازمند؛ بدون کادر قرمز */
+    .need-search-notice {
+      display: flex; align-items: center; gap: 14px;
+      max-width: 760px; margin: 18px auto; padding: 18px 22px;
+      background: linear-gradient(135deg,#eff9f1,#f8fff9);
+      border: 1px solid #c9e8d0; border-right: 6px solid #32965a;
+      border-radius: 14px; color: #245c38;
+      box-shadow: 0 4px 14px rgba(32,105,58,.07);
+    }
+    .need-search-icon { font-size: 30px; }
+    .need-search-notice p { margin: 0; font-weight: bold; font-size: 17px; }
+
+    /* آرشیو مستقل فایل‌های داستان */
+    .story-library {
+      margin: 58px auto 48px; padding: 26px 24px;
+      max-width: 850px; background: linear-gradient(145deg,#fffdf7,#f5f0e5);
+      border: 1px solid #e4d7b8; border-radius: 18px;
+      box-shadow: 0 7px 22px rgba(80,61,25,.09);
+    }
+    .story-library-heading { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .story-library-heading h2 { margin:0 0 5px; border:0; padding:0; color:#61472b; }
+    .story-library-heading p { margin:0; color:#78684f; font-size:13px; }
+    .story-library-icon { display:grid; place-items:center; width:58px; height:58px; flex:none; border-radius:16px; background:#eadbb8; font-size:30px; }
+    .story-file-shelf { display:flex; align-items:center; gap:16px; padding:20px; border:1px dashed #c9b88e; border-radius:14px; background:rgba(255,255,255,.72); }
+    .story-file-symbol { display:grid; place-items:center; width:54px; height:54px; flex:none; border-radius:13px; background:#f2ead8; font-size:27px; }
+    .story-file-shelf h3 { margin:0 0 7px; color:#624b2b; }
+    .story-file-shelf p { margin:0 0 9px; color:#6f634f; font-size:13px; line-height:1.9; }
+    .story-file-status { display:inline-block; padding:5px 11px; border-radius:20px; background:#f4ead2; color:#7b612f; font-size:11px; font-weight:bold; }
+
+    /* تنظیمات حالت و درجه سختی بازی */
+    .xo-settings { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 auto 15px; }
+    .xo-settings label { display:flex; flex-direction:column; gap:6px; min-width:155px; color:#63477a; font-size:12px; font-weight:bold; text-align:right; }
+    .xo-select { width:100%; min-height:40px; padding:7px 10px; border:1px solid #d9c4eb; border-radius:10px; background:#fff; color:#50316c; font:inherit; font-size:13px; }
+    @media (max-width:600px) { .story-library { padding:19px 13px; margin:42px 0; } .story-file-shelf { padding:14px 11px; align-items:flex-start; } .need-search-notice { padding:15px 13px; } }
+
   </style>
 </head>
 
@@ -1594,6 +1630,7 @@
     <a href="#comments"><span class="nav-icon">💬</span>نظرات</a>
     <a href="#contact"><span class="nav-icon">📞</span>ارتباط با ما</a>
     <a href="#useful-links"><span class="nav-icon">🔗</span>لینک‌های مفید</a>
+    <a href="#stories"><span class="nav-icon">📚</span>داستان‌ها</a>
     <button type="button" onclick="comingSoon('آرشیو')"><span class="nav-icon">🗂️</span>آرشیو <span class="coming-soon">(به‌زودی)</span></button>
     <button type="button" onclick="comingSoon('رویداد')"><span class="nav-icon">📅</span>رویداد <span class="coming-soon">(به‌زودی)</span></button>
     <button type="button" onclick="comingSoon('ورود')"><span class="nav-icon">🔐</span>ورود <span class="coming-soon">(به‌زودی)</span></button>
@@ -1675,12 +1712,12 @@
           </div>
 
           <div class="area-slide">
-            <img src="https://api1.shishdong.com/Files/2047368dd84c-9929-4c30-9075-0bf8fa8e5d79/dc97d5a3-c885-47e1-8305-68ab5851d98f.webp" alt="نمای روز و دشت سرسبز مغان در نزدیکی پارس‌آباد">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mogan-ir-10-1030x579.jpg" alt="نمای روز شهر و منطقه مغان در پارس‌آباد" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Iaupmoganacir.jpg';">
             <div class="area-caption">پارس‌آباد مغان</div>
           </div>
 
           <div class="area-slide">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Urmia.jpg" alt="نمای دریاچه ارومیه در روز">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Urmia-Lake.jpg" alt="نمای دریاچه ارومیه" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Urmia%2C_Iran.jpg';">
             <div class="area-caption">ارومیه</div>
           </div>
 
@@ -1715,11 +1752,9 @@
           <h3>اطلاعیه</h3>
           <span class="coming-soon">به‌زودی</span>
         </a>
-
-        <a class="feature-card" href="#charity-news">
+<a class="feature-card" href="#charity-news">
           <div class="feature-icon">📰</div>
           <h3>اطلاعیه خیریه</h3>
-          <span class="coming-soon">به‌زودی</span>
         </a>
 
         <a class="feature-card" href="#donations">
@@ -1749,15 +1784,12 @@
       </div>
     </section>
 
-    <!-- بخش اطلاعیه خیریه -->
+    <!-- وضعیت اطلاعیه خیریه -->
     <section id="charity-news">
       <h2>📰 اطلاعیه خیریه</h2>
-      <div class="placeholder-panel">
-        <p>این بخش به‌زودی راه‌اندازی خواهد شد.</p>
-      </div>
-
-      <div class="section-update-box" role="status">
-        این بخش در حال بروزرسانی است.
+      <div class="need-search-notice" role="status">
+        <span class="need-search-icon">🤝</span>
+        <p>در حال پیدا کردن نیازمندان هستیم .</p>
       </div>
     </section>
 
@@ -1867,27 +1899,40 @@
 
     </section>
 
-    <!-- بخش مستقل بازی X و O در برابر ربات -->
-    <section id="xo-game-section" aria-label="بازی مستقل X و O در برابر ربات">
+    <!-- بخش مستقل بازی X و O با حالت تک‌نفره و دونفره -->
+    <section id="xo-game-section" aria-label="بازی مستقل X و O">
       <div class="xo-section-intro">
         <span class="xo-section-label">🎮 سرگرمی مستقل</span>
         <h2>بازی X و O</h2>
-        <p>یک بازی جداگانه؛ تو در برابر ربات هوشمند. تو با X بازی می‌کنی و ربات به‌صورت خودکار با O حرکت می‌کند.</p>
+        <p>می‌توانی با ربات بازی کنی یا دو نفره کنار هم رقابت کنید. سطح ربات را هم خودت انتخاب کن.</p>
       </div>
       <div class="xo-game" id="xoGame" aria-label="بازی دوز یا X و O">
         <h3 class="xo-heading">⭕ بازی X و O ❌</h3>
-        <p class="xo-description">تو با X بازی می‌کنی و ربات با O؛ هرکس زودتر سه علامت پشت سر هم بسازد برنده است. نوبت ربات به‌صورت خودکار انجام می‌شود.</p>
+        <p class="xo-description">هرکس زودتر سه علامت پشت سر هم بسازد برنده است.</p>
+
+        <div class="xo-settings">
+          <label>نوع بازی
+            <select id="xoMode" class="xo-select">
+              <option value="single">تک‌نفره با ربات</option>
+              <option value="two">دو نفره</option>
+            </select>
+          </label>
+          <label id="xoDifficultyWrap">سطح ربات
+            <select id="xoDifficulty" class="xo-select">
+              <option value="easy">آسان</option>
+              <option value="medium" selected>متوسط</option>
+              <option value="hard">سخت</option>
+            </select>
+          </label>
+        </div>
 
         <div class="xo-scoreboard" aria-label="امتیازهای بازی">
-          <div class="xo-score">امتیاز شما (X)<strong id="xoScoreX">۰</strong></div>
+          <div class="xo-score"><span id="xoLabelX">شما (X)</span><strong id="xoScoreX">۰</strong></div>
           <div class="xo-score">مساوی<strong id="xoScoreDraw">۰</strong></div>
-          <div class="xo-score">امتیاز ربات (O)<strong id="xoScoreO">۰</strong></div>
+          <div class="xo-score"><span id="xoLabelO">ربات (O)</span><strong id="xoScoreO">۰</strong></div>
         </div>
 
-        <div class="xo-status" id="xoStatus" role="status" aria-live="polite">
-          نوبت شما <span class="xo-turn-symbol">X</span>
-        </div>
-
+        <div class="xo-status" id="xoStatus" role="status" aria-live="polite">نوبت شماست؛ با X شروع کن</div>
         <div class="xo-board" id="xoBoard" role="group" aria-label="صفحه بازی سه در سه">
           <button class="xo-cell" type="button" data-cell="0" aria-label="خانه ۱ خالی"></button>
           <button class="xo-cell" type="button" data-cell="1" aria-label="خانه ۲ خالی"></button>
@@ -1899,12 +1944,11 @@
           <button class="xo-cell" type="button" data-cell="7" aria-label="خانه ۸ خالی"></button>
           <button class="xo-cell" type="button" data-cell="8" aria-label="خانه ۹ خالی"></button>
         </div>
-
         <div class="xo-actions">
           <button class="xo-action" id="xoNewRound" type="button">بازی جدید</button>
           <button class="xo-action secondary" id="xoResetScore" type="button">صفر کردن امتیازها</button>
         </div>
-        <p class="xo-footnote">شما همیشه X هستید و ربات O را بازی می‌کند. امتیازها تا زمان تازه‌سازی صفحه در همین دستگاه باقی می‌مانند.</p>
+        <p class="xo-footnote">در حالت دو نفره، بازیکن اول X و بازیکن دوم O است. در حالت تک‌نفره، شما X و ربات O هستید.</p>
       </div>
     </section>
 
@@ -1969,6 +2013,25 @@
         دانستن، آغاز یک ماجرای تازه است.
       </div>
 
+    </section>
+
+    <!-- بخش مستقل آرشیو و فایل داستان‌ها؛ جدا از کادر تبلیغاتی طرح داستان -->
+    <section id="stories" class="story-library">
+      <div class="story-library-heading">
+        <span class="story-library-icon">📚</span>
+        <div>
+          <h2>بخش داستان‌ها</h2>
+          <p>آرشیو داستان‌های علمی، تاریخی و خواندنی خیریه ارشدی</p>
+        </div>
+      </div>
+      <div class="story-file-shelf">
+        <div class="story-file-symbol">📄</div>
+        <div>
+          <h3>محل قرارگیری فایل داستان‌ها</h3>
+          <p>فایل داستان‌ها در این قسمت قرار می‌گیرند و پس از اضافه شدن، برای مشاهده و دریافت در دسترس خواهند بود.</p>
+          <span class="story-file-status">هنوز فایلی بارگذاری نشده است.</span>
+        </div>
+      </div>
     </section>
 
     <section id="useful-links">
@@ -2212,7 +2275,7 @@
     <div class="site-version">
       <span class="site-version-icon">🏷️</span>
       <span>نسخه سایت</span>
-      <span class="site-version-number">۰.۱.۰</span>
+      <span class="site-version-number">۰.۱.۵</span>
     </div>
 
   </main>
@@ -2340,7 +2403,7 @@
     });
   
 
-    /* بازی تک‌نفره X و O: کاربر در برابر ربات هوشمند */
+    /* بازی X و O: تک‌نفره با سه سطح و دونفره */
     (function initTicTacToe() {
       const boardElement = document.getElementById('xoBoard');
       if (!boardElement) return;
@@ -2351,128 +2414,40 @@
       const scoreDrawElement = document.getElementById('xoScoreDraw');
       const newRoundButton = document.getElementById('xoNewRound');
       const resetScoreButton = document.getElementById('xoResetScore');
+      const modeSelect = document.getElementById('xoMode');
+      const difficultySelect = document.getElementById('xoDifficulty');
+      const difficultyWrap = document.getElementById('xoDifficultyWrap');
+      const labelX = document.getElementById('xoLabelX');
+      const labelO = document.getElementById('xoLabelO');
       const HUMAN = 'X', BOT = 'O';
-      const winningPatterns = [
-        [0,1,2], [3,4,5], [6,7,8], [0,3,6],
-        [1,4,7], [2,5,8], [0,4,8], [2,4,6]
-      ];
-      let gameBoard = Array(9).fill('');
-      let gameActive = true;
-      let botThinking = false;
-      let botTimer = null;
-      let scores = { X: 0, O: 0, draw: 0 };
-      function toPersianNumber(n) {
-        return String(n).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-      }
-      function updateScores() {
-        scoreXElement.textContent = toPersianNumber(scores.X);
-        scoreOElement.textContent = toPersianNumber(scores.O);
-        scoreDrawElement.textContent = toPersianNumber(scores.draw);
-      }
-      function setStatus(message, symbol) {
-        statusElement.replaceChildren(document.createTextNode(message));
-        if (symbol) {
-          const mark = document.createElement('span');
-          mark.className = 'xo-turn-symbol'; mark.textContent = symbol;
-          statusElement.append(mark);
-        }
-      }
-      function renderBoard() {
-        cells.forEach((cell, i) => {
-          const value = gameBoard[i];
-          cell.textContent = value;
-          cell.disabled = !gameActive || botThinking || value !== '' || !gameActive;
-          cell.classList.toggle('mark-x', value === HUMAN);
-          cell.classList.toggle('mark-o', value === BOT);
-          cell.classList.remove('winning-cell');
-          cell.setAttribute('aria-label', `خانه ${toPersianNumber(i+1)} ${value ? 'علامت '+value : 'خالی'}`);
-        });
-      }
-      function findWinner(board = gameBoard) {
-        for (const pattern of winningPatterns) {
-          const [a,b,c] = pattern;
-          if (board[a] && board[a] === board[b] && board[a] === board[c])
-            return { player: board[a], pattern };
-        }
-        return null;
-      }
-      function finishIfNeeded() {
-        const result = findWinner();
-        if (result) {
-          gameActive = false;
-          scores[result.player]++;
-          renderBoard();
-          result.pattern.forEach(i => cells[i].classList.add('winning-cell'));
-          setStatus(result.player === HUMAN ? 'آفرین! تو ربات را بردی 🎉' : 'ربات این دور را برد! دوباره تلاش کن 🤖', result.player);
-          updateScores();
-          return true;
-        }
-        if (gameBoard.every(Boolean)) {
-          gameActive = false; scores.draw++;
-          renderBoard(); setStatus('بازی مساوی شد! 🤝'); updateScores();
-          return true;
-        }
-        return false;
-      }
-      // الگوریتم minimax: ربات حرکت برتر را انتخاب می‌کند و به‌سادگی فریب نمی‌خورد.
-      function minimax(board, isBot, depth) {
-        const result = findWinner(board);
-        if (result) return result.player === BOT ? 10-depth : depth-10;
-        const available = board.map((v,i) => v ? -1 : i).filter(i => i !== -1);
-        if (!available.length) return 0;
-        if (isBot) {
-          let best = -Infinity;
-          for (const i of available) { board[i]=BOT; best=Math.max(best,minimax(board,false,depth+1)); board[i]=''; }
-          return best;
-        }
-        let best = Infinity;
-        for (const i of available) { board[i]=HUMAN; best=Math.min(best,minimax(board,true,depth+1)); board[i]=''; }
-        return best;
-      }
-      function chooseBotMove() {
-        let bestScore = -Infinity, bestMoves = [];
-        for (let i=0;i<9;i++) if (!gameBoard[i]) {
-          gameBoard[i]=BOT;
-          const score=minimax(gameBoard,false,0);
-          gameBoard[i]='';
-          if (score>bestScore) { bestScore=score; bestMoves=[i]; }
-          else if (score===bestScore) bestMoves.push(i);
-        }
-        return bestMoves[Math.floor(Math.random()*bestMoves.length)];
-      }
-      function botMove() {
-        if (!gameActive) return;
-        const move=chooseBotMove();
-        if (move === undefined) return;
-        gameBoard[move]=BOT;
-        botThinking=false;
-        if (!finishIfNeeded()) {
-          renderBoard(); setStatus('نوبت توست؛ یک خانه را انتخاب کن', HUMAN);
-        }
-        renderBoard();
-      }
-      function humanMove(index) {
-        if (!gameActive || botThinking || gameBoard[index]) return;
-        gameBoard[index]=HUMAN;
-        if (finishIfNeeded()) return;
-        botThinking=true;
-        renderBoard(); setStatus('ربات در حال فکر کردن است...', BOT);
-        botTimer=setTimeout(botMove, 420);
-      }
-      function startNewRound() {
-        if (botTimer) clearTimeout(botTimer);
-        botTimer=null; gameBoard=Array(9).fill(''); gameActive=true; botThinking=false;
-        renderBoard(); setStatus('نوبت توست؛ با X شروع کن', HUMAN);
-      }
-      cells.forEach((cell,i)=>cell.addEventListener('click',()=>humanMove(i)));
-      newRoundButton.addEventListener('click',startNewRound);
-      resetScoreButton.addEventListener('click',()=>{
-        scores={X:0,O:0,draw:0}; updateScores(); startNewRound();
-        setStatus('امتیازها صفر شد؛ تو با X شروع کن!', HUMAN);
-      });
-      updateScores(); startNewRound();
+      const patterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let board = Array(9).fill(''), active = true, botThinking = false, botTimer = null;
+      let scores = {X:0,O:0,draw:0};
+      const isSingle = () => modeSelect.value === 'single';
+      const fa = n => String(n).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+      function updateScores(){scoreXElement.textContent=fa(scores.X);scoreOElement.textContent=fa(scores.O);scoreDrawElement.textContent=fa(scores.draw);}
+      function status(t){statusElement.textContent=t;}
+      function winner(b=board){for(const p of patterns){const [a,c,d]=p;if(b[a]&&b[a]===b[c]&&b[a]===b[d])return {player:b[a],pattern:p};}return null;}
+      function render(){cells.forEach((cell,i)=>{cell.textContent=board[i];cell.disabled=!active||botThinking||!!board[i];cell.classList.toggle('mark-x',board[i]==='X');cell.classList.toggle('mark-o',board[i]==='O');cell.classList.remove('winning-cell');cell.setAttribute('aria-label',`خانه ${fa(i+1)} ${board[i]?'علامت '+board[i]:'خالی'}`);});}
+      function finish(){const w=winner();if(w){active=false;scores[w.player]++;render();w.pattern.forEach(i=>cells[i].classList.add('winning-cell'));status(w.player==='X'?(isSingle()?'آفرین! ربات را بردی 🎉':'بازیکن X برنده شد! 🎉'):(isSingle()?'ربات این دور را برد؛ دوباره تلاش کن 🤖':'بازیکن O برنده شد! 🎉'));updateScores();return true;}if(board.every(Boolean)){active=false;scores.draw++;render();status('بازی مساوی شد! 🤝');updateScores();return true;}return false;}
+      function available(b){return b.map((v,i)=>v?'':i).filter(v=>v!=='');}
+      function winningMove(b,mark){for(const i of available(b)){b[i]=mark;const won=!!winner(b);b[i]='';if(won)return i;}return null;}
+      function minimax(b,botTurn,depth){const w=winner(b);if(w)return w.player==='O'?10-depth:depth-10;const a=available(b);if(!a.length)return 0;let best=botTurn?-Infinity:Infinity;for(const i of a){b[i]=botTurn?'O':'X';const score=minimax(b,!botTurn,depth+1);b[i]='';best=botTurn?Math.max(best,score):Math.min(best,score);}return best;}
+      function hardMove(){let best=-Infinity,choices=[];for(const i of available(board)){board[i]='O';const v=minimax(board,false,0);board[i]='';if(v>best){best=v;choices=[i];}else if(v===best)choices.push(i);}return choices[Math.floor(Math.random()*choices.length)];}
+      function mediumMove(){const win=winningMove(board,'O');if(win!==null)return win;const block=winningMove(board,'X');if(block!==null && Math.random()<.78)return block;const preferred=[4,0,2,6,8,1,3,5,7].filter(i=>!board[i]);if(Math.random()<.58)return preferred[Math.floor(Math.random()*Math.min(4,preferred.length))];return preferred[Math.floor(Math.random()*preferred.length)];}
+      function easyMove(){const a=available(board);return a[Math.floor(Math.random()*a.length)];}
+      function chooseBot(){const level=difficultySelect.value;if(level==='easy')return easyMove();if(level==='medium')return mediumMove();/* سطح سخت هم گاهی حرکت غیرقطعی دارد تا امکان بردن ربات وجود داشته باشد. */return Math.random()<.82?hardMove():mediumMove();}
+      function botMove(){if(!active)return;const i=chooseBot();if(i===undefined)return;board[i]='O';botThinking=false;if(!finish()){render();status('نوبت شماست؛ یک خانه را انتخاب کن (X)');}else render();}
+      function play(i){if(!active||botThinking||board[i])return;const mark=isSingle()?'X':(board.filter(Boolean).length%2===0?'X':'O');board[i]=mark;if(finish())return;if(isSingle()){botThinking=true;render();status('ربات در حال فکر کردن است...');botTimer=setTimeout(botMove,380);}else{render();status(mark==='X'?'نوبت بازیکن O است':'نوبت بازیکن X است');}}
+      function start(){if(botTimer)clearTimeout(botTimer);botTimer=null;board=Array(9).fill('');active=true;botThinking=false;render();status(isSingle()?'نوبت شماست؛ با X شروع کن':'نوبت بازیکن X است');}
+      function updateMode(){const single=isSingle();difficultyWrap.style.display=single?'flex':'none';labelX.textContent=single?'شما (X)':'بازیکن اول (X)';labelO.textContent=single?'ربات (O)':'بازیکن دوم (O)';start();}
+      cells.forEach((cell,i)=>cell.addEventListener('click',()=>play(i)));
+      newRoundButton.addEventListener('click',start);
+      resetScoreButton.addEventListener('click',()=>{scores={X:0,O:0,draw:0};updateScores();start();status('امتیازها صفر شد؛ بازی جدید شروع شد!');});
+      modeSelect.addEventListener('change',updateMode);
+      difficultySelect.addEventListener('change',start);
+      updateScores();updateMode();
     })();
-
   </script>
 
 </body>
