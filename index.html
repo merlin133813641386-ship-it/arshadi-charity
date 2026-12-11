@@ -237,10 +237,14 @@
     }
 
     .nav-icon {
+      width: 22px;
+      min-width: 22px;
+      height: 22px;
       font-size: 17px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      line-height: 1;
     }
 
     .coming-soon {
@@ -420,52 +424,7 @@
       background: linear-gradient(transparent, rgba(0,0,0,.78));
       text-shadow: 0 2px 5px rgba(0,0,0,.5);
     }
-
-    /* اسلاید ششم؛ شهر نامشخص */
-    .mystery-city {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: linear-gradient(145deg, #e8eee9, #cbd9ce);
-      color: #174b34;
-      padding: 20px;
-    }
-
-    .mystery-question {
-      width: 125px;
-      height: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #1b5039;
-      color: #ffffff;
-      border: 5px solid #e5c779;
-      font-size: 85px;
-      font-weight: bold;
-      line-height: 1;
-      box-shadow: 0 5px 18px rgba(0,0,0,.18);
-      margin-bottom: 20px;
-    }
-
-    .mystery-city h3 {
-      font-size: 23px;
-      margin: 0 0 8px;
-      color: #174b34;
-    }
-
-    .mystery-city p {
-      margin: 0;
-      color: #b71c1c;
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    .slider-dots {
+.slider-dots {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1004,22 +963,7 @@
       font-size: 13px;
       margin-top: 15px;
     }
-
-    /* کادر قرمز غیرفعال بودن دعوت به همکاری */
-    .volunteer-disabled {
-      background: #fff0f0;
-      border: 2px solid #d32f2f;
-      border-right: 7px solid #c62828;
-      border-radius: 10px;
-      padding: 16px;
-      color: #b71c1c;
-      text-align: center;
-      font-weight: bold;
-      margin: 18px 0;
-      max-width: 600px;
-    }
-
-    /* بخش نظرات و فرم گوگل */
+/* بخش نظرات و فرم گوگل */
     .comments-form {
       background: #ffffff;
       padding: 12px;
@@ -1311,22 +1255,7 @@
       .area-caption {
         font-size: 19px;
       }
-
-      .mystery-question {
-        width: 95px;
-        height: 95px;
-        font-size: 65px;
-      }
-
-      .mystery-city h3 {
-        font-size: 18px;
-      }
-
-      .mystery-city p {
-        font-size: 13px;
-      }
-
-      .happiness-ad {
+.happiness-ad {
         padding: 25px 14px;
       }
 
@@ -1417,7 +1346,25 @@
     }
   
 
-    /* بازی تعاملی X و O در طرح خوشحالی */
+
+    /* بخش مستقل بازی X و O؛ جدا از کادر تبلیغاتی طرح خوشحالی */
+    #xo-game-section {
+      max-width: 850px;
+      margin: 55px auto;
+      padding: 26px 20px 30px;
+      background: linear-gradient(145deg, #f3eaff, #fff8ff);
+      border: 2px solid #d9c2ee;
+      border-radius: 22px;
+      box-shadow: 0 6px 20px rgba(83,42,120,.10);
+    }
+    .xo-section-intro { text-align: center; margin: 0 auto 18px; }
+    .xo-section-intro h2 { display: block; border: 0; padding: 0; margin: 8px 0 4px; color: #63329a; }
+    .xo-section-intro p { margin: 0 auto; max-width: 620px; color: #705b80; font-size: 14px; }
+    .xo-section-label { display: inline-block; padding: 4px 14px; border-radius: 20px; background: #7136a7; color: white; font-size: 12px; font-weight: bold; }
+    #xo-game-section .xo-game { margin: 0 auto; }
+    @media (max-width: 600px) { #xo-game-section { margin: 38px 0; padding: 20px 10px; } }
+
+    /* بازی تعاملی X و O؛ در بخش مستقل خودش */
     .xo-game {
       position: relative;
       z-index: 2;
@@ -1636,81 +1583,21 @@
   </aside>
 
   <!-- منوی اصلی با آیکون‌های مرتب‌شده -->
-  <nav>
-    <a href="#home">
-      <span class="nav-icon">🏠</span>
-      صفحه اصلی
-    </a>
-
-    <a href="#about">
-      <span class="nav-icon">ℹ️</span>
-      درباره ما
-    </a>
-
-    <a href="#activities">
-      <span class="nav-icon">🤝</span>
-      فعالیت‌ها
-    </a>
-
-    <a href="#areas">
-      <span class="nav-icon">📍</span>
-      حوزه فعالیت
-    </a>
-
-    <a href="#news">
-      <span class="nav-icon">📰</span>
-      اخبار
-    </a>
-
-    <a href="#comments">
-      <span class="nav-icon">💬</span>
-      نظرات
-    </a>
-
-    <button type="button" onclick="comingSoon('آرشیو')">
-      <span class="nav-icon">🗂️</span>
-      آرشیو <span class="coming-soon">(به‌زودی)</span>
-    </button>
-
-    <button type="button" onclick="comingSoon('رویداد')">
-      <span class="nav-icon">📅</span>
-      رویداد <span class="coming-soon">(به‌زودی)</span>
-    </button>
-
-    <a href="#volunteer">
-      <span class="nav-icon">🙋</span>
-      همکاری
-    </a>
-
-    <a href="#contact">
-      <span class="nav-icon">📞</span>
-      ارتباط با ما
-    </a>
-
-    <a href="#useful-links">
-      <span class="nav-icon">🔗</span>
-      لینک‌های مفید
-    </a>
-
-    <a href="#health">
-      <span class="nav-icon">🩺</span>
-      بهداشت
-    </a>
-
-    <a href="#calendar">
-      <span class="nav-icon">🗓️</span>
-      تقویم
-    </a>
-
-    <button type="button" onclick="comingSoon('ورود')">
-      <span class="nav-icon">🔐</span>
-      ورود <span class="coming-soon">(به‌زودی)</span>
-    </button>
-
-    <button type="button" onclick="comingSoon('ثبت‌نام')">
-      <span class="nav-icon">👤</span>
-      ثبت‌نام <span class="coming-soon">(به‌زودی)</span>
-    </button>
+  <nav aria-label="ناوبری اصلی">
+    <a href="#home"><span class="nav-icon">🏠</span>صفحه اصلی</a>
+    <a href="#about"><span class="nav-icon">ℹ️</span>درباره ما</a>
+    <a href="#activities"><span class="nav-icon">🤝</span>فعالیت‌ها</a>
+    <a href="#areas"><span class="nav-icon">📍</span>حوزه فعالیت</a>
+    <a href="#news"><span class="nav-icon">📰</span>اخبار</a>
+    <a href="#health"><span class="nav-icon">🩺</span>بهداشت</a>
+    <a href="#calendar"><span class="nav-icon">🗓️</span>تقویم</a>
+    <a href="#comments"><span class="nav-icon">💬</span>نظرات</a>
+    <a href="#contact"><span class="nav-icon">📞</span>ارتباط با ما</a>
+    <a href="#useful-links"><span class="nav-icon">🔗</span>لینک‌های مفید</a>
+    <button type="button" onclick="comingSoon('آرشیو')"><span class="nav-icon">🗂️</span>آرشیو <span class="coming-soon">(به‌زودی)</span></button>
+    <button type="button" onclick="comingSoon('رویداد')"><span class="nav-icon">📅</span>رویداد <span class="coming-soon">(به‌زودی)</span></button>
+    <button type="button" onclick="comingSoon('ورود')"><span class="nav-icon">🔐</span>ورود <span class="coming-soon">(به‌زودی)</span></button>
+    <button type="button" onclick="comingSoon('ثبت‌نام')"><span class="nav-icon">👤</span>ثبت‌نام <span class="coming-soon">(به‌زودی)</span></button>
   </nav>
 
   <div class="hero">
@@ -1773,47 +1660,33 @@
         <div class="area-slides">
 
           <div class="area-slide active">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Tehran-Azadi-Tower.jpg"
-              alt="نمای برج آزادی تهران">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tehran-Azadi-Tower.jpg" alt="نمای برج آزادی تهران">
             <div class="area-caption">تهران</div>
           </div>
 
           <div class="area-slide">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/El_goli_tabriz.jpg"
-              alt="نمای ائل گلی تبریز">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/El_goli_tabriz.jpg" alt="نمای ائل گلی تبریز">
             <div class="area-caption">تبریز</div>
           </div>
 
           <div class="area-slide">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Sheikh_safi_-_ardabil.jpg"
-              alt="نمای مجموعه شیخ صفی‌الدین اردبیلی">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sheikh_safi_-_ardabil.jpg" alt="نمای مجموعه شیخ صفی‌الدین اردبیلی">
             <div class="area-caption">اردبیل</div>
           </div>
 
           <div class="area-slide">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Mogan-ir-10-1030x579.jpg"
-              alt="نمای شهر پارس‌آباد مغان">
+            <img src="https://api1.shishdong.com/Files/2047368dd84c-9929-4c30-9075-0bf8fa8e5d79/dc97d5a3-c885-47e1-8305-68ab5851d98f.webp" alt="نمای روز و دشت سرسبز مغان در نزدیکی پارس‌آباد">
             <div class="area-caption">پارس‌آباد مغان</div>
           </div>
 
           <div class="area-slide">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanandaj.jpg"
-              alt="نمای شهر سنندج">
-            <div class="area-caption">سنندج</div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Urmia.jpg" alt="نمای دریاچه ارومیه در روز">
+            <div class="area-caption">ارومیه</div>
           </div>
 
-          <!-- اسلاید ششم: شهر نامشخص -->
           <div class="area-slide">
-            <div class="mystery-city">
-              <div class="mystery-question">؟</div>
-              <h3>به‌نظرتان کدام شهر است؟</h3>
-              <p>به زودی راه اندازی می شود .</p>
-            </div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sanandaj.jpg" alt="نمای شهر سنندج">
+            <div class="area-caption">سنندج</div>
           </div>
 
         </div>
@@ -1823,8 +1696,8 @@
           <button class="slider-dot" type="button" aria-label="تبریز" onclick="showAreaSlide(1)"></button>
           <button class="slider-dot" type="button" aria-label="اردبیل" onclick="showAreaSlide(2)"></button>
           <button class="slider-dot" type="button" aria-label="پارس‌آباد مغان" onclick="showAreaSlide(3)"></button>
-          <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(4)"></button>
-          <button class="slider-dot" type="button" aria-label="شهر نامشخص" onclick="showAreaSlide(5)"></button>
+          <button class="slider-dot" type="button" aria-label="ارومیه" onclick="showAreaSlide(4)"></button>
+          <button class="slider-dot" type="button" aria-label="سنندج" onclick="showAreaSlide(5)"></button>
         </div>
 
         <p class="area-description">برای دیدن شهر بعدی، تصویر را به چپ یا راست بکشید.</p>
@@ -1985,7 +1858,22 @@
 
       </div>
 
-      <!-- بازی تک‌نفره X و O در برابر ربات -->
+      <div class="happiness-footer">
+        طرح خوشحالی | خیریه ارشدی
+        
+
+        زندگی برای همه روشن است
+      </div>
+
+    </section>
+
+    <!-- بخش مستقل بازی X و O در برابر ربات -->
+    <section id="xo-game-section" aria-label="بازی مستقل X و O در برابر ربات">
+      <div class="xo-section-intro">
+        <span class="xo-section-label">🎮 سرگرمی مستقل</span>
+        <h2>بازی X و O</h2>
+        <p>یک بازی جداگانه؛ تو در برابر ربات هوشمند. تو با X بازی می‌کنی و ربات به‌صورت خودکار با O حرکت می‌کند.</p>
+      </div>
       <div class="xo-game" id="xoGame" aria-label="بازی دوز یا X و O">
         <h3 class="xo-heading">⭕ بازی X و O ❌</h3>
         <p class="xo-description">تو با X بازی می‌کنی و ربات با O؛ هرکس زودتر سه علامت پشت سر هم بسازد برنده است. نوبت ربات به‌صورت خودکار انجام می‌شود.</p>
@@ -2018,14 +1906,6 @@
         </div>
         <p class="xo-footnote">شما همیشه X هستید و ربات O را بازی می‌کند. امتیازها تا زمان تازه‌سازی صفحه در همین دستگاه باقی می‌مانند.</p>
       </div>
-
-      <div class="happiness-footer">
-        طرح خوشحالی | خیریه ارشدی
-        
-
-        زندگی برای همه روشن است
-      </div>
-
     </section>
 
     <!-- تبلیغات جدید طرح داستان -->
@@ -2179,35 +2059,7 @@
 
       </div>
     </section>
-
-    <section id="volunteer">
-      <h2>دعوت به همکاری</h2>
-
-      <div class="volunteer-disabled" role="status">
-        این بخش موقتاً غیر فعال است .
-      </div>
-
-      <p>اگر علاقه‌مند به فعالیت‌های خیرخواهانه هستید، می‌توانید فرم زیر را تکمیل کنید.</p>
-
-      <form onsubmit="event.preventDefault(); alert('این فرم در حال حاضر آزمایشی است و اطلاعاتی ذخیره یا ارسال نمی‌شود.');">
-        <label for="name">نام و نام خانوادگی</label>
-        <input id="name" type="text" placeholder="نام خود را وارد کنید" required>
-
-        <label for="phone">شماره تماس</label>
-        <input id="phone" type="tel" placeholder="شماره تماس خود را وارد کنید" required>
-
-        <label for="message">توضیحات</label>
-        <textarea id="message" rows="4" placeholder="پیام خود را بنویسید"></textarea>
-
-        <button class="submit-button" type="submit">ارسال درخواست</button>
-      </form>
-
-      <div class="notice">
-        توجه: این فرم در حال حاضر نمایشی و آزمایشی است و اطلاعاتی را ذخیره یا ارسال نمی‌کند.
-      </div>
-    </section>
-
-    <section id="contact">
+<section id="contact">
       <h2>ارتباط با ما</h2>
       <p>
         برای ارتباط با خیریه ارشدی، اطلاعات تماس و راه‌های ارتباطی در این بخش قرار خواهد گرفت.
@@ -2360,7 +2212,7 @@
     <div class="site-version">
       <span class="site-version-icon">🏷️</span>
       <span>نسخه سایت</span>
-      <span class="site-version-number">۰.۰.۱۷</span>
+      <span class="site-version-number">۰.۱.۰</span>
     </div>
 
   </main>
