@@ -1461,6 +1461,14 @@
     .story-file-shelf h3 { margin:0 0 7px; color:#624b2b; }
     .story-file-shelf p { margin:0 0 9px; color:#6f634f; font-size:13px; line-height:1.9; }
     .story-file-status { display:inline-block; padding:5px 11px; border-radius:20px; background:#f4ead2; color:#7b612f; font-size:11px; font-weight:bold; }
+    .story-file-details { flex:1; min-width:0; }
+    .story-file-details .story-file-status { margin-bottom:9px; }
+    .story-file-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:13px; }
+    .story-file-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 17px; border-radius:10px; text-decoration:none; font-size:13px; font-weight:bold; transition:transform .2s, box-shadow .2s; }
+    .story-file-button:hover { transform:translateY(-2px); box-shadow:0 5px 13px rgba(0,0,0,.12); }
+    .story-read-button { background:linear-gradient(135deg,#72502b,#9b7440); color:#fff; }
+    .story-download-button { background:#edf5ee; border:1px solid #c9dfce; color:#28613c; }
+    @media(max-width:600px) { .story-file-actions { width:100%; } .story-file-button { flex:1 1 100%; } }
 
     /* تنظیمات حالت و درجه سختی بازی */
     .xo-settings { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 auto 15px; }
@@ -1481,6 +1489,17 @@
     .sl-dice{width:100%;padding:12px 15px;border:0;border-radius:13px;background:linear-gradient(135deg,#198458,#0d6045);color:white;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 6px 14px #176b4b33;transition:transform .2s,filter .2s}.sl-dice:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.sl-dice:disabled{opacity:.48;cursor:not-allowed}.sl-reset{width:100%;padding:10px 14px;border:1px solid #c4dccb;border-radius:12px;background:#f5fbf6;color:#28583a;font:inherit;font-weight:bold;cursor:pointer}.sl-player-list{display:grid;gap:8px}.sl-player{padding:10px 11px;border:1px solid #e0ebe3;border-radius:13px;background:#fbfefc;color:#52675a;text-align:right;font-size:12px;transition:.2s}.sl-player strong{display:flex;align-items:center;justify-content:space-between;margin-top:5px;color:#254d34;font-size:13px}.sl-player.active{border:2px solid #39945c;background:#effaf2;box-shadow:0 4px 12px #39945c20}.sl-player .sl-bot-tag{font-size:10px;color:#77857b;font-weight:normal}.sl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px;margin:14px auto 2px;color:#526c59;font-size:12px}.sl-legend span{white-space:nowrap}.sl-note{margin:13px 0 0;color:#718176;font-size:11px;text-align:center;line-height:1.9}
     @media(max-width:760px){.sl-layout{grid-template-columns:1fr}.sl-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sl-player-list{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.sl-dice-panel{grid-row:span 2}.sl-dice-stage{height:90px}}
     @media(max-width:600px){#snakes-ladders-section{margin:38px 0;padding:19px 9px;border-radius:19px}.sl-game{padding:11px 8px}.sl-board-frame{padding:5px;border-radius:13px}.sl-board{gap:1px}.sl-cell{padding:2px 1px}.sl-overlay{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}.sl-overlay .snake-body{stroke-width:19}.sl-overlay .snake-shadow{stroke-width:27}.sl-settings label{min-width:135px;flex:1}.sl-side{grid-template-columns:1fr}.sl-dice-panel{grid-row:auto}.sl-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-dice-stage{height:84px}}
+
+  
+    .roman-story-full { margin-top:18px; border:1px solid #e6d9c2; border-radius:14px; background:#fffdf8; overflow:hidden; }
+    .roman-story-full summary { cursor:pointer; padding:14px 17px; color:#624b2b; font-weight:bold; }
+    .roman-story-content { padding:8px 20px 20px; color:#39342d; line-height:2.1; }
+    .roman-story-content h2 { text-align:center; color:#624525; margin:10px 0; }
+    .roman-story-content h2:not(:first-child) { text-align:right; font-size:18px; margin-top:23px; }
+    .roman-story-content p { text-align:justify; }
+    .roman-story-intro { text-align:center !important; color:#78664c; font-size:13px; }
+    .roman-story-content .note { background:#f6f0e4; border-right:4px solid #b68b4b; padding:12px 15px; border-radius:9px; font-size:13px; }
+    .story-file-button { border:0; cursor:pointer; font-family:inherit; }
 
   </style>
 </head>
@@ -1956,13 +1975,46 @@
         </div>
       </div>
       <div class="story-file-shelf">
-        <div class="story-file-symbol">📄</div>
-        <div>
-          <h3>محل قرارگیری فایل داستان‌ها</h3>
-          <p>فایل داستان‌ها در این قسمت قرار می‌گیرند و پس از اضافه شدن، برای مشاهده و دریافت در دسترس خواهند بود.</p>
-          <span class="story-file-status">هنوز فایلی بارگذاری نشده است.</span>
+        <div class="story-file-symbol">🏛️</div>
+        <div class="story-file-details">
+          <span class="story-file-status">داستان تاریخی | آماده مطالعه</span>
+          <h3>داستان عاقبت حمله رومیان به ایران</h3>
+          <p>روایتی خواندنی از نبردهای ایران و روم، لشکرکشی ژولیان و پیمان صلح با شاپور دوم.</p>
+          <div class="story-file-actions">
+            <button type="button" class="story-file-button story-read-button" onclick="document.getElementById('romanStoryFull').open = !document.getElementById('romanStoryFull').open; document.getElementById('romanStoryFull').scrollIntoView({behavior:'smooth',block:'start'});">📖 مطالعه داستان</button>
+            <button type="button" class="story-file-button story-download-button" onclick="downloadRomanStory()">⬇️ دانلود داستان</button>
+          </div>
         </div>
       </div>
+      <details id="romanStoryFull" class="roman-story-full">
+        <summary>📚 متن کامل داستان عاقبت حمله رومیان به ایران</summary>
+        <div class="roman-story-content">
+          <h2>داستان عاقبت حمله رومیان به ایران</h2>
+          <p class="roman-story-intro">روایتی تاریخی از کشمکش ایران و روم و لشکرکشی ژولیان در سال ۳۶۳ میلادی</p>
+          <section><h2>آغاز یک رقابت بزرگ</h2><p>در روزگار باستان، ایران و روم دو قدرت بزرگ جهان شناخته‌شده بودند. مرزهای آن‌ها بارها در میان‌رودان، ارمنستان و سرزمین‌های پیرامونی جابه‌جا شد. این درگیری‌ها یک جنگ کوتاه و یک‌باره نبود؛ چندین سده کشمکش، پیمان، تجارت و نبرد میان شاهنشاهی اشکانی و سپس ساسانی از یک سو و امپراتوری روم از سوی دیگر جریان داشت. هر دو حکومت گاهی پیروز می‌شدند و گاهی شکست می‌خوردند.</p></section>
+<section><h2>رومیان تا کجا پیش رفتند؟</h2><p>در سال ۱۱۶ میلادی، سپاه امپراتور تراژان به تیسفون، پایتخت اشکانیان، رسید و آن را تصرف کرد. اما این پیروزی پایدار نماند. جانشین او، هادریان، از بخش بزرگی از فتوحات شرقی عقب نشست و مرزهای امپراتوری را دوباره به وضعیت دفاعی‌تری بازگرداند. این رویداد نشان داد که تصرف یک شهر یا گذشتن از مرز، به‌تنهایی به معنای توانایی نگه‌داشتن سرزمین‌های دوردست نیست.</p></section>
+<section><h2>دوران ساسانی و نبردهای سخت</h2><p>با روی کار آمدن ساسانیان در سده سوم میلادی، رقابت با روم ادامه یافت. شاپور یکم، شاه ساسانی، در جنگ‌های خود موفقیت‌های مهمی به دست آورد و در سال ۲۶۰ میلادی امپراتور روم، والرین، به اسارت ایرانیان درآمد؛ رخدادی کم‌سابقه که در سنگ‌نگاره‌های ساسانی نیز بازتاب یافت. با این حال، جنگ‌ها همیشه به سود ایران نبود و رومیان نیز در دوره‌هایی شهرها و دژهای مرزی را تصرف کردند.</p></section>
+<section><h2>یورش ژولیان؛ نقطه عطف داستان</h2><p>یکی از مشهورترین لشکرکشی‌های روم به قلمرو ساسانی در سال ۳۶۳ میلادی رخ داد. ژولیان، امپراتور روم، با سپاهی بزرگ به سوی قلمرو شاپور دوم حرکت کرد و پس از عبور از مسیرهای میان‌رودان، به نزدیکی تیسفون رسید. رومیان نتوانستند پایتخت ساسانی را به تصرف کامل درآورند. سپاه ایران از آشنایی با زمین، دشواری مسیرها و قطع یا محدود کردن آذوقه دشمن بهره برد. هرچه لشکر روم از پایگاه‌های پشتیبانی خود دورتر می‌شد، رساندن خوراک و تجهیزات برایش دشوارتر می‌شد.</p></section>
+<section><h2>بازگشت دشوار و مرگ امپراتور</h2><p>ژولیان ناچار شد عقب‌نشینی کند. در جریان درگیری‌های مسیر بازگشت، او زخمی شد و درگذشت. پس از مرگش، سپاه روم امپراتور تازه‌ای به نام یوویان برگزید. ارتش روم در موقعیتی دشوار قرار داشت و ادامه جنگ می‌توانست خطر نابودی یا اسارت شمار بیشتری از سربازان را در پی داشته باشد؛ بنابراین یوویان با شاپور دوم وارد مذاکره شد.</p></section>
+<section><h2>پیمان صلح و پیامدهای آن</h2><p>پیمانی که در سال ۳۶۳ میلادی بسته شد، برای روم پرهزینه بود. بر پایه آن، روم از برخی سرزمین‌ها و دژهای مهم در شمال میان‌رودان دست کشید و شهر راهبردی نصیبین نیز به ساسانیان واگذار شد. همچنین نفوذ روم در امور ارمنستان محدود شد. این توافق، دستاوردی مهم برای شاپور دوم بود و توازن مرزی را به سود ایران تغییر داد. در عین حال، صلح باعث شد دو امپراتوری برای مدتی طولانی‌تر از شدت جنگ‌های بزرگ بکاهند.</p></section>
+<section><h2>آیا همیشه ایران پیروز بود؟</h2><p>نه. تاریخ رابطه ایران و روم، داستان پیروزی همیشگی یک طرف نیست. در دوره‌هایی رومیان شهرهایی چون تیسفون را گرفتند یا به قلمرو ایران پیشروی کردند؛ در دوره‌هایی نیز شاهان ایران شکست‌های سنگینی به روم تحمیل کردند. در جنگ‌های طولانی، مردم شهرهای مرزی بیش از همه آسیب می‌دیدند: خانه‌ها ویران می‌شد، تجارت مختل می‌گشت و خانواده‌ها ناچار به کوچ می‌شدند. حتی پیروزی نظامی نیز هزینه‌های انسانی و اقتصادی فراوانی داشت.</p></section>
+<section><h2>فرجام رقابت دو امپراتوری</h2><p>در سده‌های بعد، روم شرقی که امروز بیشتر با نام امپراتوری بیزانس شناخته می‌شود، همچنان با شاهنشاهی ساسانی جنگید. جنگ بزرگ سال‌های ۶۰۲ تا ۶۲۸ میلادی هر دو طرف را فرسوده کرد. سرانجام صلح برقرار شد، اما توان مالی و نظامی دو حکومت به‌شدت تحلیل رفته بود. چند سال بعد، فتوحات عربی نظم سیاسی منطقه را دگرگون کرد و هر دو امپراتوری وارد دوره‌ای تازه شدند.</p></section>
+<section><h2>سخن پایانی</h2><p>عاقبت یورش‌های روم به ایران را نمی‌توان در یک جمله خلاصه کرد. لشکرکشی ژولیان در سال ۳۶۳ نمونه‌ای روشن است: سپاه روم به قلب قلمرو ساسانی نزدیک شد، اما نتوانست تیسفون را بگیرد؛ امپراتورش را از دست داد و جانشین او برای بیرون بردن سپاه، پیمانی به سود شاپور دوم پذیرفت. درس بزرگ این ماجرا آن است که قدرت یک کشور تنها به شمار سربازان وابسته نیست؛ شناخت جغرافیا، پشتیبانی، مدیریت، اتحاد داخلی و توان ادامه دادن نیز در سرنوشت جنگ‌ها نقش دارند.</p></section>
+<div class="note">یادآوری تاریخی: منظور از «رومیان» در این روایت، سپاهیان امپراتوری روم در دوره باستان است. درگیری‌های ایران و روم طی چندین سده رخ داد و نتیجه همه نبردها یکسان نبود.</div>
+
+        </div>
+      </details>
+      <script>
+      function downloadRomanStory() {
+        const article = document.querySelector('#romanStoryFull .roman-story-content');
+        const text = 'داستان عاقبت حمله رومیان به ایران\n\n' + article.innerText.replace(/\n{3,}/g, '\n\n');
+        const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'داستان-عاقبت-حمله-رومیان-به-ایران.txt';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+      </script>
+
     </section>
 
     <section id="useful-links">
